@@ -99,3 +99,35 @@ export const capabilities = {
     },
   ],
 } as const;
+
+export const about = {
+  headline: ["About /", "Ken"],
+  statement: [
+    "I design and build the full product,",
+    "so you only ever deal with one person.",
+  ],
+  bio: {
+    lead: "I'm Kenneth, a fullstack developer based in Lagos. I build interactive web experiences and fully functional, scalable backend solutions — applications that don't just work, but solve real-world problems.",
+    followUp:
+      "I'm driven by problem-solving and user-centric thinking. I keep improving, stay open-minded, and love collaborating with people who adapt and evolve.",
+  },
+  portrait: {
+    src: "/images/portrait.png",
+    alt: "Portrait of Kenneth Anazodo",
+    width: 896,
+    height: 1200,
+  },
+  details: [
+    { term: "Based in", value: "Lagos, Nigeria" },
+    {
+      term: "Stack",
+      value: "Python, FastAPI, Flask, React, Next.js, SQL, Redis",
+    },
+    {
+      term: "Interests",
+      value:
+        "Art direction, creative development, concept design, e-commerce, brand strategy, Web3",
+    },
+  ],
+  status: { term: "Status", value: "Available for collaboration" },
+} as const;

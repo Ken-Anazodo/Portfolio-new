@@ -1,3 +1,4 @@
+import { About } from "@/components/sections/home/About";
 import { Capabilities } from "@/components/sections/home/Capabilities";
 import { Hero } from "@/components/sections/home/Hero";
 import { HowIWork } from "@/components/sections/home/HowIWork";
@@ -12,6 +13,7 @@ export default function Home() {
       <HowIWork />
       <Capabilities />
       <SelectedWork />
+      <About />
     </main>
   );
 }

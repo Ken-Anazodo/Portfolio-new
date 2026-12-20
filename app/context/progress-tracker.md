@@ -53,10 +53,14 @@ change.
   `ProjectCard`, line art and sticky label. All elements match the export at
   1440px and 375px; links and nav scroll checked.
 
+- **Unit 9, About:** headline, statement, bios, portrait and info list, copy
+  in `data/site.ts`. Styles match the export at 1440px and 375px; the
+  "About" nav link scrolls to it.
+
 ## In Progress
 
-- Feature spec `feature-specs/01-home.md`: Unit 8 is done and waiting for
-  review before Unit 9.
+- Feature spec `feature-specs/01-home.md`: Unit 9 is done and waiting for
+  review before Unit 10.
 
 ## Next Up
 
@@ -114,6 +118,9 @@ change.
 - **Portrait (resolved):** the About portrait is saved at
   `public/images/portrait.png`. Use it in place of the export's expiring
   Google URL.
+- **Portrait crop:** the export's centred crop cuts off the top of the head
+  at 1440px. Keep it, or anchor the crop to the top? (The export's own image
+  link no longer loads, so there is nothing to compare it with.)
 - **Hero thread animation:** the export mentions a "scroll-linked hero
   thread" but doesn't implement it. Build it later, or keep it static?
 - **Case study ending:** the bottom of the Lumière Couture design didn't load
