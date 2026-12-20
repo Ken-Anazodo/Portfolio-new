@@ -43,3 +43,7 @@ export const accentClasses = {
   text: "text-light-on-primary",
   secondary: "text-ink",
 } as const;
+
+// Translucent pill used by floating chrome: nav, availability tab, labels.
+export const glassClasses =
+  "border border-bone/15 bg-dark-surface-container/60 backdrop-blur-md";

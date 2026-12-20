@@ -27,10 +27,15 @@ change.
   375px. Type check, lint and build pass. Hover states get checked in place
   as sections use them.
 
+- **Unit 3, shared layout:** `data/site.ts`, `Header` and
+  `AvailabilityTab` in `app/layout.tsx`, page metadata. `Footer` is built
+  and goes inside Contact in Unit 12. Styles match the export at 1440px and
+  375px; links, tab order, hover and reduced motion checked.
+
 ## In Progress
 
-- Feature spec `feature-specs/01-home.md`: Unit 2 is done and waiting for
-  review before Unit 3.
+- Feature spec `feature-specs/01-home.md`: Unit 3 is done and waiting for
+  review before Unit 4.
 
 ## Next Up
 
@@ -132,3 +137,5 @@ change.
   scope them.
 - Spacing tokens also drive `max-w-*`. `--max-width-xl` is restored in
   `globals.css`; check any other `max-w-<spacing name>` before using it.
+- In vertical writing mode, v4 `px-*`/`py-*` rotate with the text. Use
+  `pl/pr/pt/pb` to match the export.

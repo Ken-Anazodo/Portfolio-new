@@ -1,0 +1,43 @@
+export type NavLink = {
+  label: string;
+  href: string;
+};
+
+export type SocialLink = {
+  label: string;
+  href: string;
+};
+
+export const site = {
+  name: "Kenneth Anazodo",
+  monogram: "KA",
+  title: "Kenneth Anazodo — Fullstack Developer",
+  description:
+    "Fullstack developer crafting interactive web experiences and scalable backend systems. Based in Lagos.",
+  email: "kenanazodo43@gmail.com",
+  availability: "Available for work",
+  copyright: "© 2026 Kenneth Anazodo — The Clan Chief",
+} as const;
+
+export const homeLink: NavLink = { label: site.monogram, href: "/#hero" };
+
+export const navLinks: readonly NavLink[] = [
+  { label: "Capabilities", href: "/#capabilities" },
+  { label: "Projects", href: "/#selected-work" },
+  { label: "About", href: "/#about" },
+];
+
+export const contactLink: NavLink = {
+  label: "Get in touch",
+  href: "/#contact",
+};
+
+export const backToTopLink: NavLink = { label: "Back to top", href: "/#hero" };
+
+// Placeholder URLs from the design, until the real profiles are supplied.
+export const socialLinks: readonly SocialLink[] = [
+  { label: "LinkedIn", href: "https://linkedin.com" },
+  { label: "Instagram", href: "https://instagram.com" },
+  { label: "X / Twitter", href: "https://x.com" },
+  { label: "GitHub", href: "https://github.com" },
+];

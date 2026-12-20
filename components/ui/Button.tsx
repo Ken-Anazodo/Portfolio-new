@@ -1,4 +1,5 @@
 import { SmartLink, type SmartLinkProps } from "@/components/ui/SmartLink";
+import { glassClasses } from "@/lib/theme";
 import { cn } from "@/lib/utils";
 
 type ButtonVariant = "primary" | "bone" | "glass";
@@ -13,8 +14,10 @@ const scaleUp =
 const variantClasses: Record<ButtonVariant, string> = {
   primary: cn("bg-accent-deep text-light-on-primary", scaleUp),
   bone: cn("bg-bone text-ink", scaleUp),
-  glass:
-    "px-md py-xs text-mono-sm border-bone/15 bg-dark-surface-container/60 text-bone duration-link-wipe hover:border-accent border backdrop-blur-md transition-colors",
+  glass: cn(
+    glassClasses,
+    "px-md py-xs text-mono-sm text-bone duration-link-wipe transition-colors hover:border-accent",
+  ),
 };
 
 export function Button({
