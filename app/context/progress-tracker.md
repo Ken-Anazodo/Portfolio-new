@@ -63,10 +63,14 @@ change.
 - **Unit 11, Imprint:** headline, signature and fingerprint thread, copy in
   `data/site.ts`. Matches the export at 1440px and 375px.
 
+- **Unit 12, Contact:** statement, "Let's talk", email button, knot thread
+  and the `Footer`, copy in `data/site.ts`. Matches the export at 1440px and
+  375px; links, "Back to top", focus outlines and hover checked.
+
 ## In Progress
 
-- Feature spec `feature-specs/01-home.md`: Unit 11 is done and waiting for
-  review before Unit 12.
+- Feature spec `feature-specs/01-home.md`: Unit 12 is done and waiting for
+  review before Unit 13.
 
 ## Next Up
 
@@ -98,6 +102,7 @@ change.
     - How I Work, 375px: "INTERFACE" overflows its column and hides its dot.
       Suggested fix: smaller column gaps on mobile and a non-shrinking dot.
     - Header, 375px: "Get in touch" wraps onto two lines.
+    - Contact, 375px: the knot thread crosses the statement text.
 
 ### Phase 2: Lumière Couture case study (`/work/lumiere-couture`)
 

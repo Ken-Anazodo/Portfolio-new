@@ -166,3 +166,11 @@ export const imprint = {
     role: "Fullstack developer. Curious builder.",
   },
 } as const;
+
+export const contact = {
+  statement: ["Got a product to build?", "I'll turn it into something real."],
+  headline: "Let's talk",
+  emailLink: { label: "Email me", href: `mailto:${site.email}` },
+  // Placeholder from the design, until the real reply time is supplied.
+  replyNote: "I usually reply within [X] hours.",
+} as const;
