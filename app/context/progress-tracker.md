@@ -1,0 +1,134 @@
+# Progress Tracker
+
+Update this file after every meaningful implementation
+change.
+
+## Current Phase
+
+- In progress: Phase 1, home page conversion.
+
+## Current Goal
+
+- Convert `stitch/home.html` into the home page (`app/page.tsx`), unit by
+  unit, building the reusable component library along the way.
+
+## Completed
+
+- Removed create-next-app boilerplate: `globals.css` reduced to
+  the Tailwind import, default SVGs deleted from `public/`,
+  `page.tsx` replaced with a centered placeholder.
+- **Unit 1, project setup:** tokens and motion classes in `globals.css`,
+  Archivo / Inter Tight / IBM Plex Mono via `next/font`, `lib/utils.ts`,
+  `lib/theme.ts`, installed `clsx` and `tailwind-merge`. Type check, lint
+  and build pass.
+
+- **Unit 2, UI building blocks:** the nine components plus `SmartLink` and
+  `components/ui/README.md`. Computed styles match the export at 1440px and
+  375px. Type check, lint and build pass. Hover states get checked in place
+  as sections use them.
+
+## In Progress
+
+- Feature spec `feature-specs/01-home.md`: Unit 2 is done and waiting for
+  review before Unit 3.
+
+## Next Up
+
+### Phase 1: Home page (`stitch/home.html`)
+
+1. **Project setup:** design tokens in `globals.css` (`@theme`: colours,
+   type scale, spacing, radii, motion), global motion classes, fonts via
+   `next/font`, `lib/utils.ts` (`cn()`), `lib/theme.ts`.
+2. **UI building blocks:** `Section`, `Button`, `EditorialLink`, `Card`,
+   `Badge`, `Chip`, `DisplayHeading`, `Statement`, `MonoLabel`, plus
+   `components/ui/README.md`.
+3. **Shared layout:** `data/site.ts` (nav, social links, contact), `Header`,
+   `AvailabilityTab`, `Footer`, wired into `app/layout.tsx` with metadata.
+4. **Hero:** section plus the `HeroTile` client component (cursor tilt,
+   reduced-motion check).
+5. **Intro:** statement, actions, "Anazodo" wordmark.
+6. **How I Work:** Interface → API → Data diagram.
+7. **Capabilities:** two capability cards.
+8. **Selected Work:** `data/projects.ts` (7 projects), `ProjectCard`, sticky
+   "Selected work" label.
+9. **About:** bio, portrait, info list.
+10. **Working Together:** four principles.
+11. **Imprint:** statement and fingerprint thread.
+12. **Contact:** "Let's talk", email button, Footer placement.
+13. **Page polish:** full-page check against the Stitch design at 1440px and
+    375px, Open Graph image, Lighthouse run.
+
+### Phase 2: Lumière Couture case study (`/work/lumiere-couture`)
+
+1. Export the case study from Stitch to `stitch/lumiere-case-study.html`.
+2. Case-study nav variant and hero (title, summary, three highlight cards).
+3. Overview, and Problem & Solution.
+4. Process (five steps on the thread).
+5. Wireframes & UI: wireframe flow, desktop and mobile screen showcases.
+6. Closing section (to be confirmed, see Open Questions) and page polish.
+
+### Phase 3: Launch
+
+1. Fill in all placeholders (see Open Questions).
+2. Final Lighthouse and accessibility pass.
+3. Deploy to Vercel and point the domain.
+
+## Open Questions
+
+- **Reply time:** what goes in "I usually reply within [X] hours"?
+- **Social links:** real URLs for LinkedIn, Instagram, X and GitHub (the
+  design uses generic ones).
+- **CV:** the CV file to add to `public/`; "Download CV" currently links to
+  `#about`.
+- **Portrait (resolved):** the About portrait is saved at
+  `public/images/portrait.png`. Use it in place of the export's expiring
+  Google URL.
+- **Hero thread animation:** the export mentions a "scroll-linked hero
+  thread" but doesn't implement it. Build it later, or keep it static?
+- **Case study ending:** the bottom of the Lumière Couture design didn't load
+  in the Stitch preview. Is there a results, next-project or contact section?
+- **Case study route:** confirm `/work/lumiere-couture`.
+- **Form states:** no error/success colours are defined; only needed if a
+  form is added.
+- **Tooling:** confirm Prettier with the Tailwind plugin, and Conventional
+  Commits.
+
+## Architecture Decisions
+
+- **Static site, no backend, database or auth.** It's a public portfolio with
+  no user data or editable content, so static generation gives the best speed
+  and simplest hosting.
+- **Content lives in typed files in `data/`, not a CMS.** I'm the only editor
+  and content changes rarely; typed files catch mistakes at build time.
+- **Custom components, no shadcn/ui.** The editorial design is highly custom,
+  so a component library would need overriding everywhere.
+- **Tailwind v4 tokens keep the Stitch names** (`bone`, `ink`,
+  `dark-surface`, `display-hero`). Class names from the export keep working,
+  and the code matches the design file.
+- **Shared chrome in `app/layout.tsx`; section links use `/#section`.** Every
+  future page gets the nav, and links work from any page.
+- **Reusable `components/ui/` with no page copy.** More pages will be
+  converted from Stitch, and they should reuse existing components.
+- **Only Lumière Couture gets an internal case study.** Other projects link
+  out to their live sites or GitHub.
+- **Hosting on Vercel.** The current site already runs there, and each branch
+  gets a preview link.
+
+## Session Notes
+
+- Read `AGENTS.md`, `overview.md`, `UI Context.md`, `Code Standards.md`,
+  `Architecture Context.md` and `AI Workflow Rules.md` before starting.
+- The design source for the home page is `stitch/home.html`; the hero image
+  is already at `public/images/hero.png`.
+- Work one unit at a time, stop for my OK after each, and suggest a commit
+  message instead of committing.
+- Defaults for later units (proposed with the plan): the hero tile settles
+  flat when the cursor leaves the window; the headline stays static; the
+  portrait is `portrait.png`; the case study links to
+  `/work/lumiere-couture`.
+- Tailwind v4 differs from the export's v3: `leading-*` and `tracking-*`
+  carry into `md:` text sizes. In the export the `md:` size wins, so where it
+  has `leading-none` or `tracking-tight` beside a `md:text-*` class, reset or
+  scope them.
+- Spacing tokens also drive `max-w-*`. `--max-width-xl` is restored in
+  `globals.css`; check any other `max-w-<spacing name>` before using it.
