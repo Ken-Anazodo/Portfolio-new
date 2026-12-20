@@ -41,3 +41,16 @@ export const socialLinks: readonly SocialLink[] = [
   { label: "X / Twitter", href: "https://x.com" },
   { label: "GitHub", href: "https://github.com" },
 ];
+
+export const hero = {
+  headline: ["I BUILD", "WHAT YOU SEE", "AND WHAT RUNS IT."],
+  intro: site.description,
+  scrollLink: {
+    label: "Scroll to follow the thread",
+    href: "/#intro",
+  },
+  tile: {
+    src: "/images/hero.png",
+    alt: "Glossy off-white 3D squircle tile with bold black code brackets",
+  },
+} as const;

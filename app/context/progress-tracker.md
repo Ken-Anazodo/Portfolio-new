@@ -32,10 +32,15 @@ change.
   and goes inside Contact in Unit 12. Styles match the export at 1440px and
   375px; links, tab order, hover and reduced motion checked.
 
+- **Unit 4, Hero:** `Hero` section and `HeroTile` client component, copy in
+  `data/site.ts`. Matches the export at 1440px and 375px; tilt, cursor-leave
+  and reduced motion checked. The section is `min-h-screen` (the export's
+  fixed 1024px is Stitch's preview stand-in).
+
 ## In Progress
 
-- Feature spec `feature-specs/01-home.md`: Unit 3 is done and waiting for
-  review before Unit 4.
+- Feature spec `feature-specs/01-home.md`: Unit 4 is done and waiting for
+  review before Unit 5.
 
 ## Next Up
 

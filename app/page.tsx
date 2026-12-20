@@ -1,7 +1,9 @@
+import { Hero } from "@/components/sections/home/Hero";
+
 export default function Home() {
   return (
-    <div className="flex flex-1 items-center justify-center">
-      portfolio website
-    </div>
+    <main>
+      <Hero />
+    </main>
   );
 }
