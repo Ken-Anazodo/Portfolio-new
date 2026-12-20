@@ -67,10 +67,16 @@ change.
   and the `Footer`, copy in `data/site.ts`. Matches the export at 1440px and
   375px; links, "Back to top", focus outlines and hover checked.
 
+- **Unit 13, page polish:** Open Graph image (`app/opengraph-image.png` and
+  its alt text). The whole page matches the export at 1440px and 375px, apart
+  from the portrait, whose export link no longer loads. Keyboard and reduced
+  motion checked. Lighthouse scores 100 for Performance, Accessibility, Best
+  Practices and SEO on mobile and desktop (local production build).
+
 ## In Progress
 
-- Feature spec `feature-specs/01-home.md`: Unit 12 is done and waiting for
-  review before Unit 13.
+- Feature spec `feature-specs/01-home.md`: Unit 13 is done and waiting for
+  review. Unit 14 waits for the mobile wireframe.
 
 ## Next Up
 
@@ -121,6 +127,15 @@ change.
 
 ## Open Questions
 
+- **Placeholders on the page:** "[X] hours", the four social links, the
+  "Download CV" link and the favicon (still the Next.js default) are
+  placeholders.
+- **Favicon:** which icon should replace the Next.js default?
+- **"PlateauMed" line break:** at 1440px the "D" drops to a second line, as
+  in the export. Keep it, or shrink the title so it fits on one line?
+- **Site URL:** once the domain is set, add `metadataBase` in
+  `app/layout.tsx`. Local builds warn about it and use `localhost` for the
+  Open Graph image address.
 - **Reply time:** what goes in "I usually reply within [X] hours"?
 - **Social links:** real URLs for LinkedIn, Instagram, X and GitHub (the
   design uses generic ones).
