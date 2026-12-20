@@ -4,6 +4,7 @@ import { Hero } from "@/components/sections/home/Hero";
 import { HowIWork } from "@/components/sections/home/HowIWork";
 import { Intro } from "@/components/sections/home/Intro";
 import { SelectedWork } from "@/components/sections/home/SelectedWork";
+import { WorkingTogether } from "@/components/sections/home/WorkingTogether";
 
 export default function Home() {
   return (
@@ -14,6 +15,7 @@ export default function Home() {
       <Capabilities />
       <SelectedWork />
       <About />
+      <WorkingTogether />
     </main>
   );
 }

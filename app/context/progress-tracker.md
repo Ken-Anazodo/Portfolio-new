@@ -57,10 +57,13 @@ change.
   in `data/site.ts`. Styles match the export at 1440px and 375px; the
   "About" nav link scrolls to it.
 
+- **Unit 10, Working Together:** headline, statement and four principle
+  cards, copy in `data/site.ts`. Matches the export at 1440px and 375px.
+
 ## In Progress
 
-- Feature spec `feature-specs/01-home.md`: Unit 9 is done and waiting for
-  review before Unit 10.
+- Feature spec `feature-specs/01-home.md`: Unit 10 is done and waiting for
+  review before Unit 11.
 
 ## Next Up
 

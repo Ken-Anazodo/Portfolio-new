@@ -131,3 +131,29 @@ export const about = {
   ],
   status: { term: "Status", value: "Available for collaboration" },
 } as const;
+
+export const workingTogether = {
+  headline: ["Working /", "together"],
+  statement: [
+    "What you can count on,",
+    "whatever the size of the project.",
+  ],
+  principles: [
+    {
+      title: ["Front to back,", "one person"],
+      body: "I build the interface and the system behind it, so nothing gets lost between teams.",
+    },
+    {
+      title: ["Built", "to scale"],
+      body: "Clean APIs, solid data models and code that's ready to grow.",
+    },
+    {
+      title: ["Motion", "with purpose"],
+      body: "Interactions that guide people, not distract them.",
+    },
+    {
+      title: ["Clear", "communication"],
+      body: "Fast replies, honest timelines and options before decisions.",
+    },
+  ],
+} as const;
