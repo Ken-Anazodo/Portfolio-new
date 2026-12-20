@@ -157,3 +157,12 @@ export const workingTogether = {
     },
   ],
 } as const;
+
+export const imprint = {
+  headline: ["EVERY BUILD", "CARRIES A", "MAKER'S MARK."],
+  body: "Mine comes from solving real problems, shaping how things feel, and building the systems that make them work.",
+  signature: {
+    name: `${site.name}.`,
+    role: "Fullstack developer. Curious builder.",
+  },
+} as const;

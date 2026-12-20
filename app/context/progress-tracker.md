@@ -60,10 +60,13 @@ change.
 - **Unit 10, Working Together:** headline, statement and four principle
   cards, copy in `data/site.ts`. Matches the export at 1440px and 375px.
 
+- **Unit 11, Imprint:** headline, signature and fingerprint thread, copy in
+  `data/site.ts`. Matches the export at 1440px and 375px.
+
 ## In Progress
 
-- Feature spec `feature-specs/01-home.md`: Unit 10 is done and waiting for
-  review before Unit 11.
+- Feature spec `feature-specs/01-home.md`: Unit 11 is done and waiting for
+  review before Unit 12.
 
 ## Next Up
 
