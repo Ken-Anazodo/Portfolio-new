@@ -49,10 +49,14 @@ change.
   in `data/site.ts`. Matches the export at 1440px and 375px; the
   "Capabilities" nav link scrolls to it.
 
+- **Unit 8, Selected Work:** `data/projects.ts`, `types/project.ts`,
+  `ProjectCard`, line art and sticky label. All elements match the export at
+  1440px and 375px; links and nav scroll checked.
+
 ## In Progress
 
-- Feature spec `feature-specs/01-home.md`: Unit 7 is done and waiting for
-  review before Unit 8.
+- Feature spec `feature-specs/01-home.md`: Unit 8 is done and waiting for
+  review before Unit 9.
 
 ## Next Up
 
@@ -161,3 +165,5 @@ change.
   `globals.css`; check any other `max-w-<spacing name>` before using it.
 - In vertical writing mode, v4 `px-*`/`py-*` rotate with the text. Use
   `pl/pr/pt/pb` to match the export.
+- Phase 2: remove `prefetch: false` from the Lumière Couture link in
+  `data/projects.ts` once the case study page exists.

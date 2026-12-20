@@ -2,15 +2,7 @@ import type { ComponentPropsWithoutRef } from "react";
 
 import { themeClasses, type Theme } from "@/lib/theme";
 import { cn } from "@/lib/utils";
-
-export type BadgeVariant =
-  | "accent-tint"
-  | "ink-tint"
-  | "outline"
-  | "solid"
-  | "accent-text"
-  | "ink-text"
-  | "muted-text";
+import type { BadgeVariant } from "@/types/project";
 
 type BadgeProps = ComponentPropsWithoutRef<"span"> & {
   variant: BadgeVariant;

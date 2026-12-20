@@ -16,5 +16,4 @@ every component accepts `className`, which is merged with `cn()`.
 | `Statement` | `theme`, `lines: [first, second]` | The second line is quieter. |
 | `MonoLabel` | `size?: "sm" \| "md"`, `as?` | Inherits its colour. |
 | `StatusDot` | native `span` props | Decorative accent dot. |
-
-`ProjectCard` arrives with the Selected Work section.
+| `ProjectCard` | `Project` fields plus `icon`, `iconPlacement`, `thread` | Full-screen project panel. |
