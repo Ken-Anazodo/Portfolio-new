@@ -41,10 +41,18 @@ change.
   `data/site.ts`. Matches the export at 1440px and 375px; links, button
   hover and the hero scroll link checked.
 
+- **Unit 6, How I Work:** Interface → API → Data diagram, copy in
+  `data/site.ts`, new shared `StatusDot` (also used by `AvailabilityTab`).
+  Matches the export at 1440px and 375px.
+
+- **Unit 7, Capabilities:** headline, thread arc and two skill cards, copy
+  in `data/site.ts`. Matches the export at 1440px and 375px; the
+  "Capabilities" nav link scrolls to it.
+
 ## In Progress
 
-- Feature spec `feature-specs/01-home.md`: Unit 5 is done and waiting for
-  review before Unit 6.
+- Feature spec `feature-specs/01-home.md`: Unit 7 is done and waiting for
+  review before Unit 8.
 
 ## Next Up
 
@@ -71,6 +79,11 @@ change.
 12. **Contact:** "Let's talk", email button, Footer placement.
 13. **Page polish:** full-page check against the Stitch design at 1440px and
     375px, Open Graph image, Lighthouse run.
+14. **Mobile wireframe match:** waits for the mobile wireframe export. Mobile
+    issues that the export also has, to check against it:
+    - How I Work, 375px: "INTERFACE" overflows its column and hides its dot.
+      Suggested fix: smaller column gaps on mobile and a non-shrinking dot.
+    - Header, 375px: "Get in touch" wraps onto two lines.
 
 ### Phase 2: Lumière Couture case study (`/work/lumiere-couture`)
 

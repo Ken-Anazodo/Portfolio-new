@@ -15,5 +15,6 @@ every component accepts `className`, which is merged with `cn()`.
 | `DisplayHeading` | `size: "giant" \| "hero" \| "section"`, `lines`, `as?` | A line is a string or `{ text, className }`. |
 | `Statement` | `theme`, `lines: [first, second]` | The second line is quieter. |
 | `MonoLabel` | `size?: "sm" \| "md"`, `as?` | Inherits its colour. |
+| `StatusDot` | native `span` props | Decorative accent dot. |
 
 `ProjectCard` arrives with the Selected Work section.

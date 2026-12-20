@@ -114,8 +114,9 @@ whenever implementation changes:
 
 1. The current unit works end to end within its defined scope, and every link
    it adds goes to the right place.
-2. It matches the Stitch design at desktop (1440px) and mobile (375px) widths,
-   including hover states and reduced-motion behaviour.
+2. It matches the Stitch design at desktop (1440px), including hover states
+   and reduced-motion behaviour, and nothing breaks at 375px. Only check
+   against a mobile design once its Stitch export exists in `stitch/`.
 3. No invariant in `Architecture Context.md` was violated, and the code
    follows `Code Standards.md`.
 4. `npx tsc --noEmit`, `npm run lint` and `npm run build` all pass with zero

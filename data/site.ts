@@ -65,3 +65,37 @@ export const intro = {
   cvLink: { label: "Download CV", href: "/#about" },
   wordmark: { eyebrow: "Kenneth", word: "Anazodo" },
 } as const;
+
+export const howIWork = {
+  headline: ["FROM WHAT", "USERS SEE", "TO WHAT", "KEEPS IT RUNNING."],
+  layers: [
+    { name: "Interface", detail: "Layout, state & motion" },
+    { name: "API", detail: "Auth, routing & logic" },
+    { name: "Data", detail: "Schemas, cache & scale" },
+  ],
+  summary: "I connect the interface, the logic and the systems underneath.",
+} as const;
+
+export const capabilities = {
+  headline: ["I BUILD THE EXPERIENCE.", "AND THE SYSTEMS BEHIND IT."],
+  groups: [
+    {
+      title: "Frontend & Creative Dev",
+      skills: [
+        "React / Next.js",
+        "Redux Toolkit / RTK Query",
+        "Tailwind CSS",
+        "GSAP motion",
+      ],
+    },
+    {
+      title: "Backend & APIs",
+      skills: [
+        "Python",
+        "FastAPI / Flask",
+        "SQL / SQLAlchemy / Redis",
+        "JWT auth & REST APIs",
+      ],
+    },
+  ],
+} as const;

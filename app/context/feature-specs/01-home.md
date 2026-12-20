@@ -23,7 +23,14 @@ Capabilities, Selected Work (7 projects), About, Working Together, Imprint,
 Contact (with Footer). Build the reusable component library along the way.
 
 Out of scope for this spec: the Lumière Couture case study page, the
-scroll-linked hero thread animation, and replacing any placeholder content.
+scroll-linked hero thread animation, replacing any placeholder content, and
+matching the mobile wireframe.
+
+**Mobile:** the mobile wireframe hasn't been exported yet. Keep the responsive
+classes that are already in `stitch/home.html` (the `-mobile` type sizes and
+the `md:` / `lg:` breakpoints) exactly as they are, but don't design, adjust
+or add any mobile-specific layout. Matching the mobile wireframe will be its
+own unit once I export it.
 
 ## Steps
 
@@ -65,8 +72,9 @@ opened in a browser, side by side:
 
 - [ ] Desktop (1440px wide): layout, spacing, font sizes, colours, borders and
       radii match the export.
-- [ ] Mobile (375px wide): the `-mobile` type sizes apply, columns stack, and
-      nothing overflows horizontally.
+- [ ] Mobile (375px wide): the export's responsive classes are carried over
+      unchanged, and nothing overflows horizontally or breaks. (Not checked
+      against a mobile design yet.)
 - [ ] Fonts render as Archivo (display), Inter Tight (text) and IBM Plex Mono
       (labels), not a fallback font.
 - [ ] Images load from `public/images/`, at the right size and crop, with no
@@ -99,8 +107,8 @@ opened in a browser, side by side:
 
 ### Final unit only (Unit 13: page polish)
 
-- [ ] The whole page matches `stitch/home.html` top to bottom at 1440px and
-      375px.
+- [ ] The whole page matches `stitch/home.html` top to bottom at 1440px, and
+      nothing breaks at 375px.
 - [ ] Lighthouse (in Chrome DevTools, against `npm run build && npm run
       start`) scores 90+ for Performance, Accessibility, Best Practices and
       SEO on mobile and desktop. Report the four scores.

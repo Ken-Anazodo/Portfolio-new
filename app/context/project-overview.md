@@ -111,8 +111,9 @@ gets a full-screen panel, and every page ends in a clear way to contact me.
 - Reusable UI components (Section, Button, EditorialLink, Card, Chip,
   DisplayHeading, ProjectCard) and typed data files for projects and site
   content.
-- Fully responsive, following the separate desktop and mobile Stitch designs,
-  with mobile type sizes for every display style.
+- Fully responsive, following the separate desktop and mobile Stitch designs
+  (the mobile wireframe is still to be exported), with mobile type sizes for
+  every display style.
 
 ## Scope
 
@@ -143,7 +144,8 @@ gets a full-screen panel, and every page ends in a clear way to contact me.
 ## Success Criteria
 
 1. The home page renders all 10 sections in order and matches the Stitch
-   design at desktop (1440px) and mobile (375px) widths.
+   design at desktop (1440px) and, once the mobile wireframe is exported, at
+   mobile (375px) widths.
 2. Every nav, footer and in-page link reaches its target section, including
    from other pages (via `/#section` links).
 3. Each of the 7 project links opens the correct live site, GitHub repo or case

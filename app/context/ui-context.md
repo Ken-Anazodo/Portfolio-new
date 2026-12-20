@@ -141,6 +141,7 @@ document it in `components/ui/README.md`.
 | `DisplayHeading` | `size: "giant" \| "hero" \| "section"`, takes an array of lines |
 | `Statement`      | Two-line statement; the second line is muted (`/60`)           |
 | `MonoLabel`      | Small uppercase mono label (e.g. "01 / HEALTH IT")             |
+| `StatusDot`      | Small decorative accent dot                                    |
 | `ProjectCard`    | Full-screen project panel, themed                              |
 
 ## Layout Patterns

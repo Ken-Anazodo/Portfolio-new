@@ -1,4 +1,5 @@
 import { SmartLink } from "@/components/ui/SmartLink";
+import { StatusDot } from "@/components/ui/StatusDot";
 import { contactLink, site } from "@/data/site";
 import { glassClasses } from "@/lib/theme";
 import { cn } from "@/lib/utils";
@@ -17,10 +18,7 @@ export function AvailabilityTab() {
           "gap-sm pt-md pr-sm pb-md pl-sm text-mono-sm text-bone duration-link-wipe hover:border-accent flex rotate-180 items-center rounded-full font-mono uppercase transition-colors [writing-mode:vertical-rl]",
         )}
       >
-        <span
-          aria-hidden="true"
-          className="bg-accent h-2 w-2 rounded-full motion-safe:animate-pulse"
-        />
+        <StatusDot className="motion-safe:animate-pulse" />
         <span>{site.availability}</span>
       </SmartLink>
     </aside>
