@@ -37,10 +37,14 @@ change.
   and reduced motion checked. The section is `min-h-screen` (the export's
   fixed 1024px is Stitch's preview stand-in).
 
+- **Unit 5, Intro:** statement, actions and "Anazodo" wordmark, copy in
+  `data/site.ts`. Matches the export at 1440px and 375px; links, button
+  hover and the hero scroll link checked.
+
 ## In Progress
 
-- Feature spec `feature-specs/01-home.md`: Unit 4 is done and waiting for
-  review before Unit 5.
+- Feature spec `feature-specs/01-home.md`: Unit 5 is done and waiting for
+  review before Unit 6.
 
 ## Next Up
 

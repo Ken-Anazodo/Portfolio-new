@@ -54,3 +54,14 @@ export const hero = {
     alt: "Glossy off-white 3D squircle tile with bold black code brackets",
   },
 } as const;
+
+export const intro = {
+  statement: [
+    "A Lagos-based fullstack developer",
+    "who builds products that solve real problems.",
+  ],
+  workLink: { label: "See my work", href: "/#selected-work" },
+  // Points at About until the CV file is supplied.
+  cvLink: { label: "Download CV", href: "/#about" },
+  wordmark: { eyebrow: "Kenneth", word: "Anazodo" },
+} as const;
