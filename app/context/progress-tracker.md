@@ -99,12 +99,12 @@ change.
     Accessibility 100, Best Practices 100, SEO 100.
   - Confirmed by me that the page matches both designs.
 
-## In Progress
-
-- **Unit 15, tablet match** (`feature-specs/03-home-tablet.md`): in progress.
+- **Unit 15, tablet match (complete)** (`feature-specs/03-home-tablet.md`):
+  the home page matches `stitch/home-tablet.html` at 768-1279px, built in two
+  units; mobile and desktop are unchanged.
   Mapping approved: mobile below 768px, tablet 768-1279px, desktop `xl:`
   (1280px+); two units.
-  - Unit 1, tablet type sizes (code done, waiting for review): new
+  - Unit 1, tablet type sizes (done): new
     `display-giant-tablet` (88px) and `wordmark-lg-tablet` (132px) tokens;
     the 220px / 280px sizes now start at `xl:` (`DisplayHeading`, Intro
     wordmark, Contact wordmark). New optional `balanceOnTablet` on text
@@ -156,8 +156,10 @@ change.
     320px portrait stays on desktop (`xl:h-80`) and the 288px crop on mobile.
     The About heading is left as the export has it ("About", "/", "Ken" at
     1024px).
-  - Still to do: your confirmation that the page matches all three designs;
-    then Unit 15 is marked complete.
+  - Confirmed by me that the page matches all three designs.
+
+## In Progress
+
 - Feature spec `feature-specs/01-home.md`: Unit 13 is done and waiting for
   review.
 
@@ -193,6 +195,8 @@ change.
       Suggested fix: smaller column gaps on mobile and a non-shrinking dot.
     - Header, 375px: "Get in touch" wraps onto two lines.
     - Contact, 375px: the knot thread crosses the statement text.
+15. **Tablet match (done):** built in two units against
+    `stitch/home-tablet.html` (see Completed).
 
 ### Phase 2: Lumière Couture case study (`/work/lumiere-couture`)
 
