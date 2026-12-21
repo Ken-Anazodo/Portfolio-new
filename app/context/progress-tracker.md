@@ -154,8 +154,8 @@ change.
   - Portrait on tablet (decided by me): full image at its natural ratio from
     768px to 1279px (`md:h-auto`), as in the tablet export; the cropped
     320px portrait stays on desktop (`xl:h-80`) and the 288px crop on mobile.
-    Measured: 686x919 at 768px, 397px high at 1024px, 320px at 1280px and
-    above, 288px at 375px; no sideways scroll.
+    The About heading is left as the export has it ("About", "/", "Ken" at
+    1024px).
   - Still to do: your confirmation that the page matches all three designs;
     then Unit 15 is marked complete.
 - Feature spec `feature-specs/01-home.md`: Unit 13 is done and waiting for
