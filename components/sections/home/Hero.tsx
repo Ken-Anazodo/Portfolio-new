@@ -12,12 +12,36 @@ export function Hero() {
     <Section
       theme="dark"
       id="hero"
-      className="pt-section pb-lg flex min-h-screen flex-col justify-between overflow-hidden"
+      className="px-md md:px-margin pt-24 md:pt-section pb-xl md:pb-lg flex min-h-screen flex-col justify-between overflow-hidden"
     >
+      {/* Thread, mobile: a simpler path with fewer loops */}
+      <svg
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-10 h-full w-full md:hidden"
+        viewBox="0 0 390 844"
+        fill="none"
+        preserveAspectRatio="none"
+      >
+        <circle cx="24" cy="92" r="4" className="fill-accent" />
+        <path
+          className="stroke-accent"
+          strokeWidth="1.5"
+          strokeLinecap="round"
+          d="M 24 92 C 120 110, 290 190, 195 360 C 110 510, 250 670, 195 836"
+        />
+        <circle
+          cx="195"
+          cy="836"
+          r="4"
+          className="fill-dark-surface stroke-accent"
+          strokeWidth="1.5"
+        />
+      </svg>
+
       {/* Living thread */}
       <svg
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-10 h-full w-full"
+        className="pointer-events-none absolute inset-0 z-10 hidden h-full w-full md:block"
         viewBox="0 0 1440 900"
         fill="none"
         preserveAspectRatio="none"
@@ -39,13 +63,13 @@ export function Hero() {
         />
       </svg>
 
-      <div className="gap-gutter pt-lg relative z-20 my-auto grid grid-cols-12 items-center">
+      <div className="gap-x-gutter gap-y-lg md:gap-gutter md:pt-lg relative z-20 my-auto grid grid-cols-12 items-center">
         <div className="col-span-12 lg:col-span-9">
           <DisplayHeading as="h1" size="hero" lines={hero.headline} />
         </div>
 
-        <div className="col-span-12 flex justify-center lg:col-span-3 lg:justify-end">
-          <HeroTile className="border-bone/15 bg-dark-surface-container h-60 w-60 overflow-hidden rounded-lg border">
+        <div className="col-span-12 flex justify-end md:justify-center lg:col-span-3 lg:justify-end">
+          <HeroTile className="border-bone/15 bg-dark-surface-container h-36 w-36 md:h-60 md:w-60 overflow-hidden rounded-lg border">
             <Image
               src={hero.tile.src}
               alt={hero.tile.alt}
@@ -59,12 +83,16 @@ export function Hero() {
         </div>
       </div>
 
-      <div className="gap-gutter border-bone/15 pt-lg relative z-20 grid grid-cols-12 items-end border-t">
+      <div className="gap-x-gutter gap-y-md md:gap-gutter border-bone/15 pt-md md:pt-lg relative z-20 grid grid-cols-12 items-end border-t">
         <MonoLabel className="text-muted-dark col-span-12 max-w-xl md:col-span-7">
           {hero.intro}
         </MonoLabel>
         <div className="col-span-12 flex md:col-span-5 md:justify-end">
-          <EditorialLink href={hero.scrollLink.href} arrow="down">
+          <EditorialLink
+            href={hero.scrollLink.href}
+            arrow="down"
+            className="max-md:min-h-11"
+          >
             {hero.scrollLink.label}
           </EditorialLink>
         </div>

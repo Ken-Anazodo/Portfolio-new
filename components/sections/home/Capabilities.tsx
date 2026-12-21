@@ -1,7 +1,10 @@
+import { Fragment } from "react";
+
 import { Card } from "@/components/ui/Card";
 import { DisplayHeading } from "@/components/ui/DisplayHeading";
 import { MonoLabel } from "@/components/ui/MonoLabel";
 import { Section } from "@/components/ui/Section";
+import { StatusDot } from "@/components/ui/StatusDot";
 import { capabilities } from "@/data/site";
 
 export function Capabilities() {
@@ -11,7 +14,7 @@ export function Capabilities() {
     <Section
       theme="dark"
       id="capabilities"
-      className="flex min-h-screen flex-col justify-between overflow-hidden"
+      className="px-md md:px-margin py-xl md:py-section flex min-h-screen flex-col justify-between gap-lg overflow-hidden md:gap-0"
     >
       <div className="gap-gutter grid grid-cols-12">
         <div className="col-span-12">
@@ -22,11 +25,11 @@ export function Capabilities() {
         </div>
       </div>
 
-      <div className="py-lg relative">
+      <div className="md:py-lg relative">
         {/* Thread arc splitting into the two branches */}
         <svg
           aria-hidden="true"
-          className="h-36 w-full"
+          className="hidden h-36 w-full md:block"
           viewBox="0 0 1200 140"
           fill="none"
           preserveAspectRatio="none"
@@ -58,27 +61,40 @@ export function Capabilities() {
           />
         </svg>
 
-        <div className="gap-gutter pt-md grid grid-cols-12">
-          {capabilities.groups.map((group) => (
-            <Card
-              key={group.title}
-              theme="dark"
-              className="gap-md p-lg col-span-12 md:col-span-6"
-            >
-              <MonoLabel as="h3" size="md" className="text-accent">
-                {group.title}
-              </MonoLabel>
-              <ul className="gap-sm text-mono-md text-bone flex flex-col font-mono uppercase">
-                {group.skills.map((skill) => (
-                  <li
-                    key={skill}
-                    className="border-bone/15 py-sm border-b last:border-b-0"
-                  >
-                    {skill}
-                  </li>
-                ))}
-              </ul>
-            </Card>
+        <div className="gap-md md:gap-gutter md:pt-md flex flex-col md:grid md:grid-cols-12">
+          {capabilities.groups.map((group, index) => (
+            <Fragment key={group.title}>
+              {/* Mobile: a short thread links the two stacked cards. */}
+              {index > 0 && (
+                <div
+                  aria-hidden="true"
+                  className="flex justify-center md:hidden"
+                >
+                  <span className="bg-accent h-6 w-px" />
+                </div>
+              )}
+              <Card
+                theme="dark"
+                className="gap-sm md:gap-md p-md md:p-lg md:col-span-6"
+              >
+                <div className="gap-sm flex items-center">
+                  <StatusDot className="h-2.5 w-2.5 md:hidden" />
+                  <MonoLabel as="h3" size="md" className="text-accent">
+                    {group.title}
+                  </MonoLabel>
+                </div>
+                <ul className="gap-xs md:gap-sm text-mono-sm md:text-mono-md text-bone flex flex-col font-mono uppercase">
+                  {group.skills.map((skill) => (
+                    <li
+                      key={skill}
+                      className="border-bone/15 py-xs md:py-sm border-b last:border-b-0"
+                    >
+                      {skill}
+                    </li>
+                  ))}
+                </ul>
+              </Card>
+            </Fragment>
           ))}
         </div>
       </div>

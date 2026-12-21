@@ -17,6 +17,7 @@ export const projects = [
       },
       {
         title: "Appointment Slot",
+        hideOnMobile: true,
         badge: { label: "Schedule", variant: "outline" },
         body: { kind: "text", text: "Doctor availability & clinic queue sync." },
       },
@@ -43,6 +44,7 @@ export const projects = [
       },
       {
         title: "Top Roles",
+        hideOnMobile: true,
         badge: { label: "Indexed", variant: "muted-text" },
         body: { kind: "text", text: "Backend Engineer · Product Designer · Data Lead" },
       },
@@ -69,6 +71,7 @@ export const projects = [
       },
       {
         title: "Creator Profile",
+        hideOnMobile: true,
         badge: { label: "Verified", variant: "outline" },
         body: { kind: "text", text: "Custom publication feed & author bio." },
       },
@@ -95,6 +98,7 @@ export const projects = [
       },
       {
         title: "Cart Drawer",
+        hideOnMobile: true,
         badge: { label: "AJAX Sync", variant: "ink-tint" },
         body: { kind: "text", text: "Instant quantity updates without reload." },
       },
@@ -116,6 +120,7 @@ export const projects = [
     mockups: [
       {
         title: "Product Grid Tile",
+        hideOnMobile: true,
         badge: { label: "In Stock", variant: "outline" },
         body: { kind: "text", text: "Quick-add variant selector & instant filtering." },
       },
@@ -142,6 +147,7 @@ export const projects = [
     mockups: [
       {
         title: "Project Thumbnail",
+        hideOnMobile: true,
         badge: { label: "Reel", variant: "ink-tint" },
         body: { kind: "text", text: "Full-bleed hover preview with cursor tracking." },
       },
@@ -173,6 +179,7 @@ export const projects = [
       },
       {
         title: "Product Detail",
+        hideOnMobile: true,
         badge: { label: "Bespoke", variant: "accent-text" },
         body: { kind: "text", text: "Private fitting booking & measurement guide." },
       },

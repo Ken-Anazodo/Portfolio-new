@@ -17,6 +17,8 @@ export type MockupBody =
 
 export type ProjectMockup = {
   title: string;
+  /** The mobile design shows two of the three mockups. */
+  hideOnMobile?: true;
   badge: { label: string; variant: BadgeVariant };
   body: MockupBody;
 };

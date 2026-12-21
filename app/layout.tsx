@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Archivo, IBM_Plex_Mono, Inter_Tight } from "next/font/google";
 import { AvailabilityTab } from "@/components/layout/AvailabilityTab";
+import { MobileContactPill } from "@/components/layout/MobileContactPill";
 import { Header } from "@/components/layout/Header";
 import { site } from "@/data/site";
 
@@ -46,6 +47,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <Header />
         <AvailabilityTab />
         {children}
+        <MobileContactPill />
       </body>
     </html>
   );

@@ -76,7 +76,50 @@ change.
 ## In Progress
 
 - Feature spec `feature-specs/01-home.md`: Unit 13 is done and waiting for
-  review. Unit 14 waits for the mobile wireframe.
+  review.
+- Feature spec `feature-specs/02-home-mobile.md` (Unit 14, mobile wireframe
+  match, designed at 390px): in progress. Report approved, mobile menu
+  approved. Units: 1 Header and Hero (done, waiting for review), 2 Intro and
+  How I Work, 3 Capabilities and Selected Work, 4 About to Contact.
+  - **Unit 1 done:** mobile `MobileMenu` client component (MENU button and
+    full-screen overlay: Escape, CLOSE, link click, focus trap, scroll lock,
+    focus returns to MENU, closes if the window grows past `md`),
+    `MobileContactPill` (fixed bottom pill), header padding, Hero (type,
+    spacing, 144px tile, mobile thread), `display-hero-mobile` and
+    `display-section-mobile` tokens set to 56px / 0.84 / -0.085em. Menu
+    labels in `data/site.ts` (`mobileMenu`). Checked in Chrome at 320, 375 and
+    390px (no sideways scroll, menu and Hero match the export), 1440px
+    unchanged, 768px header unchanged. Tap targets 44px or taller.
+  - **Unit 2 done (Intro and How I Work), waiting for review:** Intro gets
+    mobile padding, a straight 64px thread, 8px-tighter spacing, the 84px
+    wordmark (token `wordmark-lg-mobile` now 84px / 1 / -0.04em, shrinks
+    below 390px so it never clips) and a 44px "Download CV" target. How I
+    Work gets the vertical INTERFACE / API / DATA diagram with dots on the
+    left (fixes the INTERFACE overflow and hidden dot) and heading, card and
+    summary spread top, middle and bottom. At 390px both sections match the
+    export (Intro is the same height, 443px). No sideways scroll at 320, 375
+    or 390px. At 768px and 1440px both sections are pixel-identical to the
+    previous commit.
+  - **Unit 3 done (Capabilities and Selected Work), waiting for review:**
+    Capabilities gets stacked cards with a short connector thread, title
+    dots and tighter spacing. Selected Work gets the straight centre thread,
+    stacked header, left-aligned 72px titles (token `display-giant-mobile`,
+    shrinks below 390px so words that fit at 390px still fit), two mockups
+    per project, smaller chart bars, and the icon moved into the footer next
+    to the chips. The mobile design shows two of the three mockups, so each
+    project's hidden one is marked `hideOnMobile` in `data/projects.ts`
+    (first mockup for Beta Disney and Headborn, second for the others). The
+    project link has a 44px tap area with no layout change. At 390px the
+    panels match the export; no sideways scroll at 320, 375 or 390px. At
+    768px and 1440px Capabilities and project panels 1, 3, 6 and 7 are
+    pixel-identical to the previous commit (panels 2, 4 and 5 use the same
+    classes but weren't compared).
+  - Notes: the Contact "Let's talk" wordmark now picks up the 84px token and
+    wraps onto two lines at 390px (no overflow) until Unit 4 matches it to
+    the export. The fixed bottom pill covers the Contact footer until Unit 4 adds
+    bottom padding. The menu link size shrinks below 390px so "CAPABILITIES"
+    doesn't overflow. `display-giant-mobile` and `wordmark-lg-mobile` tokens
+    still need the export's 72px and 84px in Units 3 and 4.
 
 ## Next Up
 

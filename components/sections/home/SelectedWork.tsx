@@ -9,7 +9,7 @@ export function SelectedWork() {
   return (
     <Section theme="dark" id="selected-work" className="px-0 py-0">
       {/* Pinned label */}
-      <div className="px-margin py-sm pointer-events-none sticky top-20 z-30">
+      <div className="px-md md:px-margin py-xs md:py-sm pointer-events-none sticky top-16 md:top-20 z-30">
         <h2
           className={cn(
             glassClasses,
