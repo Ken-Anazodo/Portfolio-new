@@ -100,6 +100,20 @@ change.
     export (Intro is the same height, 443px). No sideways scroll at 320, 375
     or 390px. At 768px and 1440px both sections are pixel-identical to the
     previous commit.
+  - **Unit 3 done (Capabilities and Selected Work), waiting for review:**
+    Capabilities gets stacked cards with a short connector thread, title
+    dots and tighter spacing. Selected Work gets the straight centre thread,
+    stacked header, left-aligned 72px titles (token `display-giant-mobile`,
+    shrinks below 390px so words that fit at 390px still fit), two mockups
+    per project, smaller chart bars, and the icon moved into the footer next
+    to the chips. The mobile design shows two of the three mockups, so each
+    project's hidden one is marked `hideOnMobile` in `data/projects.ts`
+    (first mockup for Beta Disney and Headborn, second for the others). The
+    project link has a 44px tap area with no layout change. At 390px the
+    panels match the export; no sideways scroll at 320, 375 or 390px. At
+    768px and 1440px Capabilities and project panels 1, 3, 6 and 7 are
+    pixel-identical to the previous commit (panels 2, 4 and 5 use the same
+    classes but weren't compared).
   - Notes: the Contact "Let's talk" wordmark now picks up the 84px token and
     wraps onto two lines at 390px (no overflow) until Unit 4 matches it to
     the export. The fixed bottom pill covers the Contact footer until Unit 4 adds

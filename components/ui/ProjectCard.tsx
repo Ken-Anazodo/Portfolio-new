@@ -23,17 +23,20 @@ type ProjectCardProps = Omit<Project, "id"> &
   ProjectArt & { className?: string };
 
 const bars = [
-  "h-6 bg-ink/20",
-  "h-10 bg-ink/40",
-  "h-8 bg-ink/30",
-  "h-14 bg-accent",
-  "h-11 bg-ink",
+  "h-4 md:h-6 bg-ink/20",
+  "h-8 md:h-10 bg-ink/40",
+  "h-6 md:h-8 bg-ink/30",
+  "h-10 md:h-14 bg-accent",
+  "h-8 md:h-11 bg-ink",
 ];
 
 function MockupContent({ body, muted }: { body: MockupBody; muted: string }) {
   if (body.kind === "chart") {
     return (
-      <div aria-hidden="true" className="gap-sm pt-sm flex h-14 items-end">
+      <div
+        aria-hidden="true"
+        className="gap-sm pt-xs md:pt-sm flex h-10 items-end md:h-14"
+      >
         {bars.map((bar) => (
           <span key={bar} className={cn("w-4 rounded-sm", bar)} />
         ))}
@@ -55,6 +58,31 @@ function MockupContent({ body, muted }: { body: MockupBody; muted: string }) {
   );
 }
 
+function ProjectIcon({
+  theme,
+  className,
+  children,
+}: {
+  theme: Project["theme"];
+  className?: string;
+  children: ReactNode;
+}) {
+  return (
+    <svg
+      aria-hidden="true"
+      className={cn(
+        theme === "dark" ? "stroke-bone/70" : "stroke-ink/70",
+        className,
+      )}
+      viewBox="0 0 64 64"
+      fill="none"
+      strokeWidth="1.5"
+    >
+      {children}
+    </svg>
+  );
+}
+
 export function ProjectCard({
   theme,
   category,
@@ -73,25 +101,37 @@ export function ProjectCard({
   return (
     <article
       className={cn(
-        "px-margin py-section relative flex min-h-screen flex-col justify-between overflow-hidden border-t",
+        "px-md md:px-margin py-xl md:py-section gap-lg relative flex min-h-screen flex-col justify-between overflow-hidden border-t md:gap-0",
         colours.surface,
         colours.text,
         colours.border,
         className,
       )}
     >
+      {/* Thread, mobile: a straight line down the middle */}
       <svg
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-0 h-full w-full"
-        viewBox="0 0 1440 900"
+        className="pointer-events-none absolute inset-0 z-0 h-full w-full md:hidden"
+        viewBox="0 0 390 844"
         fill="none"
         preserveAspectRatio="none"
       >
         <path
           className="stroke-accent/70"
           strokeWidth="1.5"
-          d={thread.path}
+          d="M 195 0 L 195 844"
         />
+        <circle cx="195" cy="422" r="4" className="fill-accent" />
+      </svg>
+
+      <svg
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-0 hidden h-full w-full md:block"
+        viewBox="0 0 1440 900"
+        fill="none"
+        preserveAspectRatio="none"
+      >
+        <path className="stroke-accent/70" strokeWidth="1.5" d={thread.path} />
         <circle
           cx={thread.node.x}
           cy={thread.node.y}
@@ -100,15 +140,15 @@ export function ProjectCard({
         />
       </svg>
 
-      <header className="gap-md pt-lg relative z-10 flex flex-wrap items-center justify-between">
+      <header className="gap-xs md:gap-md pt-md md:pt-lg relative z-10 flex flex-col items-start md:flex-row md:flex-wrap md:items-center md:justify-between">
         <MonoLabel as="span" size="md" className={colours.label}>
           {category}
         </MonoLabel>
         <MonoLabel className={colours.muted}>{tagline}</MonoLabel>
       </header>
 
-      <div className="gap-gutter py-xl relative z-10 my-auto grid grid-cols-12 items-center">
-        <div className="col-span-12">
+      <div className="gap-md md:gap-gutter md:py-xl relative z-10 my-auto flex flex-col md:grid md:grid-cols-12 md:items-center">
+        <div className="md:col-span-12">
           <DisplayHeading as="h3" size="giant" lines={[title]} />
         </div>
 
@@ -116,13 +156,14 @@ export function ProjectCard({
           <div
             key={mockup.title}
             className={cn(
-              "col-span-12",
+              "md:col-span-12",
+              mockup.hideOnMobile && "max-md:hidden",
               iconPlacement === "beside" && index === 2
                 ? "md:col-span-3"
                 : "md:col-span-4",
             )}
           >
-            <Card theme={theme}>
+            <Card theme={theme} className="gap-xs md:gap-sm">
               <header className="gap-sm flex items-center justify-between">
                 <MonoLabel as="h4">{mockup.title}</MonoLabel>
                 <Badge variant={mockup.badge.variant} theme={theme}>
@@ -134,39 +175,37 @@ export function ProjectCard({
           </div>
         ))}
 
+        {/* Desktop: the icon sits with the mockups. On mobile it moves to the footer. */}
         <div
           aria-hidden="true"
           className={cn(
-            "col-span-12 flex justify-end",
+            "hidden justify-end md:col-span-12 md:flex",
             iconPlacement === "beside" && "md:col-span-1",
           )}
         >
-          <svg
-            className={cn(
-              "h-16 w-16",
-              theme === "dark" ? "stroke-bone/70" : "stroke-ink/70",
-            )}
-            viewBox="0 0 64 64"
-            fill="none"
-            strokeWidth="1.5"
-          >
+          <ProjectIcon theme={theme} className="h-16 w-16">
             {icon}
-          </svg>
+          </ProjectIcon>
         </div>
       </div>
 
       <footer
         className={cn(
-          "gap-md pt-lg relative z-10 flex flex-wrap items-center justify-between border-t",
+          "gap-md pt-md md:pt-lg relative z-10 flex flex-col border-t md:flex-row md:flex-wrap md:items-center md:justify-between",
           colours.border,
         )}
       >
-        <div className="gap-sm flex flex-wrap items-center">
-          {stack.map((item) => (
-            <Chip key={item} theme={theme}>
-              {item}
-            </Chip>
-          ))}
+        <div className="gap-sm flex items-center justify-between md:contents">
+          <div className="gap-xs md:gap-sm flex flex-wrap items-center">
+            {stack.map((item) => (
+              <Chip key={item} theme={theme} className="px-sm md:px-md">
+                {item}
+              </Chip>
+            ))}
+          </div>
+          <ProjectIcon theme={theme} className="h-10 w-10 shrink-0 md:hidden">
+            {icon}
+          </ProjectIcon>
         </div>
         <EditorialLink
           href={link.href}
@@ -174,6 +213,7 @@ export function ProjectCard({
           size="md"
           arrow="external"
           underline={theme}
+          className="self-end max-md:before:absolute max-md:before:-inset-y-3.5 max-md:before:inset-x-0 max-md:before:content-[''] md:self-auto"
         >
           {link.label}
         </EditorialLink>

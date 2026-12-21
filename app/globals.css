@@ -43,9 +43,9 @@
   --text-display-giant--line-height: 180px;
   --text-display-giant--letter-spacing: -0.085em;
   --text-display-giant--font-weight: 800;
-  --text-display-giant-mobile: 32px;
-  --text-display-giant-mobile--line-height: 30px;
-  --text-display-giant-mobile--letter-spacing: -0.04em;
+  --text-display-giant-mobile: 72px;
+  --text-display-giant-mobile--line-height: 0.84;
+  --text-display-giant-mobile--letter-spacing: -0.09em;
   --text-display-giant-mobile--font-weight: 800;
 
   --text-display-hero: 132px;
