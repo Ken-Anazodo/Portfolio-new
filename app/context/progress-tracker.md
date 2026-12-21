@@ -92,6 +92,10 @@ change.
     one-line Working Together titles, no knot thread in Contact, stacked
     Footer with `shortLabel` "Top". The Header wrap and the Contact knot
     issues are fixed too.
+  - Menu buttons fix (after Unit 15): MENU and CLOSE were 44px tall
+    (`min-h-11`) against the export's 26px. They now use the invisible
+    `tap-area-mobile` area instead and match the export (66.2x26 and 74.2x26
+    at the same positions at 375 and 390px); the touch area is 52px high.
   - Shared: `tap-area-mobile` and `tap-area-down` classes give 44px tap
     areas without moving the layout. Large display text shrinks below 390px
     so nothing clips. No sideways scroll at 320, 375 or 390px.

@@ -17,7 +17,7 @@ export function Footer({ className }: FooterProps) {
         className,
       )}
     >
-      <ul className="gap-sm md:gap-md flex flex-wrap items-center max-md:col-span-2">
+      <ul className="gap-x-sm gap-y-md md:gap-md flex flex-wrap items-center max-md:col-span-2">
         {socialLinks.map((link, index) => (
           <Fragment key={link.label}>
             {index > 0 && <li aria-hidden="true">·</li>}
