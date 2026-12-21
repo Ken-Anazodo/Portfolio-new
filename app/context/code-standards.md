@@ -92,8 +92,16 @@ designs. Read them together with `overview.md` (what we're building) and
   don't repeat dark/light class sets inside components.
 - Merge class names with `cn()` from `lib/utils.ts`; every reusable component
   accepts a `className` prop.
-- Mobile-first: write the mobile class first, then override at `md:` / `lg:`
-  (e.g. `text-display-hero-mobile md:text-display-hero`).
+- Mobile-first: write the mobile class first, then override at `md:` for
+  tablet and `xl:` for desktop (`lg:` only for the 12-column splits that begin
+  at 1024px). Mobile and desktop are locked designs; tablet-only values use
+  `md:` together with `max-xl:` when they must not reach desktop (e.g.
+  `md:max-xl:text-balance`).
+- Tap targets are at least 44px. Use `tap-area-mobile` or `tap-area-down` for
+  links shorter than 44px; they cover mobile and tablet (below 1280px) and
+  don't move the layout.
+- Pointer effects use pointer events and check `pointerType === "mouse"`, so
+  a touch tap never leaves an effect stuck (see `HeroTile`).
 - Arbitrary values (`min-h-[1024px]`, `translate-x-[3px]`) are allowed only
   when they come straight from the design and no token fits.
 - Global CSS is limited to tokens, base styles and the shared motion classes

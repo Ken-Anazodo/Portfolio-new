@@ -50,6 +50,9 @@ function MockupContent({ body, muted }: { body: MockupBody; muted: string }) {
         body.kind === "code"
           ? "text-mono-sm font-mono tabular-nums"
           : "font-body text-body-md",
+        body.kind === "text" &&
+          body.balanceOnTablet &&
+          "md:max-xl:text-balance",
         muted,
       )}
     >

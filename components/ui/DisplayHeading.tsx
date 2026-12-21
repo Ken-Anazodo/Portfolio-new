@@ -13,7 +13,7 @@ type DisplayHeadingProps = Omit<ComponentPropsWithoutRef<"h2">, "children"> & {
 const sizeClasses = {
   giant:
     // Below 390px the size shrinks so a word that fits at 390px still fits.
-    "text-display-giant-mobile md:text-display-giant md:text-center break-words max-md:[font-size:min(var(--text-display-giant-mobile),calc((100vw-2rem)/4.97))]",
+    "text-display-giant-mobile md:text-display-giant-tablet xl:text-display-giant md:text-center break-words max-md:[font-size:min(var(--text-display-giant-mobile),calc((100vw-2rem)/4.97))]",
   hero: "text-display-hero-mobile md:text-display-hero md:text-balance",
   section:
     "text-display-section-mobile md:text-display-section md:text-balance",

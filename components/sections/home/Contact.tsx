@@ -31,7 +31,7 @@ export function Contact() {
           className="max-w-2xl"
         />
 
-        <h2 className="font-wordmark text-wordmark-lg-mobile md:text-wordmark-lg text-bone">
+        <h2 className="font-wordmark text-wordmark-lg-mobile md:text-wordmark-lg-tablet xl:text-wordmark-lg text-bone">
           {contact.headline}
         </h2>
 

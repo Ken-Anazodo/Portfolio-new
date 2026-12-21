@@ -101,6 +101,34 @@ change.
 
 ## In Progress
 
+- **Unit 15, tablet match** (`feature-specs/03-home-tablet.md`): in progress.
+  Mapping approved: mobile below 768px, tablet 768-1279px, desktop `xl:`
+  (1280px+); two units.
+  - Unit 1, tablet type sizes (code done, waiting for review): new
+    `display-giant-tablet` (88px) and `wordmark-lg-tablet` (132px) tokens;
+    the 220px / 280px sizes now start at `xl:` (`DisplayHeading`, Intro
+    wordmark, Contact wordmark). New optional `balanceOnTablet` on text
+    mockups (`types/project.ts`, `data/projects.ts`, `ProjectCard`) for
+    "Variant picker & live stock state.". Type check, lint and build pass;
+    `/` is still static. Browser checks (headless Chrome, dev server): sizes
+    correct at 768, 834, 1024 and 1279px (88px / 132px) and 220px / 280px
+    from 1280px; no horizontal overflow at 375 to 1440px; no console
+    errors; 375px, 1280px and 1440px match the previous code.
+  - Unit 2, tablet touch fixes and verification (code done, waiting for
+    review): the tap-area classes now also cover 768-1279px (extra 4px
+    sideways for narrow links) and are added to the header nav links, the
+    header "Get in touch" button and "Download CV"; every link has a tap area
+    of at least 44px at 768, 1024, 1279 and 375px. `HeroTile` uses
+    `pointermove` and only tilts for a real mouse, so a touch tap no longer
+    leaves it tilted (this fixes mobile too). Re-checked: no overflow at 375
+    to 1440px, no console output, sizes unchanged, 1280px and 1440px match
+    the old code, 375px differs only by the pulsing availability dot.
+  - Lighthouse (local production build): Performance 100, Accessibility 100,
+    Best Practices 100, SEO 100 on both mobile and desktop.
+  - `ui-context.md` and `code-standards.md` updated with the breakpoint
+    mapping (tablet = `md:`, desktop = `xl:`), tap-area and pointer rules.
+  - Still to do: your confirmation that the page matches all three designs;
+    then Unit 15 is marked complete.
 - Feature spec `feature-specs/01-home.md`: Unit 13 is done and waiting for
   review.
 
