@@ -10,31 +10,31 @@ export function WorkingTogether() {
     <Section
       theme="dark"
       id="working-together"
-      className="border-bone/15 border-t"
+      className="border-bone/15 px-md md:px-margin py-xl md:py-section border-t max-md:flex max-md:flex-col max-md:gap-lg"
     >
-      <div className="gap-gutter pb-xl grid grid-cols-12">
-        <div className="col-span-12 lg:col-span-5">
+      <div className="gap-md md:gap-gutter md:pb-xl flex flex-col md:grid md:grid-cols-12">
+        <div className="md:col-span-12 lg:col-span-5">
           <h2 className="font-headline text-headline-md">
-            <span className="block">{lead}</span>
-            <span className="block">{followUp}</span>
+            <span className="md:block">{lead}</span>{" "}
+            <span className="md:block">{followUp}</span>
           </h2>
         </div>
-        <div className="col-span-12 lg:col-span-7">
+        <div className="md:col-span-12 lg:col-span-7">
           <Statement theme="dark" lines={workingTogether.statement} />
         </div>
       </div>
 
-      <div className="gap-gutter grid grid-cols-1 items-stretch md:grid-cols-2">
+      <div className="gap-md md:gap-gutter grid grid-cols-1 items-stretch md:grid-cols-2">
         {workingTogether.principles.map(({ title: [first, second], body }) => (
           <Card
             key={first}
             as="article"
             theme="dark"
-            className="gap-lg p-lg h-full justify-between"
+            className="gap-sm md:gap-lg p-md md:p-lg h-full justify-between"
           >
             <h3 className="font-headline text-title-card">
-              <span className="block">{first}</span>
-              <span className="block">{second}</span>
+              <span className="md:block">{first}</span>{" "}
+              <span className="md:block">{second}</span>
             </h3>
             <p className="font-body text-body-md text-muted-dark text-pretty">
               {body}

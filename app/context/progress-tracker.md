@@ -114,12 +114,24 @@ change.
     768px and 1440px Capabilities and project panels 1, 3, 6 and 7 are
     pixel-identical to the previous commit (panels 2, 4 and 5 use the same
     classes but weren't compared).
-  - Notes: the Contact "Let's talk" wordmark now picks up the 84px token and
-    wraps onto two lines at 390px (no overflow) until Unit 4 matches it to
-    the export. The fixed bottom pill covers the Contact footer until Unit 4 adds
-    bottom padding. The menu link size shrinks below 390px so "CAPABILITIES"
-    doesn't overflow. `display-giant-mobile` and `wordmark-lg-mobile` tokens
-    still need the export's 72px and 84px in Units 3 and 4.
+  - **Unit 4 done (About to Contact), waiting for review:** About
+    (84px heading that shrinks below 390px, portrait before the bios,
+    stacked detail rows), Working Together (one-line headings and titles on
+    mobile, `p-md` cards), Imprint (smaller fingerprint, tighter spacing),
+    Contact (no knot on mobile, 84px "Let's talk", stacked button and reply
+    note, `pb-24`) and Footer (links row, then copyright with "Top ↑";
+    `shortLabel` "Top" in `data/site.ts`). New `tap-area-mobile` and
+    `tap-area-down` classes in `globals.css` give 44px tap areas without
+    moving the layout; Hero and project links now use them too. At 390px
+    About, Working Together, Imprint and Contact are the same height as the
+    export (1310, 821, 793, 599px) and look the same. No sideways scroll at
+    320, 375 or 390px. At 768px and 1440px all four are pixel-identical to
+    the previous commit.
+  - **Final checks:** Lighthouse mobile, local production build: Performance
+    100, Accessibility 100, Best Practices 100, SEO 100.
+  - Notes: the menu link size shrinks below 390px so "CAPABILITIES" doesn't
+    overflow. Unit 14 stays open until I've confirmed the page matches both
+    designs.
 
 ## Next Up
 
@@ -146,8 +158,9 @@ change.
 12. **Contact:** "Let's talk", email button, Footer placement.
 13. **Page polish:** full-page check against the Stitch design at 1440px and
     375px, Open Graph image, Lighthouse run.
-14. **Mobile wireframe match:** waits for the mobile wireframe export. Mobile
-    issues that the export also has, to check against it:
+14. **Mobile wireframe match:** built in four units (see In Progress),
+    against `stitch/home-mobile.html`. Mobile issues that the export also
+    had, now fixed:
     - How I Work, 375px: "INTERFACE" overflows its column and hides its dot.
       Suggested fix: smaller column gaps on mobile and a non-shrinking dot.
     - Header, 375px: "Get in touch" wraps onto two lines.

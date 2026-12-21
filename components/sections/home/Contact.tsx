@@ -10,12 +10,12 @@ export function Contact() {
     <Section
       theme="accent"
       id="contact"
-      className="pt-section pb-lg overflow-hidden"
+      className="px-md md:px-margin pt-xl md:pt-section pb-24 md:pb-lg overflow-hidden"
     >
       {/* Thread that ends in a loose knot with an arrow node */}
       <svg
         aria-hidden="true"
-        className="stroke-bone/75 pointer-events-none absolute top-0 right-16 h-72 w-72"
+        className="stroke-bone/75 pointer-events-none absolute top-0 right-16 hidden h-72 w-72 md:block"
         viewBox="0 0 280 280"
         fill="none"
         strokeWidth="1.5"
@@ -24,19 +24,18 @@ export function Contact() {
         <path d="M 186 222 L 198 230 L 188 242" />
       </svg>
 
-      <div className="gap-xl relative z-10 flex flex-col">
+      <div className="gap-lg md:gap-xl relative z-10 flex flex-col">
         <Statement
           theme="accent"
           lines={contact.statement}
           className="max-w-2xl"
         />
 
-        {/* `max-md:` because the desktop size keeps its own line height and spacing in the design. */}
-        <h2 className="font-wordmark text-wordmark-lg-mobile md:text-wordmark-lg text-bone max-md:leading-none max-md:tracking-tight">
+        <h2 className="font-wordmark text-wordmark-lg-mobile md:text-wordmark-lg text-bone">
           {contact.headline}
         </h2>
 
-        <div className="gap-lg flex flex-wrap items-center">
+        <div className="gap-md md:gap-lg flex flex-col items-start md:flex-row md:flex-wrap md:items-center">
           {/* The accent focus outline is too faint on the orange background. */}
           <Button
             href={contact.emailLink.href}

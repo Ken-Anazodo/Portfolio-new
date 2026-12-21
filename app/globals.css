@@ -79,9 +79,9 @@
   --text-headline-about--line-height: 144px;
   --text-headline-about--letter-spacing: -0.04em;
   --text-headline-about--font-weight: 700;
-  --text-headline-about-mobile: 32px;
-  --text-headline-about-mobile--line-height: 32px;
-  --text-headline-about-mobile--letter-spacing: -0.03em;
+  --text-headline-about-mobile: 84px;
+  --text-headline-about-mobile--line-height: 1;
+  --text-headline-about-mobile--letter-spacing: -0.04em;
   --text-headline-about-mobile--font-weight: 700;
 
   --text-statement-lg: 50px;
@@ -198,6 +198,21 @@
   }
   .editorial-link:hover .arrow-nudge {
     transform: translate(3px, -3px);
+  }
+
+  /* Tap area of at least 44px on small screens without moving the layout */
+  @media (max-width: 767px) {
+    .tap-area-mobile::before {
+      content: "";
+      position: absolute;
+      inset: -14px 0;
+    }
+    /* For a link with another link right above it: grows downwards only. */
+    .tap-area-down::before {
+      content: "";
+      position: absolute;
+      inset: 0 -6px -28px;
+    }
   }
 
   /* Living thread */

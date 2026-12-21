@@ -213,7 +213,7 @@ export function ProjectCard({
           size="md"
           arrow="external"
           underline={theme}
-          className="self-end max-md:before:absolute max-md:before:-inset-y-3.5 max-md:before:inset-x-0 max-md:before:content-[''] md:self-auto"
+          className="self-end tap-area-mobile md:self-auto"
         >
           {link.label}
         </EditorialLink>

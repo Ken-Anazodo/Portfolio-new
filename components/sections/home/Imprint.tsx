@@ -5,8 +5,12 @@ import { imprint } from "@/data/site";
 
 export function Imprint() {
   return (
-    <Section theme="light" id="imprint" className="overflow-hidden">
-      <div className="gap-gutter grid grid-cols-12 items-center">
+    <Section
+      theme="light"
+      id="imprint"
+      className="px-md md:px-margin py-xl md:py-section overflow-hidden"
+    >
+      <div className="gap-x-gutter gap-y-lg md:gap-gutter grid grid-cols-12 items-center">
         <div className="gap-lg col-span-12 flex flex-col lg:col-span-7">
           <DisplayHeading size="section" lines={imprint.headline} />
 
@@ -14,7 +18,7 @@ export function Imprint() {
             {imprint.body}
           </p>
 
-          <div className="pt-md gap-xs flex flex-col">
+          <div className="md:pt-md gap-xs flex flex-col">
             <p className="font-display text-headline-md uppercase">
               {imprint.signature.name}
             </p>
@@ -30,7 +34,7 @@ export function Imprint() {
           className="col-span-12 flex justify-center lg:col-span-5 lg:justify-end"
         >
           <svg
-            className="stroke-accent h-96 w-80"
+            className="stroke-accent h-64 w-56 md:h-96 md:w-80"
             viewBox="0 0 320 400"
             fill="none"
             strokeWidth="1.5"

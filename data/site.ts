@@ -1,5 +1,7 @@
 export type NavLink = {
   label: string;
+  /** Shorter label for small screens. */
+  shortLabel?: string;
   href: string;
 };
 
@@ -39,7 +41,11 @@ export const mobileMenu = {
   dialogLabel: "Mobile navigation menu",
 } as const;
 
-export const backToTopLink: NavLink = { label: "Back to top", href: "/#hero" };
+export const backToTopLink: NavLink = {
+  label: "Back to top",
+  shortLabel: "Top",
+  href: "/#hero",
+};
 
 // Placeholder URLs from the design, until the real profiles are supplied.
 export const socialLinks: readonly SocialLink[] = [
