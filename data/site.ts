@@ -32,6 +32,13 @@ export const contactLink: NavLink = {
   href: "/#contact",
 };
 
+// Labels for the mobile menu button and its full-screen overlay.
+export const mobileMenu = {
+  openLabel: "Menu",
+  closeLabel: "Close",
+  dialogLabel: "Mobile navigation menu",
+} as const;
+
 export const backToTopLink: NavLink = { label: "Back to top", href: "/#hero" };
 
 // Placeholder URLs from the design, until the real profiles are supplied.
@@ -134,10 +141,7 @@ export const about = {
 
 export const workingTogether = {
   headline: ["Working /", "together"],
-  statement: [
-    "What you can count on,",
-    "whatever the size of the project.",
-  ],
+  statement: ["What you can count on,", "whatever the size of the project."],
   principles: [
     {
       title: ["Front to back,", "one person"],

@@ -52,18 +52,18 @@
   --text-display-hero--line-height: 108px;
   --text-display-hero--letter-spacing: -0.085em;
   --text-display-hero--font-weight: 800;
-  --text-display-hero-mobile: 32px;
-  --text-display-hero-mobile--line-height: 30px;
-  --text-display-hero-mobile--letter-spacing: -0.04em;
+  --text-display-hero-mobile: 56px;
+  --text-display-hero-mobile--line-height: 0.84;
+  --text-display-hero-mobile--letter-spacing: -0.085em;
   --text-display-hero-mobile--font-weight: 800;
 
   --text-display-section: 80px;
   --text-display-section--line-height: 68px;
   --text-display-section--letter-spacing: -0.085em;
   --text-display-section--font-weight: 800;
-  --text-display-section-mobile: 32px;
-  --text-display-section-mobile--line-height: 30px;
-  --text-display-section-mobile--letter-spacing: -0.04em;
+  --text-display-section-mobile: 56px;
+  --text-display-section-mobile--line-height: 0.84;
+  --text-display-section-mobile--letter-spacing: -0.085em;
   --text-display-section-mobile--font-weight: 800;
 
   --text-wordmark-lg: 280px;

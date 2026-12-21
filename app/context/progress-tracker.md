@@ -76,7 +76,24 @@ change.
 ## In Progress
 
 - Feature spec `feature-specs/01-home.md`: Unit 13 is done and waiting for
-  review. Unit 14 waits for the mobile wireframe.
+  review.
+- Feature spec `feature-specs/02-home-mobile.md` (Unit 14, mobile wireframe
+  match, designed at 390px): in progress. Report approved, mobile menu
+  approved. Units: 1 Header and Hero (done, waiting for review), 2 Intro and
+  How I Work, 3 Capabilities and Selected Work, 4 About to Contact.
+  - **Unit 1 done:** mobile `MobileMenu` client component (MENU button and
+    full-screen overlay: Escape, CLOSE, link click, focus trap, scroll lock,
+    focus returns to MENU, closes if the window grows past `md`),
+    `MobileContactPill` (fixed bottom pill), header padding, Hero (type,
+    spacing, 144px tile, mobile thread), `display-hero-mobile` and
+    `display-section-mobile` tokens set to 56px / 0.84 / -0.085em. Menu
+    labels in `data/site.ts` (`mobileMenu`). Checked in Chrome at 320, 375 and
+    390px (no sideways scroll, menu and Hero match the export), 1440px
+    unchanged, 768px header unchanged. Tap targets 44px or taller.
+  - Notes: the fixed bottom pill covers the Contact footer until Unit 4 adds
+    bottom padding. The menu link size shrinks below 390px so "CAPABILITIES"
+    doesn't overflow. `display-giant-mobile` and `wordmark-lg-mobile` tokens
+    still need the export's 72px and 84px in Units 3 and 4.
 
 ## Next Up
 

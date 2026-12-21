@@ -14,8 +14,9 @@ const sizeClasses = {
   // `max-md:` because the desktop size keeps its own line height in the design.
   giant:
     "text-display-giant-mobile md:text-display-giant text-center break-words max-md:leading-none",
-  hero: "text-display-hero-mobile md:text-display-hero text-balance",
-  section: "text-display-section-mobile md:text-display-section text-balance",
+  hero: "text-display-hero-mobile md:text-display-hero md:text-balance",
+  section:
+    "text-display-section-mobile md:text-display-section md:text-balance",
 };
 
 export function DisplayHeading({
