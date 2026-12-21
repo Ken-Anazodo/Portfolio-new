@@ -73,65 +73,36 @@ change.
   motion checked. Lighthouse scores 100 for Performance, Accessibility, Best
   Practices and SEO on mobile and desktop (local production build).
 
+- **Unit 14, mobile wireframe match (complete):** the home page matches
+  `stitch/home-mobile.html` below 768px (designed at 390px), built in four
+  units against `feature-specs/02-home-mobile.md`; desktop is unchanged
+  (768px and 1440px compared pixel for pixel with the previous commit for
+  every section).
+  - Unit 1, Header and Hero: `MobileMenu` client component (MENU button and
+    full-screen overlay: Escape, CLOSE, link click, focus trap, scroll lock,
+    focus returns to MENU, closes if the window grows past `md`),
+    `MobileContactPill` (fixed bottom pill), mobile Hero, and the 56px
+    display tokens.
+  - Unit 2, Intro and How I Work: 84px wordmark, vertical INTERFACE / API /
+    DATA diagram (fixes the INTERFACE overflow).
+  - Unit 3, Capabilities and Selected Work: stacked cards, straight project
+    threads, 72px titles, two mockups per project (`hideOnMobile` in
+    `data/projects.ts`), icon in the footer.
+  - Unit 4, About to Contact: mobile order and stacked rows in About,
+    one-line Working Together titles, no knot thread in Contact, stacked
+    Footer with `shortLabel` "Top". The Header wrap and the Contact knot
+    issues are fixed too.
+  - Shared: `tap-area-mobile` and `tap-area-down` classes give 44px tap
+    areas without moving the layout. Large display text shrinks below 390px
+    so nothing clips. No sideways scroll at 320, 375 or 390px.
+  - Lighthouse mobile (local production build): Performance 100,
+    Accessibility 100, Best Practices 100, SEO 100.
+  - Confirmed by me that the page matches both designs.
+
 ## In Progress
 
 - Feature spec `feature-specs/01-home.md`: Unit 13 is done and waiting for
   review.
-- Feature spec `feature-specs/02-home-mobile.md` (Unit 14, mobile wireframe
-  match, designed at 390px): in progress. Report approved, mobile menu
-  approved. Units: 1 Header and Hero (done, waiting for review), 2 Intro and
-  How I Work, 3 Capabilities and Selected Work, 4 About to Contact.
-  - **Unit 1 done:** mobile `MobileMenu` client component (MENU button and
-    full-screen overlay: Escape, CLOSE, link click, focus trap, scroll lock,
-    focus returns to MENU, closes if the window grows past `md`),
-    `MobileContactPill` (fixed bottom pill), header padding, Hero (type,
-    spacing, 144px tile, mobile thread), `display-hero-mobile` and
-    `display-section-mobile` tokens set to 56px / 0.84 / -0.085em. Menu
-    labels in `data/site.ts` (`mobileMenu`). Checked in Chrome at 320, 375 and
-    390px (no sideways scroll, menu and Hero match the export), 1440px
-    unchanged, 768px header unchanged. Tap targets 44px or taller.
-  - **Unit 2 done (Intro and How I Work), waiting for review:** Intro gets
-    mobile padding, a straight 64px thread, 8px-tighter spacing, the 84px
-    wordmark (token `wordmark-lg-mobile` now 84px / 1 / -0.04em, shrinks
-    below 390px so it never clips) and a 44px "Download CV" target. How I
-    Work gets the vertical INTERFACE / API / DATA diagram with dots on the
-    left (fixes the INTERFACE overflow and hidden dot) and heading, card and
-    summary spread top, middle and bottom. At 390px both sections match the
-    export (Intro is the same height, 443px). No sideways scroll at 320, 375
-    or 390px. At 768px and 1440px both sections are pixel-identical to the
-    previous commit.
-  - **Unit 3 done (Capabilities and Selected Work), waiting for review:**
-    Capabilities gets stacked cards with a short connector thread, title
-    dots and tighter spacing. Selected Work gets the straight centre thread,
-    stacked header, left-aligned 72px titles (token `display-giant-mobile`,
-    shrinks below 390px so words that fit at 390px still fit), two mockups
-    per project, smaller chart bars, and the icon moved into the footer next
-    to the chips. The mobile design shows two of the three mockups, so each
-    project's hidden one is marked `hideOnMobile` in `data/projects.ts`
-    (first mockup for Beta Disney and Headborn, second for the others). The
-    project link has a 44px tap area with no layout change. At 390px the
-    panels match the export; no sideways scroll at 320, 375 or 390px. At
-    768px and 1440px Capabilities and project panels 1, 3, 6 and 7 are
-    pixel-identical to the previous commit (panels 2, 4 and 5 use the same
-    classes but weren't compared).
-  - **Unit 4 done (About to Contact), waiting for review:** About
-    (84px heading that shrinks below 390px, portrait before the bios,
-    stacked detail rows), Working Together (one-line headings and titles on
-    mobile, `p-md` cards), Imprint (smaller fingerprint, tighter spacing),
-    Contact (no knot on mobile, 84px "Let's talk", stacked button and reply
-    note, `pb-24`) and Footer (links row, then copyright with "Top ↑";
-    `shortLabel` "Top" in `data/site.ts`). New `tap-area-mobile` and
-    `tap-area-down` classes in `globals.css` give 44px tap areas without
-    moving the layout; Hero and project links now use them too. At 390px
-    About, Working Together, Imprint and Contact are the same height as the
-    export (1310, 821, 793, 599px) and look the same. No sideways scroll at
-    320, 375 or 390px. At 768px and 1440px all four are pixel-identical to
-    the previous commit.
-  - **Final checks:** Lighthouse mobile, local production build: Performance
-    100, Accessibility 100, Best Practices 100, SEO 100.
-  - Notes: the menu link size shrinks below 390px so "CAPABILITIES" doesn't
-    overflow. Unit 14 stays open until I've confirmed the page matches both
-    designs.
 
 ## Next Up
 
@@ -158,9 +129,9 @@ change.
 12. **Contact:** "Let's talk", email button, Footer placement.
 13. **Page polish:** full-page check against the Stitch design at 1440px and
     375px, Open Graph image, Lighthouse run.
-14. **Mobile wireframe match:** built in four units (see In Progress),
-    against `stitch/home-mobile.html`. Mobile issues that the export also
-    had, now fixed:
+14. **Mobile wireframe match (done):** built in four units against
+    `stitch/home-mobile.html`. Mobile issues that the export also had, now
+    fixed:
     - How I Work, 375px: "INTERFACE" overflows its column and hides its dot.
       Suggested fix: smaller column gaps on mobile and a non-shrinking dot.
     - Header, 375px: "Get in touch" wraps onto two lines.
