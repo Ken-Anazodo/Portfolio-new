@@ -70,9 +70,9 @@
   --text-wordmark-lg--line-height: 240px;
   --text-wordmark-lg--letter-spacing: -0.04em;
   --text-wordmark-lg--font-weight: 700;
-  --text-wordmark-lg-mobile: 32px;
-  --text-wordmark-lg-mobile--line-height: 32px;
-  --text-wordmark-lg-mobile--letter-spacing: -0.03em;
+  --text-wordmark-lg-mobile: 84px;
+  --text-wordmark-lg-mobile--line-height: 1;
+  --text-wordmark-lg-mobile--letter-spacing: -0.04em;
   --text-wordmark-lg-mobile--font-weight: 700;
 
   --text-headline-about: 160px;

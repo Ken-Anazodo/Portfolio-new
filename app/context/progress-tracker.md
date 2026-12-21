@@ -90,7 +90,19 @@ change.
     labels in `data/site.ts` (`mobileMenu`). Checked in Chrome at 320, 375 and
     390px (no sideways scroll, menu and Hero match the export), 1440px
     unchanged, 768px header unchanged. Tap targets 44px or taller.
-  - Notes: the fixed bottom pill covers the Contact footer until Unit 4 adds
+  - **Unit 2 done (Intro and How I Work), waiting for review:** Intro gets
+    mobile padding, a straight 64px thread, 8px-tighter spacing, the 84px
+    wordmark (token `wordmark-lg-mobile` now 84px / 1 / -0.04em, shrinks
+    below 390px so it never clips) and a 44px "Download CV" target. How I
+    Work gets the vertical INTERFACE / API / DATA diagram with dots on the
+    left (fixes the INTERFACE overflow and hidden dot) and heading, card and
+    summary spread top, middle and bottom. At 390px both sections match the
+    export (Intro is the same height, 443px). No sideways scroll at 320, 375
+    or 390px. At 768px and 1440px both sections are pixel-identical to the
+    previous commit.
+  - Notes: the Contact "Let's talk" wordmark now picks up the 84px token and
+    wraps onto two lines at 390px (no overflow) until Unit 4 matches it to
+    the export. The fixed bottom pill covers the Contact footer until Unit 4 adds
     bottom padding. The menu link size shrinks below 390px so "CAPABILITIES"
     doesn't overflow. `display-giant-mobile` and `wordmark-lg-mobile` tokens
     still need the export's 72px and 84px in Units 3 and 4.
