@@ -54,7 +54,7 @@ export function Intro() {
               href={intro.cvLink.href}
               size="md"
               arrow="external"
-              className="text-bone max-md:min-h-11"
+              className="text-bone tap-area-mobile max-md:min-h-11"
             >
               {intro.cvLink.label}
             </EditorialLink>
@@ -72,7 +72,7 @@ export function Intro() {
           {intro.wordmark.eyebrow}
         </MonoLabel>
         {/* Shrinks below 390px so the word never clips. */}
-        <p className="font-wordmark text-wordmark-lg-mobile md:text-wordmark-lg text-bone max-md:[font-size:min(var(--text-wordmark-lg-mobile),calc((100vw-2rem)/4.2))]">
+        <p className="font-wordmark text-wordmark-lg-mobile md:text-wordmark-lg-tablet xl:text-wordmark-lg text-bone max-md:[font-size:min(var(--text-wordmark-lg-mobile),calc((100vw-2rem)/4.2))]">
           {intro.wordmark.word}
         </p>
       </div>

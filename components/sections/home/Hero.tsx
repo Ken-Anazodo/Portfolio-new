@@ -91,7 +91,7 @@ export function Hero() {
           <EditorialLink
             href={hero.scrollLink.href}
             arrow="down"
-            className="max-md:min-h-11"
+            className="tap-area-mobile"
           >
             {hero.scrollLink.label}
           </EditorialLink>

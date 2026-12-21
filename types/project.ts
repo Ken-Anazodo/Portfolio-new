@@ -11,7 +11,12 @@ export type BadgeVariant =
 
 /** What a mockup card shows under its header. */
 export type MockupBody =
-  | { kind: "text"; text: string }
+  | {
+      kind: "text";
+      text: string;
+      /** Balance the line breaks on tablet widths only. */
+      balanceOnTablet?: boolean;
+    }
   | { kind: "code"; text: string }
   | { kind: "chart" };
 

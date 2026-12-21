@@ -79,7 +79,7 @@ export function MobileMenu({ links, contact }: MobileMenuProps) {
 
   const pill = cn(
     glassClasses,
-    "px-md py-xs text-mono-sm text-bone pointer-events-auto min-h-11 rounded-full font-mono uppercase",
+    "px-md py-xs text-mono-sm text-bone pointer-events-auto tap-area-mobile relative rounded-full font-mono uppercase",
   );
 
   return (

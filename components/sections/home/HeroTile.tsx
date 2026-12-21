@@ -25,8 +25,9 @@ export function HeroTile({ children, className }: HeroTileProps) {
       tile.style.transform = "";
     };
 
-    const handleMove = (event: MouseEvent) => {
-      if (reducedMotion.matches) return;
+    // Touch taps also fire a mouse event; only a real mouse should tilt.
+    const handleMove = (event: PointerEvent) => {
+      if (reducedMotion.matches || event.pointerType !== "mouse") return;
 
       const rect = tile.getBoundingClientRect();
       const x =
@@ -38,12 +39,12 @@ export function HeroTile({ children, className }: HeroTileProps) {
     };
 
     const root = document.documentElement;
-    document.addEventListener("mousemove", handleMove);
+    document.addEventListener("pointermove", handleMove);
     root.addEventListener("mouseleave", reset);
     reducedMotion.addEventListener("change", reset);
 
     return () => {
-      document.removeEventListener("mousemove", handleMove);
+      document.removeEventListener("pointermove", handleMove);
       root.removeEventListener("mouseleave", reset);
       reducedMotion.removeEventListener("change", reset);
       reset();

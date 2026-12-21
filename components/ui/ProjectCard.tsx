@@ -50,6 +50,9 @@ function MockupContent({ body, muted }: { body: MockupBody; muted: string }) {
         body.kind === "code"
           ? "text-mono-sm font-mono tabular-nums"
           : "font-body text-body-md",
+        body.kind === "text" &&
+          body.balanceOnTablet &&
+          "md:max-xl:text-balance",
         muted,
       )}
     >
@@ -156,11 +159,9 @@ export function ProjectCard({
           <div
             key={mockup.title}
             className={cn(
-              "md:col-span-12",
+              "md:col-span-4",
               mockup.hideOnMobile && "max-md:hidden",
-              iconPlacement === "beside" && index === 2
-                ? "md:col-span-3"
-                : "md:col-span-4",
+              iconPlacement === "beside" && index === 2 && "xl:col-span-3",
             )}
           >
             <Card theme={theme} className="gap-xs md:gap-sm">
@@ -175,12 +176,12 @@ export function ProjectCard({
           </div>
         ))}
 
-        {/* Desktop: the icon sits with the mockups. On mobile it moves to the footer. */}
+        {/* Desktop: the icon sits with the mockups; tablet gives it its own row. On mobile it moves to the footer. */}
         <div
           aria-hidden="true"
           className={cn(
             "hidden justify-end md:col-span-12 md:flex",
-            iconPlacement === "beside" && "md:col-span-1",
+            iconPlacement === "beside" && "xl:col-span-1",
           )}
         >
           <ProjectIcon theme={theme} className="h-16 w-16">
@@ -213,7 +214,7 @@ export function ProjectCard({
           size="md"
           arrow="external"
           underline={theme}
-          className="self-end max-md:before:absolute max-md:before:-inset-y-3.5 max-md:before:inset-x-0 max-md:before:content-[''] md:self-auto"
+          className="self-end tap-area-mobile md:self-auto"
         >
           {link.label}
         </EditorialLink>

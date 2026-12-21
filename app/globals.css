@@ -43,6 +43,10 @@
   --text-display-giant--line-height: 180px;
   --text-display-giant--letter-spacing: -0.085em;
   --text-display-giant--font-weight: 800;
+  --text-display-giant-tablet: 88px;
+  --text-display-giant-tablet--line-height: 1;
+  --text-display-giant-tablet--letter-spacing: -0.07em;
+  --text-display-giant-tablet--font-weight: 800;
   --text-display-giant-mobile: 72px;
   --text-display-giant-mobile--line-height: 0.84;
   --text-display-giant-mobile--letter-spacing: -0.09em;
@@ -70,6 +74,10 @@
   --text-wordmark-lg--line-height: 240px;
   --text-wordmark-lg--letter-spacing: -0.04em;
   --text-wordmark-lg--font-weight: 700;
+  --text-wordmark-lg-tablet: 132px;
+  --text-wordmark-lg-tablet--line-height: 1;
+  --text-wordmark-lg-tablet--letter-spacing: -0.025em;
+  --text-wordmark-lg-tablet--font-weight: 700;
   --text-wordmark-lg-mobile: 84px;
   --text-wordmark-lg-mobile--line-height: 1;
   --text-wordmark-lg-mobile--letter-spacing: -0.04em;
@@ -79,9 +87,9 @@
   --text-headline-about--line-height: 144px;
   --text-headline-about--letter-spacing: -0.04em;
   --text-headline-about--font-weight: 700;
-  --text-headline-about-mobile: 32px;
-  --text-headline-about-mobile--line-height: 32px;
-  --text-headline-about-mobile--letter-spacing: -0.03em;
+  --text-headline-about-mobile: 84px;
+  --text-headline-about-mobile--line-height: 1;
+  --text-headline-about-mobile--letter-spacing: -0.04em;
   --text-headline-about-mobile--font-weight: 700;
 
   --text-statement-lg: 50px;
@@ -198,6 +206,27 @@
   }
   .editorial-link:hover .arrow-nudge {
     transform: translate(3px, -3px);
+  }
+
+  /* Tap area of at least 44px on small screens without moving the layout */
+  @media (max-width: 1279px) {
+    .tap-area-mobile::before {
+      content: "";
+      position: absolute;
+      inset: -14px 0;
+    }
+    /* For a link with another link right above it: grows downwards only. */
+    .tap-area-down::before {
+      content: "";
+      position: absolute;
+      inset: 0 -6px -28px;
+    }
+  }
+  /* Tablet: narrow links also need 44px across. */
+  @media (min-width: 768px) and (max-width: 1279px) {
+    .tap-area-mobile::before {
+      inset: -14px -4px;
+    }
   }
 
   /* Living thread */

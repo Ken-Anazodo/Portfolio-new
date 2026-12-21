@@ -76,15 +76,21 @@ Fonts load through `next/font/google`. Mono text is always uppercase.
 
 ### Type scale
 
-Every large size has a `-mobile` variant, used by default and swapped at `md:`
-(e.g. `text-display-hero-mobile md:text-display-hero`).
+Three ranges: mobile (below 768px, no prefix), tablet (768–1279px, `md:`) and
+desktop (1280px and up, `xl:`). Large display sizes have a `-mobile` variant
+used by default, a `-tablet` variant at `md:`, and the desktop token at `xl:`
+(e.g. `text-display-giant-mobile md:text-display-giant-tablet
+xl:text-display-giant`). Sizes that are the same on tablet and desktop stay at
+`md:`. Section layout splits stay at `md:` and `lg:`, as in the tablet export.
 
 | Token             | Desktop (size / line / tracking / weight) | Mobile         | Used for                       |
 | ----------------- | ----------------------------------------- | -------------- | ------------------------------ |
 | `display-giant`   | 220 / 180 / -0.085em / 800                | 32 / 30        | Project titles                 |
+| `display-giant-tablet` | 88 / 75.68 (0.86) / -0.07em / 800    | —              | Project titles, 768–1279px     |
 | `display-hero`    | 132 / 108 / -0.085em / 800                | 32 / 30        | Hero headline                  |
 | `display-section` | 80 / 68 / -0.085em / 800                  | 32 / 30        | Section headlines              |
 | `wordmark-lg`     | 280 / 240 / -0.04em / 700                 | 32 / 32        | "Anazodo", "Let's talk"        |
+| `wordmark-lg-tablet` | 132 / 116.16 (0.88) / -0.04em / 700    | —              | Same wordmarks, 768–1279px     |
 | `headline-about`  | 160 / 144 / -0.04em / 700                 | 32 / 32        | "About / Ken"                  |
 | `statement-lg`    | 50 / 52 / -0.025em / 500                  | 28 / 32        | Two-line statements            |
 | `headline-md`     | 32 / 36 / -0.03em / 700                   | —              | Monogram, small headlines      |

@@ -44,7 +44,7 @@ export function Header() {
                 <li>
                   <EditorialLink
                     href={link.href}
-                    className="duration-link-wipe hover:text-accent transition-colors"
+                    className="duration-link-wipe hover:text-accent tap-area-mobile transition-colors"
                   >
                     {link.label}
                   </EditorialLink>
@@ -53,7 +53,11 @@ export function Header() {
             ))}
           </ul>
 
-          <Button variant="glass" href={contactLink.href}>
+          <Button
+            variant="glass"
+            href={contactLink.href}
+            className="tap-area-mobile relative"
+          >
             {contactLink.label}
           </Button>
         </div>

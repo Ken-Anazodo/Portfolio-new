@@ -19,7 +19,10 @@ export const projects = [
         title: "Appointment Slot",
         hideOnMobile: true,
         badge: { label: "Schedule", variant: "outline" },
-        body: { kind: "text", text: "Doctor availability & clinic queue sync." },
+        body: {
+          kind: "text",
+          text: "Doctor availability & clinic queue sync.",
+        },
       },
       {
         title: "Vitals Summary",
@@ -46,16 +49,25 @@ export const projects = [
         title: "Top Roles",
         hideOnMobile: true,
         badge: { label: "Indexed", variant: "muted-text" },
-        body: { kind: "text", text: "Backend Engineer · Product Designer · Data Lead" },
+        body: {
+          kind: "text",
+          text: "Backend Engineer · Product Designer · Data Lead",
+        },
       },
       {
         title: "CSV Import",
         badge: { label: "Parsed", variant: "solid" },
-        body: { kind: "text", text: "Batch schema check & role normalization." },
+        body: {
+          kind: "text",
+          text: "Batch schema check & role normalization.",
+        },
       },
     ],
     stack: ["Python", "FastAPI", "Pandas"],
-    link: { label: "View on GitHub", href: "https://github.com/Ken-Anazodo/company-hiring-insights" },
+    link: {
+      label: "View on GitHub",
+      href: "https://github.com/Ken-Anazodo/company-hiring-insights",
+    },
   },
   {
     id: "adjunqy",
@@ -67,7 +79,10 @@ export const projects = [
       {
         title: "Post Editor",
         badge: { label: "Draft", variant: "accent-tint" },
-        body: { kind: "text", text: "Rich markdown blocks & scheduled publishing." },
+        body: {
+          kind: "text",
+          text: "Rich markdown blocks & scheduled publishing.",
+        },
       },
       {
         title: "Creator Profile",
@@ -94,13 +109,20 @@ export const projects = [
       {
         title: "Product Card",
         badge: { label: "Catalog", variant: "ink-text" },
-        body: { kind: "text", text: "Variant picker & live stock state." },
+        body: {
+          kind: "text",
+          text: "Variant picker & live stock state.",
+          balanceOnTablet: true,
+        },
       },
       {
         title: "Cart Drawer",
         hideOnMobile: true,
         badge: { label: "AJAX Sync", variant: "ink-tint" },
-        body: { kind: "text", text: "Instant quantity updates without reload." },
+        body: {
+          kind: "text",
+          text: "Instant quantity updates without reload.",
+        },
       },
       {
         title: "Order Status",
@@ -109,7 +131,10 @@ export const projects = [
       },
     ],
     stack: ["Flask", "AJAX", "GSAP"],
-    link: { label: "Visit live site", href: "https://zodoterminal.pythonanywhere.com" },
+    link: {
+      label: "Visit live site",
+      href: "https://zodoterminal.pythonanywhere.com",
+    },
   },
   {
     id: "beta-disney",
@@ -122,12 +147,18 @@ export const projects = [
         title: "Product Grid Tile",
         hideOnMobile: true,
         badge: { label: "In Stock", variant: "outline" },
-        body: { kind: "text", text: "Quick-add variant selector & instant filtering." },
+        body: {
+          kind: "text",
+          text: "Quick-add variant selector & instant filtering.",
+        },
       },
       {
         title: "Checkout Flow",
         badge: { label: "Multi-step", variant: "accent-text" },
-        body: { kind: "text", text: "Shipping address validated & carrier selected." },
+        body: {
+          kind: "text",
+          text: "Shipping address validated & carrier selected.",
+        },
       },
       {
         title: "Payment Status",
@@ -149,12 +180,18 @@ export const projects = [
         title: "Project Thumbnail",
         hideOnMobile: true,
         badge: { label: "Reel", variant: "ink-tint" },
-        body: { kind: "text", text: "Full-bleed hover preview with cursor tracking." },
+        body: {
+          kind: "text",
+          text: "Full-bleed hover preview with cursor tracking.",
+        },
       },
       {
         title: "Motion Timeline",
         badge: { label: "GSAP", variant: "ink-text" },
-        body: { kind: "text", text: "ScrollTrigger choreographed case-study transitions." },
+        body: {
+          kind: "text",
+          text: "ScrollTrigger choreographed case-study transitions.",
+        },
       },
       {
         title: "Contact Form",
@@ -175,13 +212,19 @@ export const projects = [
       {
         title: "Lookbook Card",
         badge: { label: "Atelier", variant: "outline" },
-        body: { kind: "text", text: "Editorial runway gallery with fabric zoom." },
+        body: {
+          kind: "text",
+          text: "Editorial runway gallery with fabric zoom.",
+        },
       },
       {
         title: "Product Detail",
         hideOnMobile: true,
         badge: { label: "Bespoke", variant: "accent-text" },
-        body: { kind: "text", text: "Private fitting booking & measurement guide." },
+        body: {
+          kind: "text",
+          text: "Private fitting booking & measurement guide.",
+        },
       },
       {
         title: "Wishlist",
