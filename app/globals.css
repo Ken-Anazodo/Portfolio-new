@@ -44,7 +44,7 @@
   --text-display-giant--letter-spacing: -0.085em;
   --text-display-giant--font-weight: 800;
   --text-display-giant-tablet: 88px;
-  --text-display-giant-tablet--line-height: 0.86;
+  --text-display-giant-tablet--line-height: 1;
   --text-display-giant-tablet--letter-spacing: -0.07em;
   --text-display-giant-tablet--font-weight: 800;
   --text-display-giant-mobile: 72px;
@@ -75,8 +75,8 @@
   --text-wordmark-lg--letter-spacing: -0.04em;
   --text-wordmark-lg--font-weight: 700;
   --text-wordmark-lg-tablet: 132px;
-  --text-wordmark-lg-tablet--line-height: 0.88;
-  --text-wordmark-lg-tablet--letter-spacing: -0.04em;
+  --text-wordmark-lg-tablet--line-height: 1;
+  --text-wordmark-lg-tablet--letter-spacing: -0.025em;
   --text-wordmark-lg-tablet--font-weight: 700;
   --text-wordmark-lg-mobile: 84px;
   --text-wordmark-lg-mobile--line-height: 1;

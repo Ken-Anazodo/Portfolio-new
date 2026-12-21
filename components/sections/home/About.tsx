@@ -51,7 +51,7 @@ export function About() {
               {...about.portrait}
               alt={about.portrait.alt}
               sizes="(min-width: 1024px) 33vw, 100vw"
-              className="h-72 w-full object-cover md:h-80"
+              className="h-72 w-full object-cover md:h-auto xl:h-80"
             />
           </div>
 

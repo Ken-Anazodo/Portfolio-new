@@ -127,6 +127,35 @@ change.
     Best Practices 100, SEO 100 on both mobile and desktop.
   - `ui-context.md` and `code-standards.md` updated with the breakpoint
     mapping (tablet = `md:`, desktop = `xl:`), tap-area and pointer rules.
+  - Design comparison (headless Chrome, text by text against the exports):
+    tablet at 768px and 1024px, desktop at 1280px and 1440px, mobile at
+    390px. Size, line height, tracking, weight, colour and font match on all
+    matched text. This fixed the tablet tokens: the export's `leading-none`
+    and `tracking-tight` win, so `display-giant-tablet` and
+    `wordmark-lg-tablet` now use line height 1 and the wordmark tracking is
+    -0.025em. Known differences, not from this unit: the About portrait is
+    taller or shorter than the export's (its link no longer loads), which
+    shifts the About info list and everything below by 64px at 768px; full
+    height sections use 100vh where the export uses a fixed 1024px; the "KA"
+    monogram box is wider than the export's; below 390px the large text
+    shrinks on purpose.
+  - Re-compared after the tablet export changed: its project cards now put
+    the third mockup at 4 columns and the icon on its own row from 768px.
+    `ProjectCard` now uses `xl:col-span-3` / `xl:col-span-1` for the "beside"
+    layout (desktop unchanged). Tablet text matches the export again; at
+    768px the only height gap left is the 64px About portrait difference.
+  - Compared again after the tablet export's About portrait link changed:
+    no code change needed. The new link still does not load (Google answers
+    with a redirect), so the export shows a 24px empty image where the page
+    shows the 320px portrait, a 296px height gap at 768px that is not a
+    layout difference. The export's image is `h-auto` (natural ratio, no
+    crop) where the page crops to a fixed height; decide this with the
+    portrait crop question.
+  - Portrait on tablet (decided by me): full image at its natural ratio from
+    768px to 1279px (`md:h-auto`), as in the tablet export; the cropped
+    320px portrait stays on desktop (`xl:h-80`) and the 288px crop on mobile.
+    Measured: 686x919 at 768px, 397px high at 1024px, 320px at 1280px and
+    above, 288px at 375px; no sideways scroll.
   - Still to do: your confirmation that the page matches all three designs;
     then Unit 15 is marked complete.
 - Feature spec `feature-specs/01-home.md`: Unit 13 is done and waiting for
