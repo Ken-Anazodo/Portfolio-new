@@ -43,7 +43,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       data-scroll-behavior="smooth"
       className={`${archivo.variable} ${interTight.variable} ${plexMono.variable} antialiased motion-safe:scroll-smooth`}
     >
-      <body className="bg-dark-surface font-body text-bone selection:bg-accent selection:text-bone overflow-x-hidden">
+      {/* Extensions such as ColorZilla add attributes to <body> before React
+          loads; this silences that one element's mismatch warning only. */}
+      <body
+        suppressHydrationWarning
+        className="bg-dark-surface font-body text-bone selection:bg-accent selection:text-bone overflow-x-hidden"
+      >
         <Header />
         <AvailabilityTab />
         {children}
