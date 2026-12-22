@@ -1,10 +1,12 @@
-import { Fragment } from "react";
-
-import { MobileMenu } from "@/components/layout/MobileMenu";
-import { Button } from "@/components/ui/Button";
-import { EditorialLink } from "@/components/ui/EditorialLink";
+import { HeaderNav } from "@/components/layout/HeaderNav";
 import { SmartLink } from "@/components/ui/SmartLink";
-import { contactLink, homeLink, navLinks } from "@/data/site";
+import {
+  caseStudyNavLinks,
+  caseStudyPathPrefix,
+  contactLink,
+  homeLink,
+  navLinks,
+} from "@/data/site";
 import { glassClasses } from "@/lib/theme";
 import { cn } from "@/lib/utils";
 
@@ -25,42 +27,12 @@ export function Header() {
           {homeLink.label}
         </SmartLink>
 
-        <MobileMenu links={navLinks} contact={contactLink} />
-
-        <div
-          className={cn(
-            glassClasses,
-            "gap-lg px-lg py-xs pointer-events-auto flex items-center rounded-full max-md:hidden",
-          )}
-        >
-          <ul className="gap-md text-mono-sm text-bone hidden items-center font-mono uppercase md:flex">
-            {navLinks.map((link, index) => (
-              <Fragment key={link.href}>
-                {index > 0 && (
-                  <li aria-hidden="true" className="text-muted-dark">
-                    ·
-                  </li>
-                )}
-                <li>
-                  <EditorialLink
-                    href={link.href}
-                    className="duration-link-wipe hover:text-accent tap-area-mobile transition-colors"
-                  >
-                    {link.label}
-                  </EditorialLink>
-                </li>
-              </Fragment>
-            ))}
-          </ul>
-
-          <Button
-            variant="glass"
-            href={contactLink.href}
-            className="tap-area-mobile relative"
-          >
-            {contactLink.label}
-          </Button>
-        </div>
+        <HeaderNav
+          links={navLinks}
+          caseStudyLinks={caseStudyNavLinks}
+          caseStudyPathPrefix={caseStudyPathPrefix}
+          contact={contactLink}
+        />
       </nav>
     </header>
   );

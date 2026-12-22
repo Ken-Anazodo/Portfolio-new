@@ -5,7 +5,8 @@ change.
 
 ## Current Phase
 
-- In progress: Phase 1, home page conversion.
+- In progress: Phase 2, Lumière Couture case study (Phase 1, the home page in
+  all three layouts, is complete).
 
 ## Current Goal
 
@@ -164,8 +165,26 @@ change.
 
 ## In Progress
 
-- Feature spec `feature-specs/01-home.md`: Unit 13 is done and waiting for
-  review.
+- **Phase 2, Lumière Couture case study** (`feature-specs/04-lumiere-case-study.md`):
+  in progress. Plan agreed: seven units (data, route and nav; ui frames;
+  Hero; Overview and Problem & Solution; Process; Wireframes & UI; Outcome,
+  Next project, Contact and polish). Decided by me: include the Vimeo
+  prototype iframe (`loading="lazy"`), build the Outcome section as exported,
+  and send the "PlateauMed" Next-project link to `/#selected-work` for now.
+  - Unit 1, data, route, metadata and nav (code done, waiting for review):
+    `types/case-study.ts` (`CaseStudy`), `data/case-studies/lumiere-couture.ts`
+    (all copy, screens and image paths), `app/work/lumiere-couture/page.tsx`
+    (metadata and Open Graph, empty `<main>` until the sections arrive),
+    `caseStudyNavLinks` in `data/site.ts`, and a small `HeaderNav` client
+    component that swaps the header links to the case-study set under
+    `/work/` (the `Header` stays in `app/layout.tsx`; the mobile menu gets the
+    same links). Type check, lint and build pass; `/` and
+    `/work/lumiere-couture` are static. Header at 1440px shows ← ALL
+    PROJECTS · OVERVIEW · PROCESS · DESIGN and "Get in touch"; the home
+    header HTML is unchanged.
+  - Images: all 13 matched to the export (see data file). `img2.png` and
+    `img8.png` are the trio and duo showcases. The folder also held extra
+    files earlier (`Basket`, `Cart11`, `ContactPage`, ...) that are not used.
 
 ## Next Up
 
@@ -241,9 +260,16 @@ change.
   link no longer loads, so there is nothing to compare it with.)
 - **Hero thread animation:** the export mentions a "scroll-linked hero
   thread" but doesn't implement it. Build it later, or keep it static?
-- **Case study ending:** the bottom of the Lumière Couture design didn't load
-  in the Stitch preview. Is there a results, next-project or contact section?
-- **Case study route:** confirm `/work/lumiere-couture`.
+- **Case study ending (resolved):** the export ends with Outcome, Next
+  project (PlateauMed) and the shared Contact and Footer.
+- **Case study route (resolved):** `/work/lumiere-couture`.
+- **Next project link:** "PlateauMed" goes to `/#selected-work` for now, as
+  exported. Its text duplicates `data/projects.ts`; derive it from there in
+  Unit 7.
+- **Open Graph image:** Unit 1 uses `img2.png` (1500x1125, transparent
+  background). Is there a better 1200x630 image?
+- **Image weight:** `ConceptPage.jpg` (5.9 MB, 13,593px tall) and `HomePage.jpg`
+  (3 MB) are very large; check Lighthouse in the final unit.
 - **Form states:** no error/success colours are defined; only needed if a
   form is added.
 - **Tooling:** confirm Prettier with the Tailwind plugin, and Conventional
