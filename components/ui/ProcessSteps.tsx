@@ -17,6 +17,7 @@ const threadInset = 60;
 
 // Nodes sit evenly along the thread; the first and last are filled.
 function nodeX(index: number, count: number) {
+  if (count <= 1) return threadInset;
   return threadInset + (index * (threadWidth - 2 * threadInset)) / (count - 1);
 }
 
