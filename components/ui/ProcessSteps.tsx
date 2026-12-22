@@ -66,7 +66,8 @@ export function ProcessSteps({
         })}
       </svg>
 
-      <ol className="gap-gutter pt-md grid grid-cols-1 xl:grid-cols-5">
+      {/* From 1280px one equal column per step, whatever the step count. */}
+      <ol className="gap-gutter pt-md grid grid-cols-1 xl:auto-cols-fr xl:grid-flow-col">
         {steps.map((step) => (
           <li key={step.label} className="flex">
             <Card as="article" theme={theme} className="w-full">
