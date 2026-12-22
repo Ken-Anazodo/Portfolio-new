@@ -17,3 +17,7 @@ every component accepts `className`, which is merged with `cn()`.
 | `MonoLabel` | `size?: "sm" \| "md"`, `as?` | Inherits its colour. |
 | `StatusDot` | native `span` props | Decorative accent dot. |
 | `ProjectCard` | `Project` fields plus `icon`, `iconPlacement`, `thread` | Full-screen project panel. |
+| `FigureCaption` | `title`, `detail`, `theme?` | Mono caption for a `<figure>`: title left, quieter detail right. |
+| `BrowserFrame` | `url`, `caption`, `barLabel?`, `windowDots?`, `viewportHeight?: 540 \| 600 \| 640`, `children` | Dark browser window around a screenshot. With `viewportHeight` the content scrolls (keyboard-focusable region); without it `children` render as they are. Renders the `<figure>` and caption. |
+| `PhoneFrame` | `caption`, `children` | Dark bezel with a 520px scrolling screen for a mobile screenshot. Renders the `<figure>` and caption; position it with `className`. |
+| `ProcessSteps` | `theme`, `steps: { label, body }[]` | Step cards as an `<ol>`. From 1280px a thread with one node per step runs above them (first and last filled). |
