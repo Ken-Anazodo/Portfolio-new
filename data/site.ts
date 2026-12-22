@@ -29,6 +29,16 @@ export const navLinks: readonly NavLink[] = [
   { label: "About", href: "/#about" },
 ];
 
+// Case-study pages (everything under `/work/`) swap in these header links.
+export const caseStudyPathPrefix = "/work/";
+
+export const caseStudyNavLinks: readonly NavLink[] = [
+  { label: "← All projects", href: "/#selected-work" },
+  { label: "Overview", href: "#overview" },
+  { label: "Process", href: "#process" },
+  { label: "Design", href: "#design" },
+];
+
 export const contactLink: NavLink = {
   label: "Get in touch",
   href: "/#contact",
