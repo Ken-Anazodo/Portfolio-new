@@ -4,7 +4,7 @@ import { cn } from "@/lib/utils";
 
 type MonoLabelProps = ComponentPropsWithoutRef<"p"> & {
   size?: "sm" | "md";
-  as?: "p" | "span" | "h3" | "h4";
+  as?: "p" | "span" | "h2" | "h3" | "h4" | "dt" | "dd";
 };
 
 const sizeClasses = { sm: "text-mono-sm", md: "text-mono-md" };

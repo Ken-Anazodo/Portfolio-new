@@ -194,6 +194,21 @@ change.
     at 1440px with the real screenshots: bar, dots, radii, caption, thread
     and node positions match the export's markup. Type check, lint and build
     pass; both routes still static.
+  - Unit 3, Hero (code done, waiting for review):
+    `components/sections/lumiere-couture/Hero.tsx` (label and summary, giant
+    title, thread, three highlight cards, four-item meta row), composed in
+    `app/work/lumiere-couture/page.tsx`; copy comes from the data file. Built
+    from `Section`, `DisplayHeading` (giant, left-aligned), `Card`, `Badge` and
+    `MonoLabel`, which now also renders as `h2`, `dt` and `dd`. The export's
+    `md:` switches are `xl:`; the section is `min-h-screen` (the export's
+    1024px is Stitch's preview stand-in). Compared with the export at
+    1440x1024 in headless Chrome: position, size, font size, line height,
+    tracking, colour and weight match for the section, label, summary, title,
+    three cards (headings, badges, text), meta list and thread. No horizontal
+    overflow at 375, 768 and 1279px; no console output. Below 1280px the
+    title and cards use the home page's mobile and tablet type tokens, not the
+    export's 32px; the thread is the export's one path at every width (see
+    Open Questions).
   - `ProcessSteps` hardening (after review): one equal column per step from
     1280px with a 13.5rem minimum, so long lists scroll sideways in a
     labelled, keyboard-focusable region (thread and cards scroll together);
@@ -292,6 +307,9 @@ change.
   Unit 7.
 - **Open Graph image:** Unit 1 uses `img2.png` (1500x1125, transparent
   background). Is there a better 1200x630 image?
+- **Case-study Hero below 1280px:** it keeps the export's single thread path
+  (stretched) and stacked cards; the mobile and tablet design is for a later
+  spec.
 - **Image weight:** `ConceptPage.jpg` (5.9 MB, 13,593px tall) and `HomePage.jpg`
   (3 MB) are very large; check Lighthouse in the final unit.
 - **Form states:** no error/success colours are defined; only needed if a
