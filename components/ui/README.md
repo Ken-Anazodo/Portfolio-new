@@ -17,3 +17,7 @@ every component accepts `className`, which is merged with `cn()`.
 | `MonoLabel` | `size?: "sm" \| "md"`, `as?` | Inherits its colour. |
 | `StatusDot` | native `span` props | Decorative accent dot. |
 | `ProjectCard` | `Project` fields plus `icon`, `iconPlacement`, `thread` | Full-screen project panel. |
+| `FigureCaption` | `title`, `detail`, `theme?` | Mono caption for a `<figure>`: title left, quieter detail right. |
+| `BrowserFrame` | `url`, `caption`, `barLabel?`, `windowDots?`, `viewportHeight?: 540 \| 600 \| 640`, `children` | Dark browser window around a screenshot. With `viewportHeight` the content scrolls (keyboard-focusable region); without it `children` render as they are. Renders the `<figure>` and caption. |
+| `PhoneFrame` | `caption`, `children` | Dark bezel with a 520px scrolling screen for a mobile screenshot. Renders the `<figure>` and caption; position it with `className`. |
+| `ProcessSteps` | `theme`, `steps: { label, body }[]`, `aria-label?` | Step cards as an `<ol>`; renders nothing for an empty list. Stacked below 1280px. From 1280px: one equal column per step (at least 13.5rem each), a thread node above each card, and a keyboard-focusable sideways scroll area (labelled `aria-label`, default "Process steps") when the list is too wide. |
