@@ -1,6 +1,11 @@
+import { projects } from "@/data/projects";
 import type { CaseStudy } from "@/types/case-study";
 
 const dir = "/images/lumiere-couture";
+
+// The "Next project" panel shows this project's category, tagline and title.
+const nextProject = projects.find((project) => project.id === "plateaumed");
+if (!nextProject) throw new Error("Next project 'plateaumed' is missing");
 
 export const lumiereCouture = {
   slug: "lumiere-couture",
@@ -352,8 +357,8 @@ export const lumiereCouture = {
   },
   next: {
     label: "Next project ↗",
-    summary: "01 / HEALTH IT — A health IT platform for modern care.",
-    title: "PLATEAUMED",
+    summary: `${nextProject.category} — ${nextProject.tagline}`,
+    title: nextProject.title,
     href: "/#selected-work",
   },
 } as const satisfies CaseStudy;

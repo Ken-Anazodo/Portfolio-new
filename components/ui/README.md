@@ -13,7 +13,7 @@ every component accepts `className`, which is merged with `cn()`.
 | `Badge` | `variant`, `theme?` | `accent-tint`, `ink-tint`, `outline`, `solid` are pills; `accent-text`, `ink-text`, `muted-text` are bare. |
 | `Chip` | `theme` | Tech-stack pill. |
 | `DisplayHeading` | `size: "giant" \| "hero" \| "section"`, `lines`, `as?` | A line is a string or `{ text, className }`. |
-| `Statement` | `theme`, `lines: [first, second]` | The second line is quieter. |
+| `Statement` | `theme`, `lines: [first, second]`, `as?: "p" \| "h2"` | The second line is quieter. |
 | `MonoLabel` | `size?: "sm" \| "md"`, `as?: "p" \| "span" \| "h2" \| "h3" \| "h4" \| "dt" \| "dd"` | Inherits its colour. |
 | `StatusDot` | native `span` props | Decorative accent dot. |
 | `ProjectCard` | `Project` fields plus `icon`, `iconPlacement`, `thread` | Full-screen project panel. |

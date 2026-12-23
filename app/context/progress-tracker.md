@@ -219,6 +219,74 @@ change.
     colour, weight, padding and gap matches. No horizontal overflow at 375,
     768 and 1279px; no console output; the nav "Overview" link targets
     `#overview`.
+  - Unit 5, Process (code done, waiting for review): `Process.tsx`
+    (`#process`, light): "FROM STUDIO TO FULL WEB EXPERIENCE." heading, label
+    and intro, and the five steps through `ProcessSteps`; copy from the data
+    file, composed in the page. Compared with the export at 1440px in headless
+    Chrome: section, heading lines, label, intro, the five cards and their
+    text match exactly (position, size, type, colour). One deliberate
+    difference: the thread nodes now sit over each card's centre (x = 166,
+    443, 720, 997, 1274px), where the export put them at fixed fractions of
+    the width (108, 414, 720, 1026, 1332px) with no relation to the cards; the
+    thread curve runs between the first and last node. No horizontal overflow
+    at 320 to 1440px (steps stack below 1280px; the heading shrinks below
+    768px, so "EXPERIENCE." fits the 40px-margin column at 375px, where the
+    export overflowed by 14px); no console output; the nav "Process" link
+    targets `#process`.
+  - Unit 6, Wireframes & UI (code done, waiting for review):
+    `WireframesUI.tsx` (`#design`): label, statement (now an `h2` through the
+    new `as` prop on `Statement`), three chips, the 5-step wireframe flow
+    (`<ol>` with four sketch types), six desktop screens in `BrowserFrame`s,
+    the two device showcases on light panels, five mobile screens in
+    `PhoneFrame`s, and the prototype walkthrough (Vimeo iframe,
+    `loading="lazy"`, in a `BrowserFrame` without a scroll area, `#prototype`).
+    Screens are `next/image` with real dimensions, descriptive alt text and
+    lazy loading, served from `public/images/lumiere-couture/`. Compared with
+    the export at 1440px in headless Chrome: all 105 boxes and text elements
+    in the section (positions, sizes, type, colours, borders, radii) match,
+    including the page height; only differences are sub-pixel (the "↕" glyph
+    falls back to a different system font, 0.84px wider). All 13 images load
+    and stay lazy until scrolled to; the phone screens are served at their
+    390px original for a 393px slot. No horizontal overflow at 320 to
+    1440px; no console output (the export's redundant `allowfullscreen` is
+    left out because `allow="fullscreen"` already covers it).
+  - Unit 7, Outcome, Next project, Contact and Footer, polish (code done,
+    waiting for review): `Outcome.tsx` (`#outcome`, light), `NextProject.tsx`
+    (`#next-project`, a giant "PlateauMed" link to `/#selected-work`, hover
+    turns it accent), and the shared home `Contact` section with the `Footer`.
+    `Footer` and `Contact` got an optional `backToTopHref` so "Back to top"
+    stays on this page (`#hero`); the home page still passes nothing and keeps
+    `/#hero`. The Next-project summary and title now come from the PlateauMed
+    entry in `data/projects.ts`, so they are defined once. `prefetch: false`
+    is removed from the Lumière Couture link in `data/projects.ts`.
+    Compared with the export at 1440px: Outcome and Contact and Footer match
+    element for element. The Next-project title first wrapped onto two lines;
+    see the PlateauMed update below.
+  - PlateauMed title update (from the changed exports): `stitch/home.html` and
+    `stitch/lumiere-case-study.html` now size the PlateauMed title with
+    `clamp(88px,12.5vw,184px)` (home) and `clamp(88px,13.2vw,194px)` (case
+    study), `-0.085em` tracking and no `break-words`. Home: `Project.fitTitle`
+    (`types/project.ts`, set in `data/projects.ts`) makes `ProjectCard` apply
+    that size from `md:` up. Case study: the same classes in `NextProject.tsx`,
+    now centred. Below 768px the title still wraps. Measured in headless
+    Chrome: one line at 768, 1024, 1280 and 1440px (180px home / 190px case
+    study at 1440), no sideways scroll at 1440, 768, 767, 390 and 375px.
+  - Context files updated (approved): `architecture.md`, `ui-context.md` and
+    `project-overview.md` now cover the case-study route, `HeaderNav`,
+    `data/case-studies/` and the `CaseStudy` type, the new `ui/` components,
+    the `Statement` / `MonoLabel` `as` options, `backToTopHref` and the
+    case-study layout rules.
+  - Whole-page checks (Phase 2 final): tsc, lint and build pass; `/` and
+    `/work/lumiere-couture` are static. Behaviour, in headless Chrome:
+    "All projects" lands on Selected Work, Overview, Process and Design
+    scroll to their sections, "Get in touch" goes to the home Contact,
+    "Read case study" on the home page opens the case study, "Back to top"
+    returns to the hero, hover and keyboard focus (2px accent ring) work on
+    the Next-project link, no console output. Lighthouse, local production
+    build: desktop 100 / 100 / 100 / 100 (Performance, Accessibility, Best
+    Practices, SEO), mobile 100 / 100 / 100 / 100; initial transfer 598 KiB
+    on desktop and 286 KiB on mobile because the screenshots load lazily.
+    Metadata set: title, description and Open Graph image (`img2.png`).
   - `ProcessSteps` hardening (after review): one equal column per step from
     1280px with a 13.5rem minimum, so long lists scroll sideways in a
     labelled, keyboard-focusable region (thread and cards scroll together);
@@ -291,8 +359,6 @@ change.
   "Download CV" link and the favicon (still the Next.js default) are
   placeholders.
 - **Favicon:** which icon should replace the Next.js default?
-- **"PlateauMed" line break:** at 1440px the "D" drops to a second line, as
-  in the export. Keep it, or shrink the title so it fits on one line?
 - **Site URL:** once the domain is set, add `metadataBase` in
   `app/layout.tsx`. Local builds warn about it and use `localhost` for the
   Open Graph image address.
@@ -320,8 +386,10 @@ change.
 - **Case-study Hero below 1280px:** it keeps the export's single thread path
   (stretched) and stacked cards; the mobile and tablet design is for a later
   spec.
-- **Image weight:** `ConceptPage.jpg` (5.9 MB, 13,593px tall) and `HomePage.jpg`
-  (3 MB) are very large; check Lighthouse in the final unit.
+- **Image weight (checked):** `ConceptPage.jpg` (5.9 MB) and `HomePage.jpg` (3
+  MB) are large, but they load lazily and `next/image` resizes them;
+  Lighthouse is 100 across the board. Compressing the originals would still
+  help anyone scrolling through every frame.
 - **Form states:** no error/success colours are defined; only needed if a
   form is added.
 - **Tooling:** confirm Prettier with the Tailwind plugin, and Conventional

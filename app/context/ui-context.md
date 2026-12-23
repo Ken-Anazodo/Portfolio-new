@@ -145,12 +145,28 @@ document it in `components/ui/README.md`.
 | `Badge`          | Small status pill inside cards (accent tint, outline or solid) |
 | `Chip`           | Tech-stack pill                                                |
 | `DisplayHeading` | `size: "giant" \| "hero" \| "section"`, takes an array of lines |
-| `Statement`      | Two-line statement; the second line is muted (`/60`)           |
-| `MonoLabel`      | Small uppercase mono label (e.g. "01 / HEALTH IT")             |
+| `Statement`      | Two-line statement; the second line is muted (`/60`); `as: "p" \| "h2"` |
+| `MonoLabel`      | Small uppercase mono label (e.g. "01 / HEALTH IT"); `as` can also be `h2`–`h4`, `dt` or `dd` |
 | `StatusDot`      | Small decorative accent dot                                    |
-| `ProjectCard`    | Full-screen project panel, themed                              |
+| `ProjectCard`    | Full-screen project panel, themed; `fitTitle` scales a long title to the viewport |
+| `BrowserFrame`   | Browser window for a screenshot: URL bar, optional window dots, optional scrolling viewport (a focusable region) |
+| `PhoneFrame`     | Phone frame with a scrolling screen for a mobile screenshot    |
+| `ProcessSteps`   | Step cards on the thread: one column per step at `xl`, scrolls sideways for long lists, stacked below `xl` |
+| `FigureCaption`  | Mono caption for a frame or showcase image                     |
 
 ## Layout Patterns
+
+### Case study pages
+
+- The Stitch case-study export puts its desktop layout at `md:`. In code the
+  desktop switch is `xl:` (≥1280px), `md:` (768–1279px) is the tablet layout,
+  and `lg:` is kept only for 12-column 4/8 splits.
+- A display heading that is wider than its column on small screens shrinks
+  below 768px (a section-scoped `max-md:[font-size:min(...)]`), so a long word
+  never forces sideways page scroll.
+- A very long single word (PlateauMed) sets `fitTitle` / its own `clamp()` size
+  with `-0.085em` tracking from `md:` up, so it stays on one line.
+- Screenshots use `next/image` with real dimensions and `sizes`, lazy-loaded.
 
 - **Navbar:** fixed at the top, transparent bar (`pointer-events-none`)
   holding two glass pills: the KA monogram on the left; section links plus a

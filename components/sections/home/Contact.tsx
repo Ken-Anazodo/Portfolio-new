@@ -5,7 +5,12 @@ import { Section } from "@/components/ui/Section";
 import { Statement } from "@/components/ui/Statement";
 import { contact } from "@/data/site";
 
-export function Contact() {
+type ContactProps = {
+  /** Where the footer's "Back to top" goes; defaults to the home hero. */
+  backToTopHref?: string;
+};
+
+export function Contact({ backToTopHref }: ContactProps) {
   return (
     <Section
       theme="accent"
@@ -48,7 +53,7 @@ export function Contact() {
           <MonoLabel>{contact.replyNote}</MonoLabel>
         </div>
 
-        <Footer />
+        <Footer backToTopHref={backToTopHref} />
       </div>
     </Section>
   );

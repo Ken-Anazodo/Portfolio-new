@@ -34,6 +34,8 @@ export type Project = {
   category: string;
   tagline: string;
   title: string;
+  /** The title is too long for the default giant size, so it scales with the viewport. */
+  fitTitle?: true;
   mockups: readonly ProjectMockup[];
   stack: readonly string[];
   /** `prefetch: false` for an internal page that isn't built yet. */

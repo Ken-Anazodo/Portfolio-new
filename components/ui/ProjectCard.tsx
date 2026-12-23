@@ -91,6 +91,7 @@ export function ProjectCard({
   category,
   tagline,
   title,
+  fitTitle,
   mockups,
   stack,
   link,
@@ -152,7 +153,16 @@ export function ProjectCard({
 
       <div className="gap-md md:gap-gutter md:py-xl relative z-10 my-auto flex flex-col md:grid md:grid-cols-12 md:items-center">
         <div className="md:col-span-12">
-          <DisplayHeading as="h3" size="giant" lines={[title]} />
+          <DisplayHeading
+            as="h3"
+            size="giant"
+            lines={[title]}
+            className={
+              fitTitle
+                ? "md:break-normal md:text-[clamp(88px,12.5vw,184px)] md:tracking-[-0.085em] xl:text-[clamp(88px,12.5vw,184px)] xl:tracking-[-0.085em]"
+                : undefined
+            }
+          />
         </div>
 
         {mockups.map((mockup, index) => (
