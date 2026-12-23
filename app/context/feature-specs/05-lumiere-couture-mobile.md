@@ -16,9 +16,9 @@
 ## Before You Start
 
 Read these files first:
-`AGENTS.md`, `overview.md`, `UI Context.md`, `Code Standards.md`,
-`Architecture Context.md`, `AI Workflow Rules.md`, `progress-tracker.md`,
-`feature-specs/lumiere-couture.md` and `feature-specs/home-mobile.md`.
+`AGENTS.md`, `project-overview.md`, `ui-context.md`, `code-standards.md`,
+`architecture.md`, `ai-workflow-rules.md`, `progress-tracker.md`,
+`feature-specs/04-lumiere-case-study.md` and `feature-specs/02-home-mobile.md`.
 
 The home page already has a finished mobile layout. Reuse the patterns it set
 (mobile nav, type sizes, spacing, stacking) so both pages feel like one site
@@ -97,7 +97,11 @@ Report each item as pass or fail in your summary.
       zero errors, and `/` and `/work/lumiere-couture` are static (○) routes.
 - [ ] No hardcoded hex values, placeholder comments, `any`, `@ts-ignore` or
       external image URLs (same searches as in
-      `feature-specs/lumiere-couture.md`).
+      `feature-specs/01-home.md`, except the `any` / `@ts-ignore` search,
+      which must skip the docs in `app/context`, since they mention
+      `@ts-ignore` themselves):
+      `grep -rnE ":\s*any\b|@ts-ignore" --include="*.ts" --include="*.tsx" components app lib data`
+      returns nothing.
 
 ### Mobile match
 
