@@ -1,0 +1,227 @@
+import Image from "next/image";
+
+import { BrowserFrame } from "@/components/ui/BrowserFrame";
+import { Chip } from "@/components/ui/Chip";
+import { FigureCaption } from "@/components/ui/FigureCaption";
+import { MonoLabel } from "@/components/ui/MonoLabel";
+import { PhoneFrame } from "@/components/ui/PhoneFrame";
+import { Section } from "@/components/ui/Section";
+import { Statement } from "@/components/ui/Statement";
+import type {
+  CaseStudy,
+  CaseStudyImage,
+  WireframeSketch,
+} from "@/types/case-study";
+
+type WireframesUIProps = {
+  content: CaseStudy["design"];
+};
+
+// Sizes match the columns at 1280px and up; narrower screens get full width.
+const desktopSizes = "(min-width: 1280px) 668px, 100vw";
+const showcaseSizes = "(min-width: 1280px) 604px, 100vw";
+const phoneSizes = "(min-width: 1280px) 394px, 100vw";
+
+const sketchBox = "border-bone/15 bg-dark-surface-container rounded-sm border";
+
+function Sketch({ sketch }: { sketch: WireframeSketch }) {
+  switch (sketch.kind) {
+    case "label":
+      return (
+        <div className={`${sketchBox} flex h-16 items-center justify-center`}>
+          <MonoLabel as="span" className="text-bone/60">
+            {sketch.text}
+          </MonoLabel>
+        </div>
+      );
+    case "grid":
+      return (
+        <div
+          className={`gap-xs grid h-16 ${sketch.cells === 2 ? "grid-cols-2" : "grid-cols-3"}`}
+        >
+          {Array.from({ length: sketch.cells }, (_, cell) => (
+            <div key={cell} className={sketchBox} />
+          ))}
+        </div>
+      );
+    case "product":
+      return (
+        <div
+          className={`${sketchBox} px-sm flex h-16 items-center justify-between`}
+        >
+          <span className="bg-bone/10 h-10 w-6 rounded-sm" />
+          <span className="bg-accent/40 h-3 w-12 rounded-sm" />
+        </div>
+      );
+    case "lines":
+      return (
+        <div
+          className={`${sketchBox} gap-xs px-sm flex h-16 flex-col justify-center`}
+        >
+          <span className="bg-bone/15 h-2 w-full rounded-sm" />
+          <span className="bg-bone/10 h-2 w-2/3 rounded-sm" />
+        </div>
+      );
+  }
+}
+
+function Screenshot({
+  image,
+  sizes,
+  className,
+}: {
+  image: CaseStudyImage;
+  sizes: string;
+  className?: string;
+}) {
+  return (
+    <Image
+      src={image.src}
+      alt={image.alt}
+      width={image.width}
+      height={image.height}
+      sizes={sizes}
+      className={className ?? "block h-auto w-full"}
+    />
+  );
+}
+
+export function WireframesUI({ content }: WireframesUIProps) {
+  const { wireframe, prototype } = content;
+
+  return (
+    <Section
+      theme="dark"
+      id="design"
+      className="border-bone/15 gap-xl flex flex-col border-t"
+    >
+      <div className="gap-gutter grid grid-cols-12 items-end">
+        <div className="col-span-12 lg:col-span-6">
+          <MonoLabel size="md" as="span" className="text-accent pb-sm block">
+            {content.label}
+          </MonoLabel>
+          <Statement theme="dark" as="h2" lines={content.statement} />
+        </div>
+
+        <div className="gap-sm col-span-12 flex flex-wrap lg:col-span-6 lg:justify-end">
+          {content.chips.map((chip) => (
+            <Chip key={chip} theme="dark" className="bg-dark-surface-container">
+              {chip}
+            </Chip>
+          ))}
+        </div>
+      </div>
+
+      {/* Wireframe flow, landing page to footer */}
+      <div className="p-lg gap-lg border-bone/15 bg-dark-surface-container flex flex-col rounded-lg border">
+        <header className="gap-sm border-bone/15 pb-md flex flex-wrap items-center justify-between border-b">
+          <MonoLabel as="span" className="text-accent">
+            {wireframe.title}
+          </MonoLabel>
+          <MonoLabel as="span" className="text-muted-dark">
+            {wireframe.summary}
+          </MonoLabel>
+        </header>
+
+        <ol className="gap-md grid grid-cols-1 xl:grid-cols-5">
+          {wireframe.steps.map((step) => (
+            <li
+              key={step.label}
+              className="p-md gap-sm border-bone/25 bg-dark-surface flex flex-col rounded-md border border-dashed"
+            >
+              <MonoLabel as="span" className="text-muted-dark">
+                {step.label}
+              </MonoLabel>
+              <Sketch sketch={step.sketch} />
+              <p className="text-body-md font-body text-muted-dark">
+                {step.body}
+              </p>
+            </li>
+          ))}
+        </ol>
+      </div>
+
+      {/* Desktop screens in browser frames */}
+      {content.desktopRows.map((row) => (
+        <div
+          key={row[0].url}
+          className="gap-gutter grid grid-cols-1 xl:grid-cols-2"
+        >
+          {row.map((screen) => (
+            <BrowserFrame
+              key={screen.url}
+              url={screen.url}
+              windowDots={screen.windowDots}
+              viewportHeight={screen.viewportHeight}
+              caption={screen.caption}
+            >
+              <Screenshot image={screen.image} sizes={desktopSizes} />
+            </BrowserFrame>
+          ))}
+        </div>
+      ))}
+
+      {/* Mobile device showcases */}
+      <div className="gap-gutter grid grid-cols-1 xl:grid-cols-2">
+        {content.showcases.map((showcase) => (
+          <figure key={showcase.image.src} className="gap-md flex flex-col">
+            <div className="p-lg border-bone/15 bg-light-surface flex items-center justify-center rounded-lg border">
+              <Screenshot
+                image={showcase.image}
+                sizes={showcaseSizes}
+                className="h-[380px] w-full object-contain"
+              />
+            </div>
+            <FigureCaption
+              title={showcase.caption.title}
+              detail={showcase.caption.detail}
+            />
+          </figure>
+        ))}
+      </div>
+
+      {/* Mobile screens in phone frames */}
+      <div className="gap-xl pt-md grid grid-cols-1 items-center xl:grid-cols-3">
+        {content.mobileRows[0].map((screen, index) => (
+          <PhoneFrame
+            key={screen.image.src}
+            caption={screen.caption}
+            className={index === 1 ? "xl:mt-lg" : undefined}
+          >
+            <Screenshot image={screen.image} sizes={phoneSizes} />
+          </PhoneFrame>
+        ))}
+      </div>
+
+      <div className="gap-xl grid grid-cols-1 items-center xl:grid-cols-2">
+        {content.mobileRows[1].map((screen) => (
+          <PhoneFrame key={screen.image.src} caption={screen.caption}>
+            <Screenshot image={screen.image} sizes={phoneSizes} />
+          </PhoneFrame>
+        ))}
+      </div>
+
+      {/* Interactive prototype walkthrough */}
+      <BrowserFrame
+        id="prototype"
+        url={prototype.barTitle}
+        barLabel={prototype.barLabel}
+        windowDots
+        caption={prototype.caption}
+        className="pt-md"
+      >
+        <div className="p-lg bg-dark-surface flex justify-center">
+          <div className="border-bone/20 bg-void aspect-[9/16] w-full max-w-[380px] overflow-hidden rounded-lg border">
+            <iframe
+              src={prototype.videoSrc}
+              title={prototype.title}
+              className="h-full w-full border-0"
+              allow="autoplay; fullscreen; picture-in-picture"
+              loading="lazy"
+            />
+          </div>
+        </div>
+      </BrowserFrame>
+    </Section>
+  );
+}

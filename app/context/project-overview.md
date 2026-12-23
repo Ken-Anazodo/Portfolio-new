@@ -93,7 +93,12 @@ gets a full-screen panel, and every page ends in a clear way to contact me.
   Product & Cart, Login & Footer), then desktop screens (Homepage, Concept &
   Collections, Store/Catalog, Lab, Product Detail, Basket & Checkout) and
   mobile screens (Homepage, STYL Now, Catalog, Lab, Product), shown in
-  browser and phone frames.
+  browser and phone frames, a "Prototype" browser frame with the lazy-loaded
+  Vimeo video, and two showcase images (three-phone and two-phone).
+- Outcome: statement, summary paragraph and three facts.
+- Next project: a giant PlateauMed link to the Selected Work section.
+- Closing Contact section and footer, shared with the home page ("Back to top"
+  returns to the case-study hero).
 
 ### Motion & Interaction
 
@@ -109,8 +114,9 @@ gets a full-screen panel, and every page ends in a clear way to contact me.
 - Design tokens (colours, type scale, spacing, radii, motion timings) defined
   once in the theme.
 - Reusable UI components (Section, Button, EditorialLink, Card, Chip,
-  DisplayHeading, ProjectCard) and typed data files for projects and site
-  content.
+  DisplayHeading, ProjectCard, BrowserFrame, PhoneFrame, ProcessSteps) and
+  typed data files for projects, site content and case studies (the reusable
+  `CaseStudy` type).
 - Fully responsive, following the separate desktop and mobile Stitch designs
   (the mobile wireframe is still to be exported), with mobile type sizes for
   every display style.
@@ -159,7 +165,8 @@ gets a full-screen panel, and every page ends in a clear way to contact me.
 8. No placeholder content remains: the reply-time note, social links and CV
    link are all real.
 9. The Lumière Couture case study page shows its hero, overview, problem and
-   solution, five-step process, and desktop and mobile screens. Its "All
-   projects" link returns to the Selected Work section.
+   solution, five-step process, desktop and mobile screens, outcome, next
+   project and contact. Its "All projects" link returns to the Selected Work
+   section, and the home page's "Read case study" link opens it.
 10. The case study page is built mostly from existing `components/ui/`
     components, with only page-specific sections added.

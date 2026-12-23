@@ -9,6 +9,7 @@ export const projects = [
     category: "01 / Health IT",
     tagline: "A health IT platform for modern care.",
     title: "PlateauMed",
+    fitTitle: true,
     mockups: [
       {
         title: "Patient Record",
@@ -233,12 +234,7 @@ export const projects = [
       },
     ],
     stack: ["UI Design"],
-    // The page arrives in Phase 2; prefetching it now logs a 404.
-    link: {
-      label: "Read case study",
-      href: "/work/lumiere-couture",
-      prefetch: false,
-    },
+    link: { label: "Read case study", href: "/work/lumiere-couture" },
   },
 ] as const satisfies readonly Project[];
 

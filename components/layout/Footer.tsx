@@ -6,9 +6,14 @@ import { cn } from "@/lib/utils";
 
 type FooterProps = {
   className?: string;
+  /** Where "Back to top" goes; defaults to the home page's hero. */
+  backToTopHref?: string;
 };
 
-export function Footer({ className }: FooterProps) {
+export function Footer({
+  className,
+  backToTopHref = backToTopLink.href,
+}: FooterProps) {
   return (
     <footer
       className={cn(
@@ -33,7 +38,7 @@ export function Footer({ className }: FooterProps) {
       <p>{site.copyright}</p>
 
       <EditorialLink
-        href={backToTopLink.href}
+        href={backToTopHref}
         arrow="up"
         className="tap-area-down shrink-0"
       >

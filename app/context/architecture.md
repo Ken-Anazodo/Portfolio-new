@@ -36,31 +36,44 @@ components. Read this together with `overview.md`, `UI Context.md` and
 - Every route is statically generated at build time. Nothing is rendered per
   request.
 - Pages are Server Components. Interactivity is limited to small client
-  "islands" (currently only `HeroTile`) inside server-rendered pages.
+  "islands" (currently `HeroTile` and `HeaderNav`) inside server-rendered
+  pages.
 - Home-page sections are reached with anchor links (`/#capabilities`,
   `/#selected-work`, `/#about`, `/#contact`), so they work from any page.
 - Other projects link out to their live sites or GitHub repos; only Lumière
   Couture has an internal case study page.
+- Under `/work/`, `HeaderNav` (a small client component in `components/layout/`)
+  swaps the home nav links for the case-study links (`caseStudyNavLinks` in
+  `data/site.ts`). The header itself stays in `app/layout.tsx`.
+- Case-study pages reuse `components/sections/home/Contact` (with a
+  `backToTopHref` prop) for their closing Contact and Footer.
 
 ## System Boundaries
 
 - `app/` owns routing, `layout.tsx` (fonts, metadata, shared chrome),
   `globals.css` (design tokens and global motion classes) and page metadata.
   Pages only compose sections.
-- `components/layout/` owns site-wide chrome rendered on every page: `Header`,
-  `AvailabilityTab` and `Footer`.
+- `components/layout/` owns site-wide chrome rendered on every page: `Header`
+  (with the `HeaderNav` client island), `AvailabilityTab` and `Footer`.
 - `components/ui/` owns generic, reusable building blocks (`Section`,
   `Button`, `EditorialLink`, `Card`, `Badge`, `Chip`, `DisplayHeading`,
-  `Statement`, `MonoLabel`, `ProjectCard`). They contain no page copy and get
-  everything through props.
+  `Statement`, `MonoLabel`, `ProjectCard`, and the case-study pieces
+  `BrowserFrame`, `PhoneFrame`, `ProcessSteps` and `FigureCaption`). They
+  contain no page copy and get everything through props.
 - `components/sections/<page>/` owns sections belonging to one page (e.g.
   `home/Hero.tsx`, `lumiere-couture/Process.tsx`). They combine `ui/`
   components with content from `data/`.
-- `data/` owns all content and its types: `projects.ts` (the 7 projects) and
-  `site.ts` (nav, social links, contact details, About info).
+- `data/` owns all content and its types: `projects.ts` (the 7 projects),
+  `site.ts` (nav, social links, contact details, About info) and
+  `case-studies/<slug>.ts` (one typed `CaseStudy` per case study, e.g.
+  `lumiere-couture.ts`; copy, screens and image paths). A case study's
+  "next project" title and summary are derived from `projects.ts`.
 - `lib/` owns shared logic: `utils.ts` (`cn()`), `theme.ts` (the dark/light
   class map).
-- `types/` owns types shared across several modules.
+- `types/` owns types shared across several modules, such as `Project` and
+  `CaseStudy` (`types/case-study.ts`: hero, overview, challenge, process,
+  design, outcome, next). A new case study is a new `CaseStudy` file plus a
+  page that composes the same sections.
 - `public/` owns static assets served as-is: `images/`, the CV PDF, favicon,
   Open Graph image.
 - `stitch/` holds design references only. Nothing imports from it and it is
