@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 
+import { Hero } from "@/components/sections/lumiere-couture/Hero";
 import { lumiereCouture } from "@/data/case-studies/lumiere-couture";
 import { site } from "@/data/site";
 
@@ -25,5 +26,9 @@ export const metadata: Metadata = {
 };
 
 export default function LumiereCouturePage() {
-  return <main />;
+  return (
+    <main>
+      <Hero content={lumiereCouture.hero} />
+    </main>
+  );
 }

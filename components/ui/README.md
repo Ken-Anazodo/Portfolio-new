@@ -14,7 +14,7 @@ every component accepts `className`, which is merged with `cn()`.
 | `Chip` | `theme` | Tech-stack pill. |
 | `DisplayHeading` | `size: "giant" \| "hero" \| "section"`, `lines`, `as?` | A line is a string or `{ text, className }`. |
 | `Statement` | `theme`, `lines: [first, second]` | The second line is quieter. |
-| `MonoLabel` | `size?: "sm" \| "md"`, `as?` | Inherits its colour. |
+| `MonoLabel` | `size?: "sm" \| "md"`, `as?: "p" \| "span" \| "h2" \| "h3" \| "h4" \| "dt" \| "dd"` | Inherits its colour. |
 | `StatusDot` | native `span` props | Decorative accent dot. |
 | `ProjectCard` | `Project` fields plus `icon`, `iconPlacement`, `thread` | Full-screen project panel. |
 | `FigureCaption` | `title`, `detail`, `theme?` | Mono caption for a `<figure>`: title left, quieter detail right. |
