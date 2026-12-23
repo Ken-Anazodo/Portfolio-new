@@ -209,6 +209,16 @@ change.
     title and cards use the home page's mobile and tablet type tokens, not the
     export's 32px; the thread is the export's one path at every width (see
     Open Questions).
+  - Unit 4, Overview, and Problem & Solution (code done, waiting for
+    review): `Overview.tsx` (`#overview`, light) and `ProblemSolution.tsx`
+    (`#challenge`, dark, two cards), composed in the page; copy from the data
+    file. Built from `Section`, `Statement`, `Card` and `MonoLabel` with no
+    new ui components. The export's `md:` two-column switches are `xl:`; the
+    `lg:` 4/8 splits are kept. Compared with the export at 1440px in headless
+    Chrome: every element's position, size, font size, line height, tracking,
+    colour, weight, padding and gap matches. No horizontal overflow at 375,
+    768 and 1279px; no console output; the nav "Overview" link targets
+    `#overview`.
   - `ProcessSteps` hardening (after review): one equal column per step from
     1280px with a 13.5rem minimum, so long lists scroll sideways in a
     labelled, keyboard-focusable region (thread and cards scroll together);

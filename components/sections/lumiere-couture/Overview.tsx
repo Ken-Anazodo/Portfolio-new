@@ -1,0 +1,37 @@
+import { MonoLabel } from "@/components/ui/MonoLabel";
+import { Section } from "@/components/ui/Section";
+import { Statement } from "@/components/ui/Statement";
+import type { CaseStudy } from "@/types/case-study";
+
+type OverviewProps = {
+  content: CaseStudy["overview"];
+};
+
+export function Overview({ content }: OverviewProps) {
+  const [lead, followUp] = content.paragraphs;
+
+  return (
+    <Section theme="light" id="overview">
+      <div className="gap-gutter grid grid-cols-12 items-start">
+        <div className="col-span-12 lg:col-span-4">
+          <MonoLabel size="md" as="span">
+            {content.label}
+          </MonoLabel>
+        </div>
+
+        <div className="gap-lg col-span-12 flex flex-col lg:col-span-8">
+          <Statement theme="light" lines={content.statement} />
+
+          <div className="gap-gutter pt-md border-ink/15 grid grid-cols-1 border-t xl:grid-cols-2">
+            <p className="text-body-md font-body text-ink text-pretty">
+              {lead}
+            </p>
+            <p className="text-body-md font-body text-muted-light text-pretty">
+              {followUp}
+            </p>
+          </div>
+        </div>
+      </div>
+    </Section>
+  );
+}
