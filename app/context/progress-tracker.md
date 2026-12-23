@@ -194,6 +194,18 @@ change.
     at 1440px with the real screenshots: bar, dots, radii, caption, thread
     and node positions match the export's markup. Type check, lint and build
     pass; both routes still static.
+  - `ProcessSteps` hardening (after review): one equal column per step from
+    1280px with a 13.5rem minimum, so long lists scroll sideways in a
+    labelled, keyboard-focusable region (thread and cards scroll together);
+    thread nodes are now HTML dots inside each column, so they align with
+    their cards for any count; an empty list renders nothing. The repo has no
+    test runner (adding one needs a new dependency, so it was not added).
+    Checked in headless Chrome on a temporary page (removed) with 0, 1, 5 and
+    55 steps at 1440, 1280 and 375px: node-to-card centre offset 0.01px or
+    less, thread ends on the first and last node, 5 steps fit without
+    scrolling at 1280px, 55 steps scroll (216px cards), Tab reaches the
+    region, focus ring shows, ArrowRight reaches the last card, mobile stays
+    stacked with no page overflow, no console errors.
   - Images: all 13 matched to the export (see data file). `img2.png` and
     `img8.png` are the trio and duo showcases. The folder also held extra
     files earlier (`Basket`, `Cart11`, `ContactPage`, ...) that are not used.

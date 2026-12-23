@@ -1,4 +1,4 @@
-import type { ComponentPropsWithoutRef } from "react";
+import type { ComponentPropsWithoutRef, CSSProperties } from "react";
 
 import { Card } from "@/components/ui/Card";
 import { MonoLabel } from "@/components/ui/MonoLabel";
@@ -12,75 +12,107 @@ type ProcessStepsProps = Omit<ComponentPropsWithoutRef<"div">, "children"> & {
   steps: readonly ProcessStep[];
 };
 
-const threadWidth = 1200;
-const threadInset = 60;
+type StepsStyle = CSSProperties & { "--process-steps": number };
 
-// Nodes sit evenly along the thread; the first and last are filled.
-function nodeX(index: number, count: number) {
-  if (count <= 1) return threadInset;
-  return threadInset + (index * (threadWidth - 2 * threadInset)) / (count - 1);
-}
-
-const nodeFill: Record<Theme, string> = {
-  dark: "fill-dark-surface",
-  light: "fill-light-surface",
+const nodeClasses: Record<Theme, string> = {
+  dark: "bg-dark-surface",
+  light: "bg-light-surface",
 };
 
-/** Steps as cards, with a thread and a node per step above them on desktop. */
+// With n steps, the columns need at least n * 13.5rem plus the n - 1 gaps
+// between them. Below that width the list scrolls sideways instead of
+// squeezing the cards. 13.5rem keeps five steps unscrolled at 1280px.
+const minWidth =
+  "xl:min-w-[calc(var(--process-steps)*13.5rem+(var(--process-steps)-1)*var(--spacing-gutter))]";
+
+// The thread runs from the first node to the last: half a column in from
+// each side (a column is the width without the gaps, divided by n).
+// Written out in full because Tailwind only finds complete class names.
+const threadSpan =
+  "left-[calc((100%-(var(--process-steps)-1)*var(--spacing-gutter))/(2*var(--process-steps)))] w-[calc(100%-(100%-(var(--process-steps)-1)*var(--spacing-gutter))/var(--process-steps))]";
+
+/**
+ * Steps as cards. Below 1280px they stack. From 1280px each step gets an
+ * equal column with a thread node above it, and a list too wide for the
+ * container scrolls sideways (thread and cards together).
+ */
 export function ProcessSteps({
   theme,
   steps,
   className,
+  "aria-label": ariaLabel = "Process steps",
   ...props
 }: ProcessStepsProps) {
+  if (steps.length === 0) return null;
+
   const classes = themeClasses[theme];
+  const style: StepsStyle = { "--process-steps": steps.length };
 
   return (
     <div className={cn("pt-lg relative", className)} {...props}>
-      <svg
-        aria-hidden="true"
-        className="hidden h-12 w-full xl:block"
-        viewBox="0 0 1200 48"
-        fill="none"
-        preserveAspectRatio="none"
+      <div
+        // A keyboard user needs to reach the scroll area to scroll it.
+        tabIndex={0}
+        role="region"
+        aria-label={ariaLabel}
+        className="focus-visible:outline-accent xl:overflow-x-auto"
       >
-        <path
-          className="stroke-accent"
-          strokeWidth="1.5"
-          d="M 60 24 C 220 4, 340 44, 520 24 C 700 4, 860 44, 1140 24"
-        />
-        {steps.map((step, index) => {
-          const isEnd = index === 0 || index === steps.length - 1;
-          return (
-            <circle
-              key={step.label}
-              cx={nodeX(index, steps.length)}
-              cy="24"
-              r="6"
-              className={
-                isEnd ? "fill-accent" : cn(nodeFill[theme], "stroke-accent")
-              }
-              strokeWidth={isEnd ? undefined : "2"}
-            />
-          );
-        })}
-      </svg>
+        <div className={cn("relative", minWidth)} style={style}>
+          {steps.length > 1 && (
+            <svg
+              aria-hidden="true"
+              className={cn(
+                "pointer-events-none absolute top-0 hidden h-12 xl:block",
+                threadSpan,
+              )}
+              viewBox="0 0 1080 48"
+              fill="none"
+              preserveAspectRatio="none"
+            >
+              <path
+                className="stroke-accent"
+                strokeWidth="1.5"
+                vectorEffect="non-scaling-stroke"
+                d="M 0 24 C 160 4, 280 44, 460 24 C 640 4, 800 44, 1080 24"
+              />
+            </svg>
+          )}
 
-      {/* From 1280px one equal column per step, whatever the step count. */}
-      <ol className="gap-gutter pt-md grid grid-cols-1 xl:auto-cols-fr xl:grid-flow-col">
-        {steps.map((step) => (
-          <li key={step.label} className="flex">
-            <Card as="article" theme={theme} className="w-full">
-              <MonoLabel size="md" className={classes.text}>
-                {step.label}
-              </MonoLabel>
-              <p className={cn("text-body-md font-body", classes.muted)}>
-                {step.body}
-              </p>
-            </Card>
-          </li>
-        ))}
-      </ol>
+          <ol className="gap-gutter grid grid-cols-1 xl:auto-cols-fr xl:grid-flow-col">
+            {steps.map((step, index) => {
+              const isEnd = index === 0 || index === steps.length - 1;
+              return (
+                <li key={`${index}-${step.label}`} className="flex flex-col">
+                  <div
+                    aria-hidden="true"
+                    className="mb-md hidden h-12 items-center justify-center xl:flex"
+                  >
+                    <span
+                      className={cn(
+                        "rounded-full",
+                        isEnd
+                          ? "bg-accent size-3"
+                          : cn(
+                              nodeClasses[theme],
+                              "border-accent size-3.5 border-2",
+                            ),
+                      )}
+                    />
+                  </div>
+                  <Card as="article" theme={theme} className="w-full flex-1">
+                    <MonoLabel size="md" className={classes.text}>
+                      {step.label}
+                    </MonoLabel>
+                    <p className={cn("text-body-md font-body", classes.muted)}>
+                      {step.body}
+                    </p>
+                  </Card>
+                </li>
+              );
+            })}
+          </ol>
+        </div>
+      </div>
     </div>
   );
 }
