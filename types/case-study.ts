@@ -137,7 +137,14 @@ export type CaseStudy = {
     label: string;
     statement: readonly [string, string];
     body: string;
-    facts: readonly { term: string; value: string }[];
+    /** Shorter text for phones (below 768px). */
+    mobileBody?: string;
+    facts: readonly {
+      term: string;
+      value: string;
+      /** Shorter term for phones (below 768px). */
+      mobileTerm?: string;
+    }[];
   };
   next: {
     label: string;

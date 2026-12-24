@@ -384,8 +384,14 @@ export const lumiereCouture = {
       "built to expand reach and drive sales.",
     ],
     body: "By pairing editorial photography with a responsive web purchase flow from mobile to desktop, Lumière Couture gained a digital home worthy of its garments—positioning the house to reach new clients and convert Styl Now discovery into orders.",
+    mobileBody:
+      "Lumière Couture gained a responsive web home worthy of its garments—from mobile to desktop—positioning the house to reach new clients and convert Styl Now discovery into orders.",
     facts: [
-      { term: "VIEWPORTS COVERED", value: "Mobile → Desktop" },
+      {
+        term: "VIEWPORTS COVERED",
+        mobileTerm: "VIEWPORTS",
+        value: "Mobile → Desktop",
+      },
       { term: "CORE FLOWS", value: "Styl Now · Product · Basket" },
       { term: "DELIVERABLES", value: "Wireframes & UI" },
     ],

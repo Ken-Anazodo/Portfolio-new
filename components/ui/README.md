@@ -17,7 +17,17 @@ every component accepts `className`, which is merged with `cn()`.
 | `MonoLabel` | `size?: "sm" \| "md"`, `as?: "p" \| "span" \| "h2" \| "h3" \| "h4" \| "dt" \| "dd"` | Inherits its colour. |
 | `StatusDot` | native `span` props | Decorative accent dot. |
 | `ProjectCard` | `Project` fields plus `icon`, `iconPlacement`, `thread` | Full-screen project panel. |
-| `FigureCaption` | `title`, `detail`, `theme?` | Mono caption for a `<figure>`: title left, quieter detail right. |
-| `BrowserFrame` | `url`, `caption`, `barLabel?`, `windowDots?`, `viewportHeight?: 540 \| 600 \| 640`, `children` | Dark browser window around a screenshot. With `viewportHeight` the content scrolls (keyboard-focusable region); without it `children` render as they are. Renders the `<figure>` and caption. |
-| `PhoneFrame` | `caption`, `children` | Dark bezel with a 520px scrolling screen for a mobile screenshot. Renders the `<figure>` and caption; position it with `className`. |
-| `ProcessSteps` | `theme`, `steps: { label, body }[]`, `aria-label?` | Step cards as an `<ol>`; renders nothing for an empty list. Stacked below 1280px. From 1280px: one equal column per step (at least 13.5rem each), a thread node above each card, and a keyboard-focusable sideways scroll area (labelled `aria-label`, default "Process steps") when the list is too wide. |
+| `FigureCaption` | `title`, `detail`, `mobileTitle?`, `theme?` | Mono caption for a `<figure>`: title left, quieter detail right. With `mobileTitle`, phones (below 768px) show that one line instead. |
+| `BrowserFrame` | `url`, `caption`, `barLabel?`, `windowDots?`, `viewportHeight?: 540 \| 600 \| 640`, `mobileBar?: { url, label }`, `children` | Dark browser window around a screenshot. With `viewportHeight` the content scrolls (keyboard-focusable region); without it `children` render as they are. Renders the `<figure>` and caption. Below 768px the bar is hidden (pass `mobileBar` to keep a slim one with its own text), the window dots are hidden and a scroll area is 384px high in a `p-sm` box. |
+| `PhoneFrame` | `caption`, `children` | Dark bezel with a 520px scrolling screen (384px below 768px) for a mobile screenshot. Renders the `<figure>` and caption; position it with `className`. |
+| `ProcessSteps` | `theme`, `steps: { label, body, mobileBody? }[]`, `aria-label?` | Step cards as an `<ol>`; renders nothing for an empty list. Stacked below 1280px. From 1280px: one equal column per step (at least 13.5rem each), a thread node above each card, and a keyboard-focusable sideways scroll area (labelled `aria-label`, default "Process steps") when the list is too wide. Below 768px the steps are one bordered box with a thread down its left side (a node beside each step) and no card per step. |
+
+## Phone layouts (below 768px)
+
+The case study has a separate phone design (`stitch/lumiere-case-study-mobile.html`). It is built with `max-md:` classes on the same components, so 768px and up are untouched.
+
+- **Shorter text** comes from optional `mobile…` fields in the data file (`mobileBody`, `mobileLabel`, `mobileTitle`, `mobileTerm`, `mobileParagraph`, `caption.mobile`). A component renders both texts and hides one per breakpoint (`md:hidden` / `max-md:hidden`).
+- **Dropped elements** use `hideOnMobile` in the data, or `max-md:hidden` in the section.
+- **Reordering** uses `max-md:order-*` on the section's children (Wireframes & UI puts the showcases first on phones).
+- **Gaps in a 12-column grid:** on phones set `max-md:gap-x-0` plus a row gap. Eleven 32px column gaps are wider than a 320px screen.
+- **Fitting a long word** (a giant title) uses `max-md:[font-size:min(var(--text-display-…-mobile),calc((100vw-2rem)/N))]`, where N is the word's width in em.

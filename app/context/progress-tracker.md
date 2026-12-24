@@ -5,18 +5,14 @@ change.
 
 ## Current Phase
 
-- In progress: Phase 2, Lumière Couture. The desktop case study is built and
-  confirmed; the mobile match (`feature-specs/05-lumiere-couture-mobile.md`)
-  is open. Phase 1, the home page in all three layouts, is complete. Phase 3,
-  Launch, starts after Phase 2 is done.
+- Complete: Phase 2, Lumière Couture case study, desktop and mobile (Phase 1,
+  the home page in all three layouts, is also complete). Next: Phase 3,
+  Launch.
 
 ## Current Goal
 
-- Phase 2: Lumière Couture — mobile match. Step 1 report (difference report
-  and proposed units) given; waiting for approval before building.
-- After that, Phase 3, Launch: fill in the placeholders, run the final
-  Lighthouse and accessibility pass, then deploy to Vercel and point the
-  domain.
+- Phase 3, Launch: fill in the placeholders, run the final Lighthouse and
+  accessibility pass, then deploy to Vercel and point the domain.
 
 ## Completed
 
@@ -169,8 +165,8 @@ change.
   - Confirmed by me that the page matches all three designs.
 
 - **Phase 2, Lumière Couture case study** (`feature-specs/04-lumiere-case-study.md`):
-  desktop layout complete (the mobile match below is still open). Confirmed by
-  me that the page matches the desktop design. Plan agreed: seven units (data, route and nav; ui frames;
+  complete (desktop here, the mobile match is below). Confirmed by me that the
+  page matches the desktop design. Plan agreed: seven units (data, route and nav; ui frames;
   Hero; Overview and Problem & Solution; Process; Wireframes & UI; Outcome,
   Next project, Contact and polish). Decided by me: include the Vimeo
   prototype iframe (`loading="lazy"`), build the Outcome section as exported,
@@ -308,10 +304,9 @@ change.
     `img8.png` are the trio and duo showcases. The folder also held extra
     files earlier (`Basket`, `Cart11`, `ContactPage`, ...) that are not used.
 
-## In Progress
-
 - **Phase 2, Lumière Couture — mobile match**
-  (`feature-specs/05-lumiere-couture-mobile.md`): in progress. Step 1 (compare
+  (`feature-specs/05-lumiere-couture-mobile.md`): complete. Confirmed by me
+  that the page matches both designs. Step 1 (compare
   `stitch/lumiere-case-study-mobile.html` with the page and propose units) is
   done and approved. Plan approved: four units (1 Nav, Hero and Overview;
   2 Problem & Solution and Process; 3 Wireframes & UI; 4 Outcome, Next
@@ -320,7 +315,7 @@ change.
   the export already exists (`display-giant-mobile`, `display-section-mobile`,
   `wordmark-lg-mobile`, `statement-lg-mobile`, ...); the export's wordmark line
   height is 0.88 where the token uses 1, same as the home page.
-  - Unit 1, Nav, Hero and Overview (code done, waiting for review): mobile
+  - Unit 1, Nav, Hero and Overview (done): mobile
     menu shows "Projects" (`shortLabel` on the case-study link, `MobileMenu`
     uses `shortLabel ?? label`; home links have none, so unchanged). Hero:
     straight vertical thread (second SVG, `md:hidden`; the curve is
@@ -336,7 +331,7 @@ change.
     code. No sideways scroll at 320, 375 or 390px. tsc, lint and build pass;
     `/` and `/work/lumiere-couture` are static. The export itself overflows
     sideways (473px wide at 390px); the page does not.
-  - Unit 2, Problem & Solution and Process (code done, waiting for review):
+  - Unit 2, Problem & Solution and Process (done):
     Problem & Solution: 16px side padding, 32px gaps, no rule between the
     statement and the cards, tighter cards (`p-md`, `gap-xs`), shorter card
     text (`mobileBody`). Process: label above the heading, intro hidden,
@@ -353,7 +348,7 @@ change.
     Process 805.9 vs 806.1px). 768, 1024, 1279 and 1440px: all boxes identical
     to the previous code. No sideways scroll at 320, 375 or 390px. tsc, lint
     and build pass; both routes static.
-  - Unit 3, Wireframes & UI (code done, waiting for review): chips hidden;
+  - Unit 3, Wireframes & UI (done): chips hidden;
     the wireframe flow is a plain list below 768px (`mobileTitle`,
     `mobileLabel`; sketch, text and summary hidden); screens have no browser
     bar or phone bezel look, just a padded box with a 384px scroll area;
@@ -374,7 +369,39 @@ change.
     pass, both routes static. `components/ui/README.md` is updated in Unit 4.
     The export's own screenshots are expired Google links, so only the boxes
     (not the pictures) were compared.
+  - Unit 4, Outcome, Next project, Contact and polish (code done, waiting for
+    review): Outcome is stacked with label / value rows (`mobileBody`,
+    `mobileTerm`, values in `mono-sm`); Next project is label, title, then
+    summary (the row uses `max-md:contents` and `order`); Contact needed no
+    change (it is the home page's mobile Contact, and already matches the
+    export: 599px, same boxes). The export's title "PLATEAUMED" first
+    overflowed its column (456px wide at 72px); the export was then updated by
+    me to `clamp(44px, 13.2vw, 54px)`, `-0.085em` tracking and centred text,
+    and the page uses those values (51.48px at 390px, 44px at 320px, one line,
+    no sideways scroll). Next project is now 254.2px high, same as the export.
+    Fixed on the way: a 32px `gap` in a 12-column grid is 352px of column gaps,
+    which overflowed at 320px; Outcome now sets only the row gap on phones.
+    Whole page at 390px: every section height equals the export's (overview
+    444, challenge 750, process 806.1, design 6990.9, outcome 537, next project
+    254.2, contact 599) except the Hero (844 against the export's 884, Stitch's
+    stand-in for full screen). 768, 1024, 1279 and 1440px: all boxes in
+    Outcome, Next project and Contact identical to the previous code. Home
+    page: its rendered HTML is identical to the commit before the mobile work
+    (`main`, built and compared without scripts). No sideways scroll at 320,
+    360, 375, 390, 414 and 767px. Every link under 44px high has a tap area
+    (header MENU, footer links). Lighthouse mobile (local production build):
+    Performance 100, Accessibility 100, Best Practices 100, SEO 100 (LCP 0.9s,
+    CLS 0, TBT 20ms, 322 KiB). tsc, lint and build pass, both routes static.
+    `components/ui/README.md` documents the new props and the phone-layout
+    conventions. A "→" glyph is wider than the export's (IBM Plex Mono's
+    subset has no arrow, so the system font draws it); the same applies to
+    the desktop page.
 - Phase 2 stays open until this is done. Phase 3 (Launch) comes after.
+
+## In Progress
+
+- Nothing. Phase 2, including the Lumière Couture mobile match, is complete;
+  Phase 3 (Launch) is next.
 
 ## Next Up
 
@@ -411,7 +438,7 @@ change.
 15. **Tablet match (done):** built in two units against
     `stitch/home-tablet.html` (see Completed).
 
-### Phase 2: Lumière Couture case study (`/work/lumiere-couture`) (desktop done, mobile in progress)
+### Phase 2: Lumière Couture case study (`/work/lumiere-couture`) (done)
 
 1. Export the case study from Stitch to `stitch/lumiere-case-study.html`.
 2. Case-study nav variant and hero (title, summary, three highlight cards).
@@ -419,8 +446,8 @@ change.
 4. Process (five steps on the thread).
 5. Wireframes & UI: wireframe flow, desktop and mobile screen showcases.
 6. Closing section (to be confirmed, see Open Questions) and page polish.
-7. **Mobile match (in progress):** `feature-specs/05-lumiere-couture-mobile.md`.
-   Export re-saved (390px design). Step 1 report done; waiting for approval.
+7. **Mobile match (done):** `feature-specs/05-lumiere-couture-mobile.md`
+   (390px design, four units; see Completed).
 
 ### Phase 3: Launch
 
@@ -456,9 +483,14 @@ change.
 - **Next project link:** "PlateauMed" goes to `/#selected-work` for now, as
   exported. Its text duplicates `data/projects.ts`; derive it from there in
   Unit 7.
-- **Case-study Hero below 1280px:** it keeps the export's single thread path
-  (stretched) and stacked cards; the mobile and tablet design is for a later
-  spec.
+- **Case-study tablet (768-1279px):** the mobile layout is done (below
+  768px). Tablet still uses the desktop export's markup stacked into one
+  column: the Hero keeps its curved thread (stretched) and three stacked
+  cards, steps are stacked cards, screens sit in full-width browser frames.
+  Nothing overlaps or overflows at 768px and 1024px, but there is no tablet
+  design yet; a later spec is needed.
+- **Next project title on phones (resolved):** the export was updated to a
+  `clamp(44px, 13.2vw, 54px)` centred title; the page follows it.
 - **Image weight (checked):** `ConceptPage.jpg` (5.9 MB) and `HomePage.jpg` (3
   MB) are large, but they load lazily and `next/image` resizes them;
   Lighthouse is 100 across the board. Compressing the originals would still
