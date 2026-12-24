@@ -10,6 +10,8 @@ type FigureCaptionProps = Omit<
 > & {
   title: string;
   detail: string;
+  /** On phones (below 768px) this one line replaces the title and detail. */
+  mobileTitle?: string;
   theme?: Theme;
 };
 
@@ -17,6 +19,7 @@ type FigureCaptionProps = Omit<
 export function FigureCaption({
   title,
   detail,
+  mobileTitle,
   theme = "dark",
   className,
   ...props
@@ -26,10 +29,27 @@ export function FigureCaption({
       className={cn("gap-sm flex items-center justify-between", className)}
       {...props}
     >
-      <MonoLabel as="span" className={themeClasses[theme].text}>
+      {mobileTitle && (
+        <MonoLabel
+          as="span"
+          className={cn(themeClasses[theme].text, "md:hidden")}
+        >
+          {mobileTitle}
+        </MonoLabel>
+      )}
+      <MonoLabel
+        as="span"
+        className={cn(themeClasses[theme].text, mobileTitle && "max-md:hidden")}
+      >
         {title}
       </MonoLabel>
-      <MonoLabel as="span" className={themeClasses[theme].muted}>
+      <MonoLabel
+        as="span"
+        className={cn(
+          themeClasses[theme].muted,
+          mobileTitle && "max-md:hidden",
+        )}
+      >
         {detail}
       </MonoLabel>
     </figcaption>

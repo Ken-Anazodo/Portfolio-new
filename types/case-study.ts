@@ -11,6 +11,8 @@ export type CaseStudyImage = {
 export type CaseStudyCaption = {
   title: string;
   detail: string;
+  /** One line that replaces the title and detail on phones (below 768px). */
+  mobile?: string;
 };
 
 /** A full-page desktop screenshot shown in a scrollable browser frame. */
@@ -101,9 +103,13 @@ export type CaseStudy = {
     chips: readonly string[];
     wireframe: {
       title: string;
+      /** Shorter title for phones (below 768px); the summary is hidden there. */
+      mobileTitle?: string;
       summary: string;
       steps: readonly {
         label: string;
+        /** Phones (below 768px) show only this line, without sketch or text. */
+        mobileLabel?: string;
         sketch: WireframeSketch;
         body: string;
       }[];
@@ -121,6 +127,8 @@ export type CaseStudy = {
       /** Text in the frame's bar. */
       barTitle: string;
       barLabel: string;
+      /** Bar text on phones (below 768px). */
+      mobileBar?: { title: string; label: string };
       videoSrc: string;
       caption: CaseStudyCaption;
     };

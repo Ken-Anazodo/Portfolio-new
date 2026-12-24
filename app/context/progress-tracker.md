@@ -353,6 +353,27 @@ change.
     Process 805.9 vs 806.1px). 768, 1024, 1279 and 1440px: all boxes identical
     to the previous code. No sideways scroll at 320, 375 or 390px. tsc, lint
     and build pass; both routes static.
+  - Unit 3, Wireframes & UI (code done, waiting for review): chips hidden;
+    the wireframe flow is a plain list below 768px (`mobileTitle`,
+    `mobileLabel`; sketch, text and summary hidden); screens have no browser
+    bar or phone bezel look, just a padded box with a 384px scroll area;
+    captions are one line (`caption.mobile`); showcases are 288px high; the
+    prototype keeps a slim bar ("Prototype Walkthrough" / "Vimeo",
+    `mobileBar`) and a full-width 9:16 player. Shared `BrowserFrame`,
+    `PhoneFrame` and `FigureCaption` got optional `mobileBar` and
+    `mobileTitle` props (nothing changes at 768px and above). Mobile order is
+    showcases, desktop screens, phone screens, prototype, as in the export
+    (CSS `order` below 768px, so the tab order is desktop screens, then phone
+    screens, which is the same as the visual order since showcases are not
+    focusable). `sizes` give phones the 640px images (all 13 load, lazy until
+    scrolled to). At 390px the section height equals the export's
+    (6990.9px) and every figure, frame, caption, list row and the prototype
+    bar sits at the export's position with the same type; 768, 1024, 1279 and
+    1440px: all boxes identical to the previous code. No sideways scroll at
+    320, 375 or 390px; console clean at 390 and 1440px; tsc, lint and build
+    pass, both routes static. `components/ui/README.md` is updated in Unit 4.
+    The export's own screenshots are expired Google links, so only the boxes
+    (not the pictures) were compared.
 - Phase 2 stays open until this is done. Phase 3 (Launch) comes after.
 
 ## Next Up

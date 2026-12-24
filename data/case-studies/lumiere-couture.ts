@@ -129,30 +129,36 @@ export const lumiereCouture = {
     chips: ["Wireframe Flow", "Desktop Web", "Mobile Web"],
     wireframe: {
       title: "WIREFRAME ARCHITECTURE · LANDING PAGE TO FOOTER",
+      mobileTitle: "WIREFRAME FLOW · LANDING TO FOOTER",
       summary: "5-SECTION RESPONSIVE FLOW",
       steps: [
         {
           label: "01 · HERO",
+          mobileLabel: "01 · Hero & Lifestyle Intro",
           sketch: { kind: "label", text: "Runway Visual" },
           body: "Lifestyle & fashion photography intertwined above the fold.",
         },
         {
           label: "02 · SERIES & LAB",
+          mobileLabel: "02 · 02 Series, Classic & LAB",
           sketch: { kind: "grid", cells: 2 },
           body: "Batch 1.2 personas, 02 Series, Classic & Lumière Lab.",
         },
         {
           label: "03 · CONCEPT",
+          mobileLabel: "03 · Concept, AutumnX & Classic",
           sketch: { kind: "grid", cells: 3 },
           body: "Look no. 1 & 2, AutumnX Collections & The Classic Vol. 1.",
         },
         {
           label: "04 · PRODUCT & CART",
+          mobileLabel: "04 · Product Detail & Basket",
           sketch: { kind: "product" },
           body: "Size 34–44 selection, Add to Cart, promo & PayPal checkout.",
         },
         {
           label: "05 · LOGIN & FOOTER",
+          mobileLabel: "05 · Member Login & Footer",
           sketch: { kind: "lines" },
           body: "Member login, navigation links & oversized wordmark footer.",
         },
@@ -173,6 +179,7 @@ export const lumiereCouture = {
           caption: {
             title: "HOMEPAGE · LANDING TO FOOTER",
             detail: "Hero · 02 Series · Classic · LAB",
+            mobile: "DESKTOP HOMEPAGE · SCROLL ↕",
           },
         },
         {
@@ -188,6 +195,7 @@ export const lumiereCouture = {
           caption: {
             title: "CONCEPT & COLLECTIONS",
             detail: "AutumnX · The Classic Vol. 1",
+            mobile: "CONCEPT · AUTUMNX & CLASSIC · SCROLL ↕",
           },
         },
       ],
@@ -204,6 +212,7 @@ export const lumiereCouture = {
           caption: {
             title: "CATALOG · STOREFRONT",
             detail: "2-Column Garment Grid · Wishlist",
+            mobile: "DESKTOP CATALOG · SCROLL ↕",
           },
         },
         {
@@ -218,6 +227,7 @@ export const lumiereCouture = {
           caption: {
             title: "LUMIÈRE LAB · BRAND STORY",
             detail: "About Us · Craftsmanship · 2023",
+            mobile: "DESKTOP LUMIÈRE LAB · SCROLL ↕",
           },
         },
       ],
@@ -234,6 +244,7 @@ export const lumiereCouture = {
           caption: {
             title: "PRODUCT DETAIL · CLASSIC",
             detail: "Size 34–44 · Add to Cart",
+            mobile: "PRODUCT DETAIL · CLASSIC (414 €)",
           },
         },
         {
@@ -248,6 +259,7 @@ export const lumiereCouture = {
           caption: {
             title: "YOUR BASKET · CHECKOUT",
             detail: "Promo Code · PayPal & VAT",
+            mobile: "YOUR BASKET · PAYPAL CHECKOUT",
           },
         },
       ],
@@ -263,6 +275,7 @@ export const lumiereCouture = {
         caption: {
           title: "MOBILE WEB TRIO",
           detail: "Homepage · Lab · Product Cart",
+          mobile: "MOBILE WEB TRIO · HOME, LAB & CART",
         },
       },
       {
@@ -275,6 +288,7 @@ export const lumiereCouture = {
         caption: {
           title: "MOBILE HERO DUO",
           detail: "Lifestyle & Fashion Photography",
+          mobile: "MOBILE HERO DUO · 3D SHOWCASE",
         },
       },
     ],
@@ -290,6 +304,7 @@ export const lumiereCouture = {
           caption: {
             title: "MOBILE HOMEPAGE",
             detail: "Scroll ↕ · 390px",
+            mobile: "MOBILE HOMEPAGE · SCROLL ↕",
           },
         },
         {
@@ -302,6 +317,7 @@ export const lumiereCouture = {
           caption: {
             title: "MOBILE STYL NOW",
             detail: "Scroll ↕ · Collections",
+            mobile: "MOBILE STYL NOW · SCROLL ↕",
           },
         },
         {
@@ -314,6 +330,7 @@ export const lumiereCouture = {
           caption: {
             title: "MOBILE CATALOG",
             detail: "Scroll ↕ · Buy Now",
+            mobile: "MOBILE CATALOG · SCROLL ↕",
           },
         },
       ],
@@ -328,6 +345,7 @@ export const lumiereCouture = {
           caption: {
             title: "MOBILE LUMIÈRE LAB",
             detail: "Scroll ↕ · About & Services",
+            mobile: "MOBILE LUMIÈRE LAB · SCROLL ↕",
           },
         },
         {
@@ -340,6 +358,7 @@ export const lumiereCouture = {
           caption: {
             title: "MEMBER LOGIN",
             detail: "Client Access",
+            mobile: "MOBILE LOGIN · CLIENT ACCESS",
           },
         },
       ],
@@ -348,11 +367,13 @@ export const lumiereCouture = {
       title: "Lumière Couture Interactive Prototype Walkthrough",
       barTitle: "Lumière Couture — Prototype Walkthrough",
       barLabel: "Prototype",
+      mobileBar: { title: "Prototype Walkthrough", label: "Vimeo" },
       videoSrc:
         "https://player.vimeo.com/video/856129826?badge=0&autopause=0&player_id=0&app_id=58479&autoplay=1&showinfo=0&is_iframe=true&loop=1&controls=0",
       caption: {
         title: "INTERACTIVE PROTOTYPE",
         detail: "Full Flow Walkthrough · Vimeo",
+        mobile: "INTERACTIVE PROTOTYPE · WALKTHROUGH",
       },
     },
   },
