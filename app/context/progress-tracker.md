@@ -336,6 +336,23 @@ change.
     code. No sideways scroll at 320, 375 or 390px. tsc, lint and build pass;
     `/` and `/work/lumiere-couture` are static. The export itself overflows
     sideways (473px wide at 390px); the page does not.
+  - Unit 2, Problem & Solution and Process (code done, waiting for review):
+    Problem & Solution: 16px side padding, 32px gaps, no rule between the
+    statement and the cards, tighter cards (`p-md`, `gap-xs`), shorter card
+    text (`mobileBody`). Process: label above the heading, intro hidden,
+    heading 56px, and `ProcessSteps` below 768px is one bordered box with a
+    thread down its left side and no card per step (shorter step text through
+    `mobileBody`; tablet and desktop cards unchanged). The thread nodes sit
+    beside their own step (a rail inside each step, the line stretches to the
+    next node), where the export's fixed-length thread drifts away from the
+    steps and ends beside step 4. The heading's shrink divisor is `/6.3`
+    ("EXPERIENCE." is 349px wide at 56px), so it is exactly 56px at 390px and
+    shrinks only below 381px. At 390px every box, font size, line height,
+    tracking, colour and spacing matches the export (heading 56px; step text
+    within 0.2px); the section heights match (Problem & Solution 750px,
+    Process 805.9 vs 806.1px). 768, 1024, 1279 and 1440px: all boxes identical
+    to the previous code. No sideways scroll at 320, 375 or 390px. tsc, lint
+    and build pass; both routes static.
 - Phase 2 stays open until this is done. Phase 3 (Launch) comes after.
 
 ## Next Up

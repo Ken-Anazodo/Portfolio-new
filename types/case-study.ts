@@ -76,13 +76,24 @@ export type CaseStudy = {
   challenge: {
     label: string;
     statement: readonly [string, string];
-    cards: readonly { label: string; title: string; body: string }[];
+    cards: readonly {
+      label: string;
+      title: string;
+      body: string;
+      /** Shorter text for phones (below 768px). */
+      mobileBody?: string;
+    }[];
   };
   process: {
     headline: readonly string[];
     label: string;
     intro: string;
-    steps: readonly { label: string; body: string }[];
+    steps: readonly {
+      label: string;
+      body: string;
+      /** Shorter text for phones (below 768px). */
+      mobileBody?: string;
+    }[];
   };
   design: {
     label: string;

@@ -75,11 +75,15 @@ export const lumiereCouture = {
         label: "01 / THE PROBLEM",
         title: "Cluttered storefronts break the luxury mood",
         body: "Most fashion e-commerce sites crowd editorial photography with dense navigation, promo popups, and rigid desktop layouts that feel cramped on mobile—making bespoke fitting requests feel transactional instead of personal.",
+        mobileBody:
+          "Most fashion sites crowd editorial photography with promo banners and rigid desktop layouts that feel cramped on mobile—making bespoke fitting requests feel transactional.",
       },
       {
         label: "02 / THE SOLUTION",
         title: "Editorial pacing from mobile to desktop",
         body: "Designed a responsive web app from landing page to footer where silhouettes breathe, fabric details stay front and center, and clients move effortlessly from lookbook discovery to private salon booking on any screen size.",
+        mobileBody:
+          "A responsive web app from landing page to footer where silhouettes breathe and clients move effortlessly from lookbook discovery to private salon booking.",
       },
     ],
   },
@@ -92,22 +96,27 @@ export const lumiereCouture = {
       {
         label: "01 / EMPATHIZE",
         body: "Co-founder interviews, luxury buyer habits, and editorial benchmarks.",
+        mobileBody: "Co-founder interviews & luxury buyer habits.",
       },
       {
         label: "02 / DEFINE",
         body: "Pinpointing friction in garment discovery, sizing, and salon booking.",
+        mobileBody: "Garment discovery, sizing clarity & salon booking.",
       },
       {
         label: "03 / IDEATE",
         body: "Low-fi wireframe flows mapping landing page to footer across breakpoints.",
+        mobileBody: "Landing-to-footer wireframes across breakpoints.",
       },
       {
         label: "04 / DESIGN",
         body: "Warm ivory & ink palette, generous negative space, and crisp hierarchy.",
+        mobileBody: "Warm ivory & ink palette with crisp hierarchy.",
       },
       {
         label: "05 / PROTOTYPE",
         body: "Interactive web flows validated from mobile thumb-reach to desktop grid.",
+        mobileBody: "Responsive flows from mobile thumb-reach to desktop.",
       },
     ],
   },
