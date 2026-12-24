@@ -5,7 +5,12 @@ import { MonoLabel } from "@/components/ui/MonoLabel";
 import { themeClasses, type Theme } from "@/lib/theme";
 import { cn } from "@/lib/utils";
 
-export type ProcessStep = { label: string; body: string };
+export type ProcessStep = {
+  label: string;
+  body: string;
+  /** Shorter text for phones (below 768px). */
+  mobileBody?: string;
+};
 
 type ProcessStepsProps = Omit<ComponentPropsWithoutRef<"div">, "children"> & {
   theme: Theme;
@@ -49,7 +54,7 @@ export function ProcessSteps({
   const style: StepsStyle = { "--process-steps": steps.length };
 
   return (
-    <div className={cn("pt-lg relative", className)} {...props}>
+    <div className={cn("pt-lg relative max-md:pt-0", className)} {...props}>
       <div
         // A keyboard user needs to reach the scroll area to scroll it.
         tabIndex={0}
@@ -78,11 +83,37 @@ export function ProcessSteps({
             </svg>
           )}
 
-          <ol className="gap-gutter grid grid-cols-1 xl:auto-cols-fr xl:grid-flow-col">
+          <ol
+            className={cn(
+              "gap-gutter grid grid-cols-1 xl:auto-cols-fr xl:grid-flow-col",
+              // Phones: one bordered box, the thread runs down its left side.
+              "max-md:gap-0 max-md:rounded-md max-md:border max-md:p-md",
+              classes.border,
+            )}
+          >
             {steps.map((step, index) => {
               const isEnd = index === 0 || index === steps.length - 1;
               return (
-                <li key={`${index}-${step.label}`} className="flex flex-col">
+                <li
+                  key={`${index}-${step.label}`}
+                  className="flex flex-col max-md:flex-row max-md:gap-md"
+                >
+                  <div
+                    aria-hidden="true"
+                    className="flex flex-col items-center md:hidden"
+                  >
+                    <span
+                      className={cn(
+                        "mt-xs size-3 shrink-0 rounded-full",
+                        isEnd
+                          ? "bg-accent"
+                          : cn(nodeClasses[theme], "border-accent border-2"),
+                      )}
+                    />
+                    {index < steps.length - 1 && (
+                      <span className="bg-accent -mb-xs w-px flex-1" />
+                    )}
+                  </div>
                   <div
                     aria-hidden="true"
                     className="mb-md hidden h-12 items-center justify-center xl:flex"
@@ -99,12 +130,28 @@ export function ProcessSteps({
                       )}
                     />
                   </div>
-                  <Card as="article" theme={theme} className="w-full flex-1">
+                  <Card
+                    as="article"
+                    theme={theme}
+                    className={cn(
+                      "w-full flex-1",
+                      // Phones: no card of its own, the box holds the steps.
+                      "max-md:gap-xs max-md:border-0 max-md:bg-transparent max-md:p-0",
+                      index < steps.length - 1 && "max-md:pb-md",
+                    )}
+                  >
                     <MonoLabel size="md" className={classes.text}>
                       {step.label}
                     </MonoLabel>
                     <p className={cn("text-body-md font-body", classes.muted)}>
-                      {step.body}
+                      {step.mobileBody ? (
+                        <>
+                          <span className="md:hidden">{step.mobileBody}</span>
+                          <span className="max-md:hidden">{step.body}</span>
+                        </>
+                      ) : (
+                        step.body
+                      )}
                     </p>
                   </Card>
                 </li>

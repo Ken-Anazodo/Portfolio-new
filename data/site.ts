@@ -33,7 +33,11 @@ export const navLinks: readonly NavLink[] = [
 export const caseStudyPathPrefix = "/work/";
 
 export const caseStudyNavLinks: readonly NavLink[] = [
-  { label: "← All projects", href: "/#selected-work" },
+  {
+    label: "← All projects",
+    shortLabel: "Projects",
+    href: "/#selected-work",
+  },
   { label: "Overview", href: "#overview" },
   { label: "Process", href: "#process" },
   { label: "Design", href: "#design" },

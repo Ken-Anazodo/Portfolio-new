@@ -10,21 +10,27 @@ type ProcessProps = {
 
 export function Process({ content }: ProcessProps) {
   return (
-    <Section theme="light" id="process">
-      <div className="gap-gutter pb-xl grid grid-cols-12">
-        <div className="col-span-12 lg:col-span-6">
+    <Section
+      theme="light"
+      id="process"
+      className="max-md:px-md max-md:py-xl max-md:gap-lg max-md:flex max-md:flex-col"
+    >
+      <div className="gap-gutter pb-xl max-md:gap-xs max-md:pb-0 grid grid-cols-12">
+        <div className="col-span-12 max-md:order-2 lg:col-span-6">
           <DisplayHeading
             size="section"
             lines={content.headline}
-            // Below 768px the 56px size is wider than the 40px-margin column
+            // Below 390px the 56px size is wider than the 16px-margin column
             // ("EXPERIENCE." at 375px), so it shrinks to fit.
-            className="text-ink max-md:[font-size:min(var(--text-display-section-mobile),calc((100vw-5rem)/6.4))]"
+            className="text-ink max-md:[font-size:min(var(--text-display-section-mobile),calc((100vw-2rem)/6.3))]"
           />
         </div>
 
-        <div className="gap-sm col-span-12 flex flex-col justify-end lg:col-span-6">
-          <MonoLabel as="span">{content.label}</MonoLabel>
-          <p className="text-body-md font-body text-muted-light max-w-prose text-pretty">
+        <div className="gap-sm col-span-12 flex flex-col justify-end max-md:order-1 lg:col-span-6">
+          <MonoLabel as="span" className="max-md:text-muted-light">
+            {content.label}
+          </MonoLabel>
+          <p className="text-body-md font-body text-muted-light max-w-prose text-pretty max-md:hidden">
             {content.intro}
           </p>
         </div>

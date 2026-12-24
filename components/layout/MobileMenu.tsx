@@ -128,7 +128,7 @@ export function MobileMenu({ links, contact }: MobileMenuProps) {
                 onClick={close}
                 className="font-display text-display-section-mobile [font-size:min(var(--text-display-section-mobile),calc((100vw-2rem)/6.4))] hover:text-accent duration-link-wipe block uppercase transition-colors motion-reduce:transition-none"
               >
-                {link.label}
+                {link.shortLabel ?? link.label}
               </SmartLink>
             </li>
           ))}

@@ -11,6 +11,8 @@ export type CaseStudyImage = {
 export type CaseStudyCaption = {
   title: string;
   detail: string;
+  /** One line that replaces the title and detail on phones (below 768px). */
+  mobile?: string;
 };
 
 /** A full-page desktop screenshot shown in a scrollable browser frame. */
@@ -59,6 +61,10 @@ export type CaseStudy = {
       title: string;
       badge: { label: string; variant: BadgeVariant };
       body: string;
+      /** Shorter text for phones (below 768px). */
+      mobileBody?: string;
+      /** Left out of the phone layout (below 768px). */
+      hideOnMobile?: true;
     }[];
     meta: readonly { term: string; value: string }[];
   };
@@ -66,17 +72,30 @@ export type CaseStudy = {
     label: string;
     statement: readonly [string, string];
     paragraphs: readonly [string, string];
+    /** One merged paragraph that replaces both on phones (below 768px). */
+    mobileParagraph?: string;
   };
   challenge: {
     label: string;
     statement: readonly [string, string];
-    cards: readonly { label: string; title: string; body: string }[];
+    cards: readonly {
+      label: string;
+      title: string;
+      body: string;
+      /** Shorter text for phones (below 768px). */
+      mobileBody?: string;
+    }[];
   };
   process: {
     headline: readonly string[];
     label: string;
     intro: string;
-    steps: readonly { label: string; body: string }[];
+    steps: readonly {
+      label: string;
+      body: string;
+      /** Shorter text for phones (below 768px). */
+      mobileBody?: string;
+    }[];
   };
   design: {
     label: string;
@@ -84,9 +103,13 @@ export type CaseStudy = {
     chips: readonly string[];
     wireframe: {
       title: string;
+      /** Shorter title for phones (below 768px); the summary is hidden there. */
+      mobileTitle?: string;
       summary: string;
       steps: readonly {
         label: string;
+        /** Phones (below 768px) show only this line, without sketch or text. */
+        mobileLabel?: string;
         sketch: WireframeSketch;
         body: string;
       }[];
@@ -104,6 +127,8 @@ export type CaseStudy = {
       /** Text in the frame's bar. */
       barTitle: string;
       barLabel: string;
+      /** Bar text on phones (below 768px). */
+      mobileBar?: { title: string; label: string };
       videoSrc: string;
       caption: CaseStudyCaption;
     };
@@ -112,7 +137,14 @@ export type CaseStudy = {
     label: string;
     statement: readonly [string, string];
     body: string;
-    facts: readonly { term: string; value: string }[];
+    /** Shorter text for phones (below 768px). */
+    mobileBody?: string;
+    facts: readonly {
+      term: string;
+      value: string;
+      /** Shorter term for phones (below 768px). */
+      mobileTerm?: string;
+    }[];
   };
   next: {
     label: string;
