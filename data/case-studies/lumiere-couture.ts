@@ -14,10 +14,10 @@ export const lumiereCouture = {
     description:
       "A luxury fashion-house web app designed from mobile to desktop: research, wireframes and responsive UI by Kenneth Anazodo, sole UX designer.",
     openGraphImage: {
-      src: `${dir}/img2.png`,
+      src: `${dir}/og.jpg`,
       alt: "Three phones showing the Lumière Couture mobile web app",
-      width: 1500,
-      height: 1125,
+      width: 1200,
+      height: 630,
     },
   },
   hero: {

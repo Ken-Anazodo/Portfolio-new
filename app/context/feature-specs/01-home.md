@@ -62,8 +62,9 @@ with details for any failure.
       `grep -rnE "rest of|same as above|TODO" components app lib data`
       returns nothing unexpected.
 - [ ] No `any` or `@ts-ignore`:
-      `grep -rnE ":\s*any\b|@ts-ignore" components app lib data` returns
-      nothing.
+      `grep -rnE ":\s*any\b|@ts-ignore" --include="*.ts" --include="*.tsx" components app lib data`
+      returns nothing (the docs in `app/context` mention `@ts-ignore`, so
+      the search is limited to source files).
 
 ### Visual match
 

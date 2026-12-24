@@ -5,13 +5,18 @@ change.
 
 ## Current Phase
 
-- In progress: Phase 2, Lumière Couture case study (Phase 1, the home page in
-  all three layouts, is complete).
+- In progress: Phase 2, Lumière Couture. The desktop case study is built and
+  confirmed; the mobile match (`feature-specs/05-lumiere-couture-mobile.md`)
+  is open. Phase 1, the home page in all three layouts, is complete. Phase 3,
+  Launch, starts after Phase 2 is done.
 
 ## Current Goal
 
-- Convert `stitch/home.html` into the home page (`app/page.tsx`), unit by
-  unit, building the reusable component library along the way.
+- Phase 2: Lumière Couture — mobile match. Step 1 report (difference report
+  and proposed units) given; waiting for approval before building.
+- After that, Phase 3, Launch: fill in the placeholders, run the final
+  Lighthouse and accessibility pass, then deploy to Vercel and point the
+  domain.
 
 ## Completed
 
@@ -163,10 +168,9 @@ change.
     1024px).
   - Confirmed by me that the page matches all three designs.
 
-## In Progress
-
 - **Phase 2, Lumière Couture case study** (`feature-specs/04-lumiere-case-study.md`):
-  in progress. Plan agreed: seven units (data, route and nav; ui frames;
+  desktop layout complete (the mobile match below is still open). Confirmed by
+  me that the page matches the desktop design. Plan agreed: seven units (data, route and nav; ui frames;
   Hero; Overview and Problem & Solution; Process; Wireframes & UI; Outcome,
   Next project, Contact and polish). Decided by me: include the Vimeo
   prototype iframe (`loading="lazy"`), build the Outcome section as exported,
@@ -286,7 +290,8 @@ change.
     build: desktop 100 / 100 / 100 / 100 (Performance, Accessibility, Best
     Practices, SEO), mobile 100 / 100 / 100 / 100; initial transfer 598 KiB
     on desktop and 286 KiB on mobile because the screenshots load lazily.
-    Metadata set: title, description and Open Graph image (`img2.png`).
+    Metadata set: title, description and Open Graph image (`og.jpg`, 1200x630,
+    opaque, 64 KB; the page also emits `twitter:card` `summary_large_image`).
   - `ProcessSteps` hardening (after review): one equal column per step from
     1280px with a 13.5rem minimum, so long lists scroll sideways in a
     labelled, keyboard-focusable region (thread and cards scroll together);
@@ -302,6 +307,14 @@ change.
   - Images: all 13 matched to the export (see data file). `img2.png` and
     `img8.png` are the trio and duo showcases. The folder also held extra
     files earlier (`Basket`, `Cart11`, `ContactPage`, ...) that are not used.
+
+## In Progress
+
+- **Phase 2, Lumière Couture — mobile match**
+  (`feature-specs/05-lumiere-couture-mobile.md`): in progress. Step 1 (compare
+  `stitch/lumiere-case-study-mobile.html` with the page and propose units) is
+  under way; no code changes until the plan is approved.
+- Phase 2 stays open until this is done. Phase 3 (Launch) comes after.
 
 ## Next Up
 
@@ -338,7 +351,7 @@ change.
 15. **Tablet match (done):** built in two units against
     `stitch/home-tablet.html` (see Completed).
 
-### Phase 2: Lumière Couture case study (`/work/lumiere-couture`)
+### Phase 2: Lumière Couture case study (`/work/lumiere-couture`) (desktop done, mobile in progress)
 
 1. Export the case study from Stitch to `stitch/lumiere-case-study.html`.
 2. Case-study nav variant and hero (title, summary, three highlight cards).
@@ -346,6 +359,8 @@ change.
 4. Process (five steps on the thread).
 5. Wireframes & UI: wireframe flow, desktop and mobile screen showcases.
 6. Closing section (to be confirmed, see Open Questions) and page polish.
+7. **Mobile match (in progress):** `feature-specs/05-lumiere-couture-mobile.md`.
+   Export re-saved (390px design). Step 1 report done; waiting for approval.
 
 ### Phase 3: Launch
 
@@ -381,8 +396,6 @@ change.
 - **Next project link:** "PlateauMed" goes to `/#selected-work` for now, as
   exported. Its text duplicates `data/projects.ts`; derive it from there in
   Unit 7.
-- **Open Graph image:** Unit 1 uses `img2.png` (1500x1125, transparent
-  background). Is there a better 1200x630 image?
 - **Case-study Hero below 1280px:** it keeps the export's single thread path
   (stretched) and stacked cards; the mobile and tablet design is for a later
   spec.

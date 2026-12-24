@@ -17,7 +17,7 @@
 Read these files first:
 `AGENTS.md`, `overview.md`, `UI Context.md`, `Code Standards.md`,
 `Architecture Context.md`, `AI Workflow Rules.md`, `progress-tracker.md` and
-`feature-specs/home.md`.
+`feature-specs/01-home.md`.
 
 The home page is finished. Build this page mostly from the existing
 `components/ui/` and `components/layout/` pieces, and only add what the case
@@ -124,7 +124,7 @@ Report each item as pass or fail in your summary.
       zero errors, and both `/` and `/work/lumiere-couture` are static (○)
       routes.
 - [ ] No hardcoded hex values, placeholder comments, `any` or `@ts-ignore`
-      (same searches as in `feature-specs/home.md`).
+      (same searches as in `feature-specs/01-home.md`).
 - [ ] No external image URLs:
       `grep -rnE "https?://[^\"']+\.(png|jpe?g|webp|avif|gif)" app components data`
       returns nothing.
