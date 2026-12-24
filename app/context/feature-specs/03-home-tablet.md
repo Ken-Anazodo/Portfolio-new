@@ -16,7 +16,7 @@
 Read these files first:
 `AGENTS.md`, `overview.md`, `UI Context.md`, `Code Standards.md`,
 `Architecture Context.md`, `AI Workflow Rules.md`, `progress-tracker.md`,
-`feature-specs/home.md` and `feature-specs/home-mobile.md`.
+`feature-specs/01-home.md` and `feature-specs/02-home-mobile.md`.
 
 ## Scope
 
@@ -90,7 +90,7 @@ Report each item as pass or fail in your summary.
 - [ ] `npx tsc --noEmit`, `npm run lint` and `npm run build` all pass with
       zero errors, and `/` is still a static (○) route.
 - [ ] No hardcoded hex values, placeholder comments, `any` or `@ts-ignore`
-      (same searches as in `feature-specs/home.md`).
+      (same searches as in `feature-specs/01-home.md`).
 
 ### Tablet match
 

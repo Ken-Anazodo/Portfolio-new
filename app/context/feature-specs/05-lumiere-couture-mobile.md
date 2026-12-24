@@ -36,7 +36,7 @@ in the mobile export, and replacing placeholder content.
 ## Rules
 
 - **Desktop is locked.** At the desktop breakpoint recorded in
-  `UI Context.md` and above, the page must look and behave exactly as it does
+  `ui-context.md` and above, the page must look and behave exactly as it does
   now. Tailwind is mobile-first: when you change an unprefixed class for
   mobile, make sure the desktop value is still set by the desktop-breakpoint
   class.
@@ -82,7 +82,7 @@ in the mobile export, and replacing placeholder content.
    - a proposed split into units (e.g. Nav and Hero → Overview, and Problem
      & Solution → Process → Wireframes & UI → Closing section and polish).
    Wait for my OK.
-2. Build one unit at a time, following `AI Workflow Rules.md`.
+2. Build one unit at a time, following `ai-workflow-rules.md`.
 3. When each unit is done, run every check in "Check when done" below,
    update `progress-tracker.md`, give me a short summary and a suggested
    commit message, and wait for my OK before the next unit.
@@ -96,10 +96,11 @@ Report each item as pass or fail in your summary.
 - [ ] `npx tsc --noEmit`, `npm run lint` and `npm run build` all pass with
       zero errors, and `/` and `/work/lumiere-couture` are static (○) routes.
 - [ ] No hardcoded hex values, placeholder comments, `any`, `@ts-ignore` or
-      external image URLs (same searches as in
-      `feature-specs/01-home.md`, except the `any` / `@ts-ignore` search,
-      which must skip the docs in `app/context`, since they mention
-      `@ts-ignore` themselves):
+      external image URLs (the hex and placeholder
+      searches are in `feature-specs/01-home.md`, the external image URL
+      search is in `feature-specs/04-lumiere-case-study.md`; the `any` /
+      `@ts-ignore` search must skip the docs in `app/context`, since they
+      mention `@ts-ignore` themselves):
       `grep -rnE ":\s*any\b|@ts-ignore" --include="*.ts" --include="*.tsx" components app lib data`
       returns nothing.
 
@@ -142,7 +143,7 @@ design width:
 - [ ] Lighthouse mobile scores are 90+ in all four categories (watch image
       weight and `sizes`). Report the scores.
 - [ ] Any new mobile pattern is documented in `components/ui/README.md`, and
-      changes to `UI Context.md` are proposed if needed. Wait for my OK
+      changes to `ui-context.md` are proposed if needed. Wait for my OK
       before editing context files.
 
 ## Done When

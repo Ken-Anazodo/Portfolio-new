@@ -12,8 +12,8 @@ change.
 
 ## Current Goal
 
-- Phase 2: Lumière Couture — mobile match. Waiting on a working
-  `stitch/lumiere-case-study-mobile.html` (the file is currently empty).
+- Phase 2: Lumière Couture — mobile match. Step 1 report (difference report
+  and proposed units) given; waiting for approval before building.
 - After that, Phase 3, Launch: fill in the placeholders, run the final
   Lighthouse and accessibility pass, then deploy to Vercel and point the
   domain.
@@ -360,7 +360,7 @@ change.
 5. Wireframes & UI: wireframe flow, desktop and mobile screen showcases.
 6. Closing section (to be confirmed, see Open Questions) and page polish.
 7. **Mobile match (in progress):** `feature-specs/05-lumiere-couture-mobile.md`.
-   Blocked until the mobile Stitch export is re-saved (the file is empty).
+   Export re-saved (390px design). Step 1 report done; waiting for approval.
 
 ### Phase 3: Launch
 
