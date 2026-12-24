@@ -167,6 +167,11 @@ document it in `components/ui/README.md`.
 - A very long single word (PlateauMed) sets `fitTitle` / its own `clamp()` size
   with `-0.085em` tracking from `md:` up, so it stays on one line.
 - Screenshots use `next/image` with real dimensions and `sizes`, lazy-loaded.
+- Phone layouts (below 768px) are built with `max-md:` classes on the same
+  components, so tablet and desktop stay as they are. Phone-only text and
+  dropped elements come from optional `mobile…` / `hideOnMobile` fields in the
+  data file. The conventions and examples are in `components/ui/README.md`
+  ("Phone layouts").
 
 - **Navbar:** fixed at the top, transparent bar (`pointer-events-none`)
   holding two glass pills: the KA monogram on the left; section links plus a
