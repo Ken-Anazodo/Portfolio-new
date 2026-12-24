@@ -313,7 +313,29 @@ change.
 - **Phase 2, Lumière Couture — mobile match**
   (`feature-specs/05-lumiere-couture-mobile.md`): in progress. Step 1 (compare
   `stitch/lumiere-case-study-mobile.html` with the page and propose units) is
-  under way; no code changes until the plan is approved.
+  done and approved. Plan approved: four units (1 Nav, Hero and Overview;
+  2 Problem & Solution and Process; 3 Wireframes & UI; 4 Outcome, Next
+  project, Contact and polish). Mobile changes are scoped with `max-md:` so
+  768-1279px and desktop stay as they are. No new tokens needed: every size in
+  the export already exists (`display-giant-mobile`, `display-section-mobile`,
+  `wordmark-lg-mobile`, `statement-lg-mobile`, ...); the export's wordmark line
+  height is 0.88 where the token uses 1, same as the home page.
+  - Unit 1, Nav, Hero and Overview (code done, waiting for review): mobile
+    menu shows "Projects" (`shortLabel` on the case-study link, `MobileMenu`
+    uses `shortLabel ?? label`; home links have none, so unchanged). Hero:
+    straight vertical thread (second SVG, `md:hidden`; the curve is
+    `max-md:hidden`), 16px side padding, summary hidden, Product Detail card
+    hidden (`hideOnMobile`), shorter card text (`mobileBody`), 2x2 meta in
+    `mono-sm`. Overview: one merged paragraph (`mobileParagraph`, the two
+    desktop paragraphs are `max-md:hidden`), tighter gaps. New optional
+    fields in `types/case-study.ts` and `data/case-studies/lumiere-couture.ts`.
+    Checked in headless Chrome at 390px against the export (hero at 884px
+    high): every box, font size, line height, tracking, colour and spacing
+    matches; only the hero label's box is narrower (no visual effect). 768,
+    1024 and 1440px: all Hero and Overview boxes identical to the previous
+    code. No sideways scroll at 320, 375 or 390px. tsc, lint and build pass;
+    `/` and `/work/lumiere-couture` are static. The export itself overflows
+    sideways (473px wide at 390px); the page does not.
 - Phase 2 stays open until this is done. Phase 3 (Launch) comes after.
 
 ## Next Up

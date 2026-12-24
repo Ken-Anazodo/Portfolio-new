@@ -29,16 +29,19 @@ export const lumiereCouture = {
         title: "Styl Now",
         badge: { label: "Editorial", variant: "outline" },
         body: "AutumnX Collections, Classic Vol. 1 & Lumière Lab lookbooks.",
+        mobileBody: "AutumnX Collections, Classic Vol. 1 & Lumière Lab.",
       },
       {
         title: "Product Detail",
         badge: { label: "414 €", variant: "accent-tint" },
         body: "Size 34–44 selector, material specs, size guide & Add to Cart.",
+        hideOnMobile: true,
       },
       {
         title: "Basket Checkout",
         badge: { label: "PayPal", variant: "accent-tint" },
         body: "Promo code support, VAT breakdown & 4x PayPal checkout.",
+        mobileBody: "Size 34–44, promo code & 4x PayPal checkout.",
       },
     ],
     meta: [
@@ -58,6 +61,8 @@ export const lumiereCouture = {
       "Lumière Couture is known for exquisite craftsmanship, attention to detail, and elegant designs for women who appreciate luxury and sophistication.",
       "As the sole UX designer, Ken designed the responsive web experience from scratch—spanning mobile to desktop—with the support and vision of the co-founders.",
     ],
+    mobileParagraph:
+      "Lumière Couture is known for exquisite craftsmanship, attention to detail, and elegant designs for women who appreciate luxury and sophistication. As the sole UX designer, Ken designed the responsive web experience—from mobile to desktop—with the co-founders.",
   },
   challenge: {
     label: "PROBLEM & SOLUTION",

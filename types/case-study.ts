@@ -59,6 +59,10 @@ export type CaseStudy = {
       title: string;
       badge: { label: string; variant: BadgeVariant };
       body: string;
+      /** Shorter text for phones (below 768px). */
+      mobileBody?: string;
+      /** Left out of the phone layout (below 768px). */
+      hideOnMobile?: true;
     }[];
     meta: readonly { term: string; value: string }[];
   };
@@ -66,6 +70,8 @@ export type CaseStudy = {
     label: string;
     statement: readonly [string, string];
     paragraphs: readonly [string, string];
+    /** One merged paragraph that replaces both on phones (below 768px). */
+    mobileParagraph?: string;
   };
   challenge: {
     label: string;

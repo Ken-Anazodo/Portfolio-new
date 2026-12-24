@@ -3,6 +3,7 @@ import { Card } from "@/components/ui/Card";
 import { DisplayHeading } from "@/components/ui/DisplayHeading";
 import { MonoLabel } from "@/components/ui/MonoLabel";
 import { Section } from "@/components/ui/Section";
+import { cn } from "@/lib/utils";
 import type { CaseStudy } from "@/types/case-study";
 
 type HeroProps = {
@@ -14,12 +15,28 @@ export function Hero({ content }: HeroProps) {
     <Section
       theme="dark"
       id="hero"
-      className="px-margin pt-section pb-lg flex min-h-screen flex-col justify-between overflow-hidden"
+      className="px-margin pt-section pb-lg max-md:px-md max-md:gap-lg max-md:pt-24 max-md:pb-xl flex min-h-screen flex-col justify-between overflow-hidden"
     >
+      {/* Phones: a straight thread down the middle */}
+      <svg
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-0 h-full w-full md:hidden"
+        viewBox="0 0 390 844"
+        fill="none"
+        preserveAspectRatio="none"
+      >
+        <path
+          className="stroke-accent/70"
+          strokeWidth="1.5"
+          d="M 195 0 L 195 844"
+        />
+        <circle cx="195" cy="422" r="4" className="fill-accent" />
+      </svg>
+
       {/* Thread from the top left to the bottom centre */}
       <svg
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-10 h-full w-full"
+        className="pointer-events-none absolute inset-0 z-10 h-full w-full max-md:hidden"
         viewBox="0 0 1440 900"
         fill="none"
         preserveAspectRatio="none"
@@ -39,12 +56,14 @@ export function Hero({ content }: HeroProps) {
         />
       </svg>
 
-      <div className="gap-md pt-md relative z-20 flex flex-col">
+      <div className="gap-md pt-md max-md:gap-sm max-md:pt-0 relative z-20 flex flex-col">
         <div className="gap-md flex flex-wrap items-center justify-between">
           <MonoLabel size="md" as="span" className="text-accent">
             {content.label}
           </MonoLabel>
-          <MonoLabel className="text-muted-dark">{content.summary}</MonoLabel>
+          <MonoLabel className="text-muted-dark max-md:hidden">
+            {content.summary}
+          </MonoLabel>
         </div>
 
         <DisplayHeading
@@ -55,10 +74,20 @@ export function Hero({ content }: HeroProps) {
         />
       </div>
 
-      <div className="gap-gutter py-lg relative z-20 grid grid-cols-12 items-stretch">
+      <div className="gap-gutter py-lg max-md:gap-sm max-md:py-0 relative z-20 grid grid-cols-12 items-stretch">
         {content.highlights.map((highlight) => (
-          <div key={highlight.title} className="col-span-12 xl:col-span-4">
-            <Card as="article" theme="dark" className="h-full justify-between">
+          <div
+            key={highlight.title}
+            className={cn(
+              "col-span-12 xl:col-span-4",
+              highlight.hideOnMobile && "max-md:hidden",
+            )}
+          >
+            <Card
+              as="article"
+              theme="dark"
+              className="max-md:gap-xs h-full justify-between"
+            >
               <header className="gap-sm flex items-center justify-between">
                 <MonoLabel as="h2" className="text-bone">
                   {highlight.title}
@@ -68,20 +97,31 @@ export function Hero({ content }: HeroProps) {
                 </Badge>
               </header>
               <p className="text-body-md font-body text-muted-dark">
-                {highlight.body}
+                {highlight.mobileBody ? (
+                  <>
+                    <span className="md:hidden">{highlight.mobileBody}</span>
+                    <span className="max-md:hidden">{highlight.body}</span>
+                  </>
+                ) : (
+                  highlight.body
+                )}
               </p>
             </Card>
           </div>
         ))}
       </div>
 
-      <dl className="gap-gutter pt-lg border-bone/15 relative z-20 grid grid-cols-2 border-t xl:grid-cols-4">
+      <dl className="gap-gutter pt-lg border-bone/15 max-md:gap-md max-md:pt-md relative z-20 grid grid-cols-2 border-t xl:grid-cols-4">
         {content.meta.map((item) => (
           <div key={item.term} className="gap-xs flex flex-col">
             <MonoLabel as="dt" className="text-muted-dark">
               {item.term}
             </MonoLabel>
-            <MonoLabel size="md" as="dd" className="text-bone">
+            <MonoLabel
+              size="md"
+              as="dd"
+              className="text-bone max-md:text-mono-sm"
+            >
               {item.value}
             </MonoLabel>
           </div>
