@@ -11,8 +11,9 @@ change.
 
 ## Current Goal
 
-- Phase 3, Launch: fill in the placeholders, run the final Lighthouse and
-  accessibility pass, then deploy to Vercel and point the domain.
+- Phase 3, Launch (in progress): fill in the placeholders, run the final
+  Lighthouse and accessibility pass, then deploy to Vercel and point the
+  domain.
 
 ## Completed
 
@@ -400,8 +401,14 @@ change.
 
 ## In Progress
 
-- Nothing. Phase 2, including the Lumière Couture mobile match, is complete;
-  Phase 3 (Launch) is next.
+- **Phase 3, Launch** (branch `feat/launch`, started): done so far, the reply
+  time ("48 hours") and the LinkedIn link
+  (`https://www.linkedin.com/in/kenneth-anazodo`). Still open, to be supplied
+  later: the real GitHub, Instagram and X / Twitter URLs (`socialLinks` in
+  `data/site.ts` keeps the design's generic ones), the CV file (`cvLink` is `/#about`),
+  the favicon (`app/favicon.ico` is the Next.js default) and the domain (for
+  `metadataBase`). Then: final Lighthouse and accessibility pass, deploy to
+  Vercel, point the domain.
 
 ## Next Up
 
@@ -457,16 +464,17 @@ change.
 
 ## Open Questions
 
-- **Placeholders on the page:** "[X] hours", the four social links, the
-  "Download CV" link and the favicon (still the Next.js default) are
-  placeholders.
+- **Placeholders on the page:** the GitHub, Instagram and X / Twitter links
+  (still the design's generic URLs), the "Download CV" link and the favicon
+  (still the Next.js default) are placeholders. The reply time ("48 hours")
+  and the LinkedIn link are set.
 - **Favicon:** which icon should replace the Next.js default?
 - **Site URL:** once the domain is set, add `metadataBase` in
   `app/layout.tsx`. Local builds warn about it and use `localhost` for the
   Open Graph image address.
-- **Reply time:** what goes in "I usually reply within [X] hours"?
-- **Social links:** real URLs for LinkedIn, Instagram, X and GitHub (the
-  design uses generic ones).
+- **Reply time (resolved):** 48 hours.
+- **Social links:** LinkedIn is set. Real URLs for GitHub, Instagram and X /
+  Twitter are still needed (they keep the design's generic ones).
 - **CV:** the CV file to add to `public/`; "Download CV" currently links to
   `#about`.
 - **Portrait (resolved):** the About portrait is saved at

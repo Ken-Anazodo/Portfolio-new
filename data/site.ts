@@ -61,9 +61,10 @@ export const backToTopLink: NavLink = {
   href: "/#hero",
 };
 
-// Placeholder URLs from the design, until the real profiles are supplied.
+// LinkedIn is real. The other three are placeholder URLs from the design,
+// until the real profiles are supplied.
 export const socialLinks: readonly SocialLink[] = [
-  { label: "LinkedIn", href: "https://linkedin.com" },
+  { label: "LinkedIn", href: "https://www.linkedin.com/in/kenneth-anazodo" },
   { label: "Instagram", href: "https://instagram.com" },
   { label: "X / Twitter", href: "https://x.com" },
   { label: "GitHub", href: "https://github.com" },
@@ -195,6 +196,5 @@ export const contact = {
   statement: ["Got a product to build?", "I'll turn it into something real."],
   headline: "Let's talk",
   emailLink: { label: "Email me", href: `mailto:${site.email}` },
-  // Placeholder from the design, until the real reply time is supplied.
-  replyNote: "I usually reply within [X] hours.",
+  replyNote: "I usually reply within 48 hours.",
 } as const;
