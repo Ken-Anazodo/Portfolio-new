@@ -5,7 +5,7 @@ change.
 
 ## Current Phase
 
-- Complete: Phase 2, Lumière Couture case study, desktop and mobile (Phase 1,
+- Complete: Phase 2, Lumière Couture case study, desktop, mobile and tablet (Phase 1,
   the home page in all three layouts, is also complete). Next: Phase 3,
   Launch.
 
@@ -397,7 +397,90 @@ change.
     conventions. A "→" glyph is wider than the export's (IBM Plex Mono's
     subset has no arrow, so the system font draws it); the same applies to
     the desktop page.
-- Phase 2 stays open until this is done. Phase 3 (Launch) comes after.
+- **Phase 2, Lumière Couture — tablet match**
+  (`feature-specs/06-lumiere-couture-tablet.md`, branch
+  `feat/lumiere-couture-tablet`): complete. Confirmed by me that the page
+  matches all three designs (tablet, mobile and desktop). Step 1 report done and plan
+  approved: four units (1 Header, Hero and Overview; 2 Problem & Solution and
+  Process; 3 Wireframes & UI; 4 Outcome, Next project, Contact, polish and
+  final checks). The export gives no width; its `min-h-[1024px]` hero and
+  thread suggest 768px, and the page matches it at 768px and 1024px. The
+  existing mapping (tablet = `md:`, desktop = `xl:`) fits; the export's `lg:`
+  splits (1024px) sit inside the tablet range.
+  - Unit 1, Header, Hero and Overview (code done, waiting for review): the
+    case-study header pill is tighter from 768px to 1023px (`max-lg:` gaps and
+    padding, no wrapping, "Get in touch" `shrink-0`), applied only on
+    `/work/` paths so the home header is unchanged. Hero highlight cards are
+    3 across and the meta row 4 across from `md:` (was `xl:`). Overview's two
+    paragraphs sit side by side from `md:`. Measured in headless Chrome
+    against the tablet export at 768px and 1024px: title (88px, two lines at
+    768px), the three cards, the four meta items, the section heights and the
+    Overview paragraphs have identical boxes. The only difference is the
+    nav pill, 9px wider than the export's because the "←" glyph falls back to
+    a system font (same as before). No sideways scroll at 375, 768, 834,
+    1024, 1279, 1280 and 1440px. 1280px, 1440px and 375px layouts are as before
+    (3 cards, 4 meta items, two paragraphs at desktop; 2x2 meta and hidden
+    Product Detail card on mobile). tsc, lint and build pass; `/` and
+    `/work/lumiere-couture` are static.
+  - Unit 2, Problem & Solution and Process (code done, waiting for review):
+    the two cards sit side by side from `md:`. `ProcessSteps` has a tablet
+    layout: 768-1023px is two columns of cards under a decorative thread whose
+    five nodes are spaced evenly (HTML dots, so they stay round; the export
+    stretches them into ovals); from 1024px (`lg:`) it is five equal columns
+    with a node over each card, as in the export, where it used to start at
+    1280px. The sideways-scroll guard is 10rem per step from 1024px and stays
+    13.5rem from 1280px. Phones and 1280px+ are unchanged. Measured in headless
+    Chrome against the tablet export at 768px and 1024px: section heights,
+    heading (80px / 68px), the five cards and both Problem & Solution cards have
+    identical boxes and type. Differences: the thread's nodes are round and (at
+    1024px) sit over the card centres and the thread runs between the first and
+    last node, where the export stretches both across the full width. 1440px
+    cards and nodes match the earlier measurements (centres 166 to 1268px); 375px
+    unchanged (750px and 801px section heights); no sideways scroll at 375, 768,
+    834, 1024, 1279, 1280 and 1440px; no scrolling in the steps region. tsc,
+    lint and build pass; both routes static. `components/ui/README.md` for
+    `ProcessSteps` is updated in the final unit.
+  - Unit 3, Wireframes & UI (code done, waiting for review): from `md:` the
+    wireframe flow is two columns (five from `lg:`), desktop screens and
+    showcases two columns, the first phone row three columns (middle phone
+    lowered, `md:mt-lg`) and the second two columns. `BrowserFrame` truncates a
+    long URL and keeps its label and window dots from shrinking, and the 540px
+    frames are 360px from 768px to 1279px (`md:max-xl:h-[360px]`, desktop stays
+    540px). `sizes` on the screenshots now give tablets 50vw (desktop screens,
+    showcases, second phone row) or a third of the width (first phone row)
+    instead of full-width files. Measured in headless Chrome against the tablet
+    export at 768px and 1024px: the section height (6062px at 768px), heading,
+    chips, wireframe cards, all 14 figures, all 11 scroll areas, bars and the
+    prototype player have identical boxes, and the URL truncates in the same
+    two bars. At 375px, 1280px and 1440px every measured box is identical to the
+    code before this unit (built and compared). No sideways scroll at 375, 768,
+    834, 1024, 1279, 1280 and 1440px. tsc, lint and build pass; both routes
+    static. `components/ui/README.md` is updated in the final unit.
+  - Unit 4, Outcome, Next project, Contact, polish and final checks (code
+    done, waiting for review): Outcome's three facts sit in a row from `md:`;
+    the PlateauMed title is `clamp(76px,12.5vw,104px)` from `md:` to `xl:` (96px
+    at 768px, 104px from about 832px) and keeps its desktop clamp from `xl:`.
+    Contact needed no change (already the home page's tablet layout). Measured
+    against the tablet export at 768px and 1024px: every section position, font
+    size, line height and tracking matches; the only differences are text box
+    widths and one-pixel heights from the export's block `dt` / inline text
+    elements and fonts. Whole-page boxes compared with the code before the
+    tablet work: the case study at 375, 390, 1280 and 1440px and the home page
+    at 375, 768, 1280 and 1440px are identical (every header, section and
+    element box). No sideways scroll at 375, 768, 834, 1024, 1279, 1280 and
+    1440px; no console errors or warnings at 375, 768 and 1024px; 1024x768
+    landscape loads without overflow. Header, in-page (Overview, Process,
+    Design, Contact) and "All projects" links point at existing targets. Every
+    link and button is at least 44px tall at 768, 1024 and 1279px except the
+    shared vertical "Available for work" tab (34px wide; shown from 1024px,
+    unchanged by this work). No hardcoded hex values, `any`, `@ts-ignore`,
+    placeholder comments or external image URLs. tsc, lint and build pass; both
+    routes static. Lighthouse (local production build): mobile and desktop both
+    100 / 100 / 100 / 100 (LCP 0.9s mobile, 0.2s desktop; CLS 0; TBT 10ms and
+    0ms). `components/ui/README.md` documents the tablet layouts. Context
+    files: no new tokens are needed. Applied (approved by me): `ui-context.md` now says five-column
+    splits start at `lg:`, and the "Case-study tablet" open question is closed.
+- Phase 2 is done. Phase 3 (Launch) is in progress.
 
 ## In Progress
 
@@ -455,6 +538,8 @@ change.
 6. Closing section (to be confirmed, see Open Questions) and page polish.
 7. **Mobile match (done):** `feature-specs/05-lumiere-couture-mobile.md`
    (390px design, four units; see Completed).
+8. **Tablet match (done):** `feature-specs/06-lumiere-couture-tablet.md`
+   (four units; see Completed).
 
 ### Phase 3: Launch
 
@@ -491,12 +576,8 @@ change.
 - **Next project link:** "PlateauMed" goes to `/#selected-work` for now, as
   exported. Its text duplicates `data/projects.ts`; derive it from there in
   Unit 7.
-- **Case-study tablet (768-1279px):** the mobile layout is done (below
-  768px). Tablet still uses the desktop export's markup stacked into one
-  column: the Hero keeps its curved thread (stretched) and three stacked
-  cards, steps are stacked cards, screens sit in full-width browser frames.
-  Nothing overlaps or overflows at 768px and 1024px, but there is no tablet
-  design yet; a later spec is needed.
+- **Case-study tablet (resolved):** built against
+  `stitch/lumiere-case-study-tablet.html` (see In Progress).
 - **Next project title on phones (resolved):** the export was updated to a
   `clamp(44px, 13.2vw, 54px)` centred title; the page follows it.
 - **Image weight (checked):** `ConceptPage.jpg` (5.9 MB) and `HomePage.jpg` (3

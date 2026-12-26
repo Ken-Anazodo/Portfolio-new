@@ -31,7 +31,7 @@ export function Outcome({ content }: OutcomeProps) {
             )}
           </p>
 
-          <dl className="gap-gutter pt-lg border-ink/15 max-md:gap-sm max-md:pt-md grid grid-cols-1 border-t xl:grid-cols-3">
+          <dl className="gap-gutter pt-lg border-ink/15 max-md:gap-sm max-md:pt-md grid grid-cols-1 border-t md:grid-cols-3">
             {content.facts.map((fact) => (
               <div
                 key={fact.term}

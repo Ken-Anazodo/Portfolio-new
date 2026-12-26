@@ -17,14 +17,18 @@ type WireframesUIProps = {
   content: CaseStudy["design"];
 };
 
-// Sizes match the columns at 1280px and up; narrower screens get full width.
-// On phones the image sits inside the 16px page margin and the frame's padding.
+// Sizes match the columns at 1280px and up. From 768px to 1279px the screens
+// sit in two columns (three for the first phone row) inside the 40px page
+// margin; on phones the image sits inside the 16px page margin and the frame's
+// padding.
 const desktopSizes =
-  "(max-width: 767px) calc(100vw - 3.5rem), (min-width: 1280px) 668px, 100vw";
+  "(max-width: 767px) calc(100vw - 3.5rem), (min-width: 1280px) 668px, calc(50vw - 3.25rem)";
 const showcaseSizes =
-  "(max-width: 767px) calc(100vw - 4.5rem), (min-width: 1280px) 604px, 100vw";
-const phoneSizes =
-  "(max-width: 767px) calc(100vw - 3.5rem), (min-width: 1280px) 394px, 100vw";
+  "(max-width: 767px) calc(100vw - 4.5rem), (min-width: 1280px) 604px, calc(50vw - 7.4rem)";
+const phoneTrioSizes =
+  "(max-width: 767px) calc(100vw - 3.5rem), (min-width: 1280px) 394px, calc(33.34vw - 5.4rem)";
+const phonePairSizes =
+  "(max-width: 767px) calc(100vw - 3.5rem), (min-width: 1280px) 394px, calc(50vw - 5.6rem)";
 
 const sketchBox = "border-bone/15 bg-dark-surface-container rounded-sm border";
 
@@ -134,7 +138,7 @@ export function WireframesUI({ content }: WireframesUIProps) {
           </MonoLabel>
         </header>
 
-        <ol className="gap-md grid grid-cols-1 max-md:gap-xs xl:grid-cols-5">
+        <ol className="gap-md grid grid-cols-1 max-md:gap-xs md:grid-cols-2 lg:grid-cols-5">
           {wireframe.steps.map((step) => (
             <li
               key={step.label}
@@ -165,7 +169,7 @@ export function WireframesUI({ content }: WireframesUIProps) {
       {content.desktopRows.map((row) => (
         <div
           key={row[0].url}
-          className="gap-gutter grid grid-cols-1 max-md:order-2 max-md:gap-lg xl:grid-cols-2"
+          className="gap-gutter grid grid-cols-1 max-md:order-2 max-md:gap-lg md:grid-cols-2"
         >
           {row.map((screen) => (
             <BrowserFrame
@@ -182,7 +186,7 @@ export function WireframesUI({ content }: WireframesUIProps) {
       ))}
 
       {/* Mobile device showcases */}
-      <div className="gap-gutter grid grid-cols-1 max-md:order-1 max-md:gap-lg xl:grid-cols-2">
+      <div className="gap-gutter grid grid-cols-1 max-md:order-1 max-md:gap-lg md:grid-cols-2">
         {content.showcases.map((showcase) => (
           <figure
             key={showcase.image.src}
@@ -205,22 +209,22 @@ export function WireframesUI({ content }: WireframesUIProps) {
       </div>
 
       {/* Mobile screens in phone frames */}
-      <div className="gap-xl pt-md grid grid-cols-1 items-center max-md:order-3 max-md:gap-lg max-md:pt-0 xl:grid-cols-3">
+      <div className="gap-xl pt-md grid grid-cols-1 items-center max-md:order-3 max-md:gap-lg max-md:pt-0 md:grid-cols-3">
         {content.mobileRows[0].map((screen, index) => (
           <PhoneFrame
             key={screen.image.src}
             caption={screen.caption}
-            className={index === 1 ? "xl:mt-lg" : undefined}
+            className={index === 1 ? "md:mt-lg" : undefined}
           >
-            <Screenshot image={screen.image} sizes={phoneSizes} />
+            <Screenshot image={screen.image} sizes={phoneTrioSizes} />
           </PhoneFrame>
         ))}
       </div>
 
-      <div className="gap-xl grid grid-cols-1 items-center max-md:order-3 max-md:gap-lg xl:grid-cols-2">
+      <div className="gap-xl grid grid-cols-1 items-center max-md:order-3 max-md:gap-lg md:grid-cols-2">
         {content.mobileRows[1].map((screen) => (
           <PhoneFrame key={screen.image.src} caption={screen.caption}>
-            <Screenshot image={screen.image} sizes={phoneSizes} />
+            <Screenshot image={screen.image} sizes={phonePairSizes} />
           </PhoneFrame>
         ))}
       </div>

@@ -18,9 +18,9 @@ every component accepts `className`, which is merged with `cn()`.
 | `StatusDot` | native `span` props | Decorative accent dot. |
 | `ProjectCard` | `Project` fields plus `icon`, `iconPlacement`, `thread` | Full-screen project panel. |
 | `FigureCaption` | `title`, `detail`, `mobileTitle?`, `theme?` | Mono caption for a `<figure>`: title left, quieter detail right. With `mobileTitle`, phones (below 768px) show that one line instead. |
-| `BrowserFrame` | `url`, `caption`, `barLabel?`, `windowDots?`, `viewportHeight?: 540 \| 600 \| 640`, `mobileBar?: { url, label }`, `children` | Dark browser window around a screenshot. With `viewportHeight` the content scrolls (keyboard-focusable region); without it `children` render as they are. Renders the `<figure>` and caption. Below 768px the bar is hidden (pass `mobileBar` to keep a slim one with its own text), the window dots are hidden and a scroll area is 384px high in a `p-sm` box. |
+| `BrowserFrame` | `url`, `caption`, `barLabel?`, `windowDots?`, `viewportHeight?: 540 \| 600 \| 640`, `mobileBar?: { url, label }`, `children` | Dark browser window around a screenshot. A long URL truncates and the label keeps its width. With `viewportHeight` the content scrolls (keyboard-focusable region; the 540px height is 360px from 768px to 1279px); without it `children` render as they are. Renders the `<figure>` and caption. Below 768px the bar is hidden (pass `mobileBar` to keep a slim one with its own text), the window dots are hidden and a scroll area is 384px high in a `p-sm` box. |
 | `PhoneFrame` | `caption`, `children` | Dark bezel with a 520px scrolling screen (384px below 768px) for a mobile screenshot. Renders the `<figure>` and caption; position it with `className`. |
-| `ProcessSteps` | `theme`, `steps: { label, body, mobileBody? }[]`, `aria-label?` | Step cards as an `<ol>`; renders nothing for an empty list. Stacked below 1280px. From 1280px: one equal column per step (at least 13.5rem each), a thread node above each card, and a keyboard-focusable sideways scroll area (labelled `aria-label`, default "Process steps") when the list is too wide. Below 768px the steps are one bordered box with a thread down its left side (a node beside each step) and no card per step. |
+| `ProcessSteps` | `theme`, `steps: { label, body, mobileBody? }[]`, `aria-label?` | Step cards as an `<ol>`; renders nothing for an empty list. From 768px to 1023px: two columns under a decorative thread with evenly spaced round nodes. From 1024px: one equal column per step (at least 10rem each, 13.5rem from 1280px), a thread node above each card, and a keyboard-focusable sideways scroll area (labelled `aria-label`, default "Process steps") when the list is too wide. Below 768px the steps are one bordered box with a thread down its left side (a node beside each step) and no card per step. |
 
 ## Phone layouts (below 768px)
 
@@ -31,3 +31,13 @@ The case study has a separate phone design (`stitch/lumiere-case-study-mobile.ht
 - **Reordering** uses `max-md:order-*` on the section's children (Wireframes & UI puts the showcases first on phones).
 - **Gaps in a 12-column grid:** on phones set `max-md:gap-x-0` plus a row gap. Eleven 32px column gaps are wider than a 320px screen.
 - **Fitting a long word** (a giant title) uses `max-md:[font-size:min(var(--text-display-…-mobile),calc((100vw-2rem)/N))]`, where N is the word's width in em.
+
+## Tablet layouts (768px to 1279px)
+
+The case study has a tablet design (`stitch/lumiere-case-study-tablet.html`), built with `md:` / `lg:` classes on the same components. Phones (`max-md:`) and desktop (`xl:`, 1280px and up) are unchanged.
+
+- **Where layouts switch:** two-column and three-column splits start at `md:` (768px); five-column splits (wireframe flow, process steps) start at `lg:` (1024px) and are two columns before that. The 4/8 and 6/6 header splits stay at `lg:`.
+- **Tablet-only sizes** are `md:max-xl:` classes (the 360px frames) or tablet tokens such as `display-giant-tablet`; the Next-project title uses `clamp(76px,12.5vw,104px)` from `md:` and its own larger clamp from `xl:`.
+- **Header:** on `/work/` pages the pill is tighter below 1024px (`max-lg:` gaps and padding), because the case-study nav has four links. The home header is not changed.
+- **`sizes`** on screenshots give tablets their column width (`calc(50vw - …)` for two columns, a third for three).
+- **Touch:** nothing depends on hover; the scroll areas are focusable regions and the thread is decorative.

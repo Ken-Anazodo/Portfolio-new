@@ -29,7 +29,8 @@ type BrowserFrameProps = Omit<ComponentPropsWithoutRef<"figure">, "title"> & {
 };
 
 const viewportClasses: Record<BrowserFrameHeight, string> = {
-  540: "h-[540px]",
+  // 360px from 768px to 1279px (the tablet export), 540px from 1280px.
+  540: "h-[540px] md:max-xl:h-[360px]",
   600: "h-[600px]",
   640: "h-[640px]",
 };
@@ -72,7 +73,7 @@ export function BrowserFrame({
           {windowDots && (
             <div
               aria-hidden="true"
-              className="gap-xs flex items-center max-md:hidden"
+              className="gap-xs flex shrink-0 items-center max-md:hidden"
             >
               {[0, 1, 2].map((dot) => (
                 <span key={dot} className="bg-bone/25 size-2.5 rounded-full" />
@@ -82,7 +83,7 @@ export function BrowserFrame({
           <MonoLabel
             as="span"
             className={cn(
-              "normal-case",
+              "min-w-0 truncate normal-case",
               dark.muted,
               mobileBar && "max-md:hidden",
             )}
@@ -96,7 +97,11 @@ export function BrowserFrame({
           )}
           <MonoLabel
             as="span"
-            className={cn(dark.label, mobileBar && "max-md:hidden")}
+            className={cn(
+              dark.label,
+              "shrink-0 whitespace-nowrap",
+              mobileBar && "max-md:hidden",
+            )}
           >
             {barLabel}
           </MonoLabel>

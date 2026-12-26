@@ -79,7 +79,7 @@ export function Hero({ content }: HeroProps) {
           <div
             key={highlight.title}
             className={cn(
-              "col-span-12 xl:col-span-4",
+              "col-span-12 md:col-span-4",
               highlight.hideOnMobile && "max-md:hidden",
             )}
           >
@@ -111,7 +111,7 @@ export function Hero({ content }: HeroProps) {
         ))}
       </div>
 
-      <dl className="gap-gutter pt-lg border-bone/15 max-md:gap-md max-md:pt-md relative z-20 grid grid-cols-2 border-t xl:grid-cols-4">
+      <dl className="gap-gutter pt-lg border-bone/15 max-md:gap-md max-md:pt-md relative z-20 grid grid-cols-2 border-t md:grid-cols-4">
         {content.meta.map((item) => (
           <div key={item.term} className="gap-xs flex flex-col">
             <MonoLabel as="dt" className="text-muted-dark">
