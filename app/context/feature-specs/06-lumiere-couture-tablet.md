@@ -18,10 +18,11 @@
 ## Before You Start
 
 Read these files first:
-`AGENTS.md`, `overview.md`, `UI Context.md`, `Code Standards.md`,
-`Architecture Context.md`, `AI Workflow Rules.md`, `progress-tracker.md`,
-`feature-specs/lumiere-couture.md`, `feature-specs/lumiere-couture-mobile.md`
-and `feature-specs/home-tablet.md`.
+`AGENTS.md`, `project-overview.md`, `ui-context.md`, `code-standards.md`,
+`architecture.md`, `ai-workflow-rules.md`, `progress-tracker.md`,
+`feature-specs/04-lumiere-case-study.md`,
+`feature-specs/05-lumiere-couture-mobile.md` and
+`feature-specs/03-home-tablet.md`.
 
 The home page already has a finished tablet layout. Reuse its breakpoint
 mapping and tablet patterns (nav, type sizes, spacing, column layouts) so
@@ -37,8 +38,8 @@ content that isn't in the tablet export, and replacing placeholder content.
 
 ## Breakpoints
 
-- Use the breakpoint mapping already recorded in `UI Context.md` /
-  `Code Standards.md` from the home tablet work (e.g. mobile below 768px,
+- Use the breakpoint mapping already recorded in `ui-context.md` /
+  `code-standards.md` from the home tablet work (e.g. mobile below 768px,
   tablet from 768px to the desktop breakpoint, desktop from the desktop
   breakpoint up). Don't introduce a new mapping.
 - Check the width the tablet export was designed at, and report it.
@@ -88,7 +89,7 @@ content that isn't in the tablet export, and replacing placeholder content.
    - a proposed split into units (e.g. Nav and Hero → Overview, and Problem
      & Solution → Process → Wireframes & UI → Closing section and polish).
    Wait for my OK.
-2. Build one unit at a time, following `AI Workflow Rules.md`.
+2. Build one unit at a time, following `ai-workflow-rules.md`.
 3. When each unit is done, run every check in "Check when done" below,
    update `progress-tracker.md`, give me a short summary and a suggested
    commit message, and wait for my OK before the next unit.
@@ -103,7 +104,7 @@ Report each item as pass or fail in your summary.
       zero errors, and `/` and `/work/lumiere-couture` are static (○) routes.
 - [ ] No hardcoded hex values, placeholder comments, `any`, `@ts-ignore` or
       external image URLs (same searches as in
-      `feature-specs/lumiere-couture.md`).
+      `feature-specs/04-lumiere-case-study.md`).
 
 ### Tablet match
 
@@ -143,7 +144,7 @@ Report each item as pass or fail in your summary.
 - [ ] Lighthouse mobile and desktop scores are still 90+ in all four
       categories. Report the scores.
 - [ ] Any new tablet pattern is documented in `components/ui/README.md`, and
-      changes to `UI Context.md` are proposed if needed. Wait for my OK
+      changes to `ui-context.md` are proposed if needed. Wait for my OK
       before editing context files.
 
 ## Done When
