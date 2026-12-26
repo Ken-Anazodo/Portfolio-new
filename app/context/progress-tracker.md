@@ -484,6 +484,21 @@ change.
 
 ## In Progress
 
+- **Content update from the new Lumière Couture Stitch exports** (desktop,
+  tablet and mobile replaced; code done, not committed): wireframe step 02
+  reads "02 Series, Catalog Storefront, Classic & Lumière Lab." on desktop and
+  tablet and "02 · 02 Series, Catalog & LAB" in the phone list (both in
+  `data/case-studies/lumiere-couture.ts`); on tablet, step 05 fills the
+  bottom row of the two-column grid (`md:max-lg:odd:last:col-span-2` in
+  `WireframesUI.tsx`, so it only applies from 768px to 1023px and only when
+  the last step would sit alone); the Headborn Studios live-site link is
+  `https://hbstudios.vercel.app/` (`data/projects.ts`). The new exports agree
+  with all four instructions. Wireframe section boxes match the tablet export
+  at 768, 834 and 1024px and the desktop export at 1440px; 375px and 1279px
+  have no sideways scroll and are otherwise unchanged. tsc, lint and build
+  pass; both routes static. "Batch 1.2" no longer appears anywhere; the old
+  Headborn URL remains only in the read-only `stitch/home*.html` exports.
+
 - **Phase 3, Launch** (branch `feat/launch`, started): done so far, the reply
   time ("48 hours") and the LinkedIn link
   (`https://www.linkedin.com/in/kenneth-anazodo`). Still open, to be supplied

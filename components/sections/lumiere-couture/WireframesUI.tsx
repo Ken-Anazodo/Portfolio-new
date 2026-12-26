@@ -142,7 +142,7 @@ export function WireframesUI({ content }: WireframesUIProps) {
           {wireframe.steps.map((step) => (
             <li
               key={step.label}
-              className="p-md gap-sm border-bone/25 bg-dark-surface max-md:border-bone/15 flex flex-col rounded-md border border-dashed max-md:rounded-none max-md:border-0 max-md:border-b max-md:border-solid max-md:bg-transparent max-md:px-0 max-md:py-xs max-md:last:border-b-0"
+              className="p-md gap-sm border-bone/25 bg-dark-surface max-md:border-bone/15 flex flex-col rounded-md border border-dashed md:max-lg:odd:last:col-span-2 max-md:rounded-none max-md:border-0 max-md:border-b max-md:border-solid max-md:bg-transparent max-md:px-0 max-md:py-xs max-md:last:border-b-0"
             >
               <MonoLabel as="span" className="text-muted-dark max-md:text-bone">
                 {step.mobileLabel ? (
