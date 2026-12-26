@@ -201,7 +201,7 @@ export const projects = [
       },
     ],
     stack: ["JavaScript", "GSAP"],
-    link: { label: "Visit live site", href: "https://headbornstudios.com" },
+    link: { label: "Visit live site", href: "https://hbstudios.vercel.app/" },
   },
   {
     id: "lumiere-couture",

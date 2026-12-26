@@ -140,9 +140,9 @@ export const lumiereCouture = {
         },
         {
           label: "02 · SERIES & LAB",
-          mobileLabel: "02 · 02 Series, Classic & LAB",
+          mobileLabel: "02 · 02 Series, Catalog & LAB",
           sketch: { kind: "grid", cells: 2 },
-          body: "Batch 1.2 personas, 02 Series, Classic & Lumière Lab.",
+          body: "02 Series, Catalog Storefront, Classic & Lumière Lab.",
         },
         {
           label: "03 · CONCEPT",
