@@ -26,9 +26,8 @@ export function HeaderNav({
   contact,
 }: HeaderNavProps) {
   const pathname = usePathname();
-  const active = pathname.startsWith(caseStudyPathPrefix)
-    ? caseStudyLinks
-    : links;
+  const isCaseStudy = pathname.startsWith(caseStudyPathPrefix);
+  const active = isCaseStudy ? caseStudyLinks : links;
 
   return (
     <>
@@ -38,9 +37,17 @@ export function HeaderNav({
         className={cn(
           glassClasses,
           "gap-lg px-lg py-xs pointer-events-auto flex items-center rounded-full max-md:hidden",
+          // Case-study pages have four links, so the pill is tighter from 768px
+          // to 1023px (the tablet export). The home page keeps its spacing.
+          isCaseStudy && "max-lg:gap-md max-lg:px-md",
         )}
       >
-        <ul className="gap-md text-mono-sm text-bone hidden items-center font-mono uppercase md:flex">
+        <ul
+          className={cn(
+            "gap-md text-mono-sm text-bone hidden items-center font-mono uppercase md:flex",
+            isCaseStudy && "max-lg:gap-sm whitespace-nowrap",
+          )}
+        >
           {active.map((link, index) => (
             <Fragment key={link.href}>
               {index > 0 && (
@@ -63,7 +70,11 @@ export function HeaderNav({
         <Button
           variant="glass"
           href={contact.href}
-          className="tap-area-mobile relative"
+          className={cn(
+            "tap-area-mobile relative",
+            isCaseStudy &&
+              "max-lg:gap-xs max-lg:px-sm shrink-0 whitespace-nowrap",
+          )}
         >
           {contact.label}
         </Button>

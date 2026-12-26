@@ -34,7 +34,7 @@ export function NextProject({ content }: NextProjectProps) {
           lines={[content.title]}
           // Phones: the export sizes the title with clamp(44px, 13.2vw, 54px),
           // centred, so "PLATEAUMED" (6.34em wide) stays on one line.
-          className="text-bone max-md:[font-size:clamp(44px,13.2vw,54px)] max-md:order-2 max-md:text-center max-md:tracking-[-0.085em] duration-link-wipe group-hover:text-accent transition-colors md:break-normal md:text-[clamp(88px,13.2vw,194px)] md:tracking-[-0.085em] xl:text-[clamp(88px,13.2vw,194px)] xl:tracking-[-0.085em] motion-reduce:transition-none"
+          className="text-bone max-md:[font-size:clamp(44px,13.2vw,54px)] max-md:order-2 max-md:text-center max-md:tracking-[-0.085em] duration-link-wipe group-hover:text-accent transition-colors md:break-normal md:text-[clamp(76px,12.5vw,104px)] md:tracking-[-0.085em] xl:text-[clamp(88px,13.2vw,194px)] xl:tracking-[-0.085em] motion-reduce:transition-none"
         />
       </SmartLink>
     </Section>

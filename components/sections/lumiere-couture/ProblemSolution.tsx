@@ -27,7 +27,7 @@ export function ProblemSolution({ content }: ProblemSolutionProps) {
         </div>
       </div>
 
-      <div className="gap-gutter pt-lg border-bone/15 max-md:gap-lg max-md:border-t-0 max-md:pt-0 grid grid-cols-1 border-t xl:grid-cols-2">
+      <div className="gap-gutter pt-lg border-bone/15 max-md:gap-lg max-md:border-t-0 max-md:pt-0 grid grid-cols-1 border-t md:grid-cols-2">
         {content.cards.map((card) => (
           <Card
             key={card.label}

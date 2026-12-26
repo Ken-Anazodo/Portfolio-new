@@ -160,7 +160,7 @@ document it in `components/ui/README.md`.
 
 - The Stitch case-study export puts its desktop layout at `md:`. In code the
   desktop switch is `xl:` (≥1280px), `md:` (768–1279px) is the tablet layout,
-  and `lg:` is kept only for 12-column 4/8 splits.
+  and `lg:` (1024px) is used for 12-column 4/8 splits and for five-column splits (wireframe flow, process steps), which are two columns from `md:` to `lg:`.
 - A display heading that is wider than its column on small screens shrinks
   below 768px (a section-scoped `max-md:[font-size:min(...)]`), so a long word
   never forces sideways page scroll.

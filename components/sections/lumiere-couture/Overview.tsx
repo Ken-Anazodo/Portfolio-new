@@ -31,7 +31,7 @@ export function Overview({ content }: OverviewProps) {
 
           <div
             className={cn(
-              "gap-gutter pt-md border-ink/15 grid grid-cols-1 border-t xl:grid-cols-2",
+              "gap-gutter pt-md border-ink/15 grid grid-cols-1 border-t md:grid-cols-2",
               content.mobileParagraph && "max-md:hidden",
             )}
           >
