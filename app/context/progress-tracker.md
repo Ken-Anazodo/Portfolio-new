@@ -500,8 +500,8 @@ change.
   Headborn URL remains only in the read-only `stitch/home*.html` exports.
 
 - **About portrait update from the new home exports** (code done, not
-  committed): the About portrait is `public/images/myPortrait.png` (1122x1402,
-  `data/site.ts`), and all three new exports show it at its natural ratio with
+  committed): the About portrait is `public/images/portrait.png` (the new image, 1122x1402,
+  664 KB, saved over the old file; `data/site.ts`), and all three new exports show it at its natural ratio with
   no crop (`w-full h-auto block`). `About.tsx` now uses `block h-auto w-full`
   at every width; the cropped versions (288px on mobile, 320px on desktop) are
   gone, which also closes the "Portrait crop" question. The exports' own image

@@ -140,7 +140,7 @@ export const about = {
       "I'm driven by problem-solving and user-centric thinking. I keep improving, stay open-minded, and love collaborating with people who adapt and evolve.",
   },
   portrait: {
-    src: "/images/myPortrait.png",
+    src: "/images/portrait.png",
     alt: "Portrait of Kenneth Anazodo",
     width: 1122,
     height: 1402,
