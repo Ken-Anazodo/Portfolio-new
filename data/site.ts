@@ -142,8 +142,8 @@ export const about = {
   portrait: {
     src: "/images/portrait.png",
     alt: "Portrait of Kenneth Anazodo",
-    width: 896,
-    height: 1200,
+    width: 1122,
+    height: 1402,
   },
   details: [
     { term: "Based in", value: "Lagos, Nigeria" },
@@ -154,7 +154,7 @@ export const about = {
     {
       term: "Interests",
       value:
-        "Art direction, creative development, concept design, e-commerce, brand strategy, Web3",
+        "Art direction, creative development, healthtech, Saas, AI, concept design, e-commerce, brand strategy, Web3",
     },
   ],
   status: { term: "Status", value: "Available for collaboration" },

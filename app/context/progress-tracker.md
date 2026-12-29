@@ -499,6 +499,21 @@ change.
   pass; both routes static. "Batch 1.2" no longer appears anywhere; the old
   Headborn URL remains only in the read-only `stitch/home*.html` exports.
 
+- **About portrait update from the new home exports** (code done, not
+  committed): the About portrait is `public/images/portrait.png` (the new image, 1122x1402,
+  664 KB, saved over the old file; `data/site.ts`), and all three new exports show it at its natural ratio with
+  no crop (`w-full h-auto block`). `About.tsx` now uses `block h-auto w-full`
+  at every width; the cropped versions (288px on mobile, 320px on desktop) are
+  gone, which also closes the "Portrait crop" question. The exports' own image
+  links still do not load (a 24px empty image), so only widths and positions
+  were compared: the image box is 341, 686, 297 and 435px wide at 375, 768,
+  1024 and 1440px, at the exports' positions, with the info list below it.
+  Heights follow the 1122x1402 ratio (426, 858, 371 and 544px). No sideways
+  scroll at 375, 768, 1024, 1279 and 1440px. tsc, lint and build pass; both
+  routes static. The new mobile export also changes the PlateauMed title to
+  `clamp(44px,13.2vw,54px)` with 0.84 line height; that is in Selected Work,
+  not About, so it is not applied yet.
+
 - **Phase 3, Launch** (branch `feat/launch`, started): done so far, the reply
   time ("48 hours") and the LinkedIn link
   (`https://www.linkedin.com/in/kenneth-anazodo`). Still open, to be supplied
@@ -580,9 +595,8 @@ change.
 - **Portrait (resolved):** the About portrait is saved at
   `public/images/portrait.png`. Use it in place of the export's expiring
   Google URL.
-- **Portrait crop:** the export's centred crop cuts off the top of the head
-  at 1440px. Keep it, or anchor the crop to the top? (The export's own image
-  link no longer loads, so there is nothing to compare it with.)
+- **Portrait crop (resolved):** the About portrait is shown whole at its
+  natural ratio at every width, as in the new home exports.
 - **Hero thread animation:** the export mentions a "scroll-linked hero
   thread" but doesn't implement it. Build it later, or keep it static?
 - **Case study ending (resolved):** the export ends with Outcome, Next
