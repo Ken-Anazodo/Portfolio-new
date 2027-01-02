@@ -7,30 +7,10 @@ export const projects = [
     id: "plateaumed",
     theme: "dark",
     category: "01 / Health IT",
-    tagline: "A health IT platform for modern care.",
+    tagline: "A health IT platform for pharmacies and hospitals.",
     title: "PlateauMed",
     fitTitle: true,
-    mockups: [
-      {
-        title: "Patient Record",
-        badge: { label: "Triage", variant: "accent-tint" },
-        body: { kind: "text", text: "Intake notes, diagnosis & ward routing." },
-      },
-      {
-        title: "Appointment Slot",
-        hideOnMobile: true,
-        badge: { label: "Schedule", variant: "outline" },
-        body: {
-          kind: "text",
-          text: "Doctor availability & clinic queue sync.",
-        },
-      },
-      {
-        title: "Vitals Summary",
-        badge: { label: "Live", variant: "accent-tint" },
-        body: { kind: "text", text: "Blood pressure, pulse & chart alerts." },
-      },
-    ],
+    snapshots: [{ title: "Online order", gap: "xs", blocks: [{ kind: "line", spans: ["Online order paid"], bold: true }, { kind: "line", spans: ["Order ", { text: "#PH-2041", mono: true, tone: "strong" }, " · ", { text: "₦18,450", mono: true, bold: true, tone: "strong" }], muted: true }], status: { label: "Paid" } }, { title: "Inventory sync", gap: "xs", blocks: [{ kind: "line", spans: ["Stock updated everywhere"], bold: true }, { kind: "line", spans: ["In-store ", { text: "42 → 41", mono: true, tone: "strong" }, " · Online ", { text: "42 → 41", mono: true, tone: "strong" }], muted: true }], status: { label: "Synced" } }, { title: "EHR / Outpatient", gap: "sm", blocks: [{ kind: "line", spans: ["Lab test ordered: ", { text: "Full Blood Count", bold: true, tone: "strong" }], muted: true }, { kind: "progress" }], status: { label: "Result ready" } }],
     stack: ["React", "FastAPI", "Redux Toolkit"],
     link: { label: "Visit live site", href: "https://plateaumed.com" },
   },
@@ -40,30 +20,7 @@ export const projects = [
     category: "02 / Data & Insights",
     tagline: "Turning company hiring data into clear insight.",
     title: "Hiring Insights",
-    mockups: [
-      {
-        title: "Velocity",
-        badge: { label: "Trend", variant: "ink-tint" },
-        body: { kind: "chart" },
-      },
-      {
-        title: "Top Roles",
-        hideOnMobile: true,
-        badge: { label: "Indexed", variant: "muted-text" },
-        body: {
-          kind: "text",
-          text: "Backend Engineer · Product Designer · Data Lead",
-        },
-      },
-      {
-        title: "CSV Import",
-        badge: { label: "Parsed", variant: "solid" },
-        body: {
-          kind: "text",
-          text: "Batch schema check & role normalization.",
-        },
-      },
-    ],
+    snapshots: [{ title: "CSV import", gap: "xs", blocks: [{ kind: "line", spans: ["company_attributes.csv · job_post_by_city.csv · job_post_by_job_family.csv"], muted: true, size: "code", breakAll: true }, { kind: "line", spans: ["1K+ rows normalized"], bold: true }], status: { label: "Loaded" } }, { title: "Top roles & median salary", gap: "xs", blocks: [{ kind: "line", spans: [{ text: "General Manager", bold: true }, " ", { text: "$190,000", mono: true, bold: true }] }, { kind: "line", spans: ["[X] · [X]"], muted: true, size: "code" }], status: { label: "Ranked" } }, { title: "Job postings by city", tone: "dark", gap: "bars", blocks: [{ kind: "bars", rows: [{ label: "New York", value: "full" }, { label: "San Francisco", value: "most" }, { label: "Austin", value: "half" }] }], status: { label: "Rendered" } }],
     stack: ["Python", "FastAPI", "Pandas"],
     link: {
       label: "View on GitHub",
@@ -74,29 +31,9 @@ export const projects = [
     id: "adjunqy",
     theme: "dark",
     category: "03 / Content Platform",
-    tagline: "A platform where creators publish and grow.",
+    tagline: "AI-powered content creation for social media.",
     title: "Adjunqy",
-    mockups: [
-      {
-        title: "Post Editor",
-        badge: { label: "Draft", variant: "accent-tint" },
-        body: {
-          kind: "text",
-          text: "Rich markdown blocks & scheduled publishing.",
-        },
-      },
-      {
-        title: "Creator Profile",
-        hideOnMobile: true,
-        badge: { label: "Verified", variant: "outline" },
-        body: { kind: "text", text: "Custom publication feed & author bio." },
-      },
-      {
-        title: "Reader Feed",
-        badge: { label: "Synced", variant: "accent-text" },
-        body: { kind: "text", text: "Bookmarks, comments & live updates." },
-      },
-    ],
+    snapshots: [{ title: "AI generate", gap: "xs", blocks: [{ kind: "line", spans: ["Brief: ", { text: "\"Launch post for a summer drop\"", bold: true, tone: "strong" }], muted: true }, { kind: "line", spans: ["5 drafts generated"], bold: true }, { kind: "tags", tags: ["#summer", "#drop"] }], status: { label: "Bulk ready" } }, { title: "Scheduler", gap: "sm", blocks: [{ kind: "line", spans: ["Queued across ", { text: "3 platforms", bold: true, tone: "strong" }, " · ", { text: "Fri 10:00", mono: true, bold: true, tone: "strong" }], muted: true }, { kind: "week", days: ["M", "T", "W", "T", "F", "S", "S"], active: 4 }], status: { label: "Scheduled" } }, { title: "Team review", gap: "xs", blocks: [{ kind: "line", spans: ["Editor → Reviewer"], bold: true }, { kind: "line", spans: ["\"Draft submitted for approval\""], muted: true }], status: { label: "Awaiting review", quiet: true } }],
     stack: ["Next.js", "Node.js", "MongoDB", "Redux"],
     link: { label: "Visit live site", href: "https://adjunqy.com" },
   },
@@ -104,33 +41,9 @@ export const projects = [
     id: "zodo-terminal",
     theme: "light",
     category: "04 / E-Commerce",
-    tagline: "A Flask-powered online store with smooth motion.",
+    tagline: "A Flask fashion store with Paystack checkout.",
     title: "Zodo Terminal",
-    mockups: [
-      {
-        title: "Product Card",
-        badge: { label: "Catalog", variant: "ink-text" },
-        body: {
-          kind: "text",
-          text: "Variant picker & live stock state.",
-          balanceOnTablet: true,
-        },
-      },
-      {
-        title: "Cart Drawer",
-        hideOnMobile: true,
-        badge: { label: "AJAX Sync", variant: "ink-tint" },
-        body: {
-          kind: "text",
-          text: "Instant quantity updates without reload.",
-        },
-      },
-      {
-        title: "Order Status",
-        badge: { label: "Confirmed", variant: "solid" },
-        body: { kind: "text", text: "Checkout validation & dispatch queue." },
-      },
-    ],
+    snapshots: [{ title: "Cart", gap: "sm", blocks: [{ kind: "line", spans: [{ text: "\"Added to cart\"", bold: true }, " · ", { text: "3 items", mono: true, bold: true }] }, { kind: "stepper", value: 3 }], status: { label: "Success" } }, { title: "Admin dashboard", gap: "xs", blocks: [{ kind: "line", spans: ["\"Product added successfully\""], bold: true }, { kind: "line", spans: ["Image uploaded to Cloudinary"], muted: true }], status: { label: "Published" } }, { title: "Paystack", tone: "dark", gap: "xs", blocks: [{ kind: "line", spans: ["\"Transaction initialized\" → ", { text: "\"Payment verified\"", bold: true, tone: "strong" }], muted: true }, { kind: "line", spans: ["Ref ", { text: "ZT-8F21C", mono: true, bold: true, tone: "strong" }], muted: true }], status: { label: "Successful" } }],
     stack: ["Flask", "AJAX", "GSAP"],
     link: {
       label: "Visit live site",
@@ -141,32 +54,9 @@ export const projects = [
     id: "beta-disney",
     theme: "dark",
     category: "05 / E-Commerce",
-    tagline: "A full storefront experience.",
+    tagline: "A storefront for computing devices.",
     title: "Beta Disney",
-    mockups: [
-      {
-        title: "Product Grid Tile",
-        hideOnMobile: true,
-        badge: { label: "In Stock", variant: "outline" },
-        body: {
-          kind: "text",
-          text: "Quick-add variant selector & instant filtering.",
-        },
-      },
-      {
-        title: "Checkout Flow",
-        badge: { label: "Multi-step", variant: "accent-text" },
-        body: {
-          kind: "text",
-          text: "Shipping address validated & carrier selected.",
-        },
-      },
-      {
-        title: "Payment Status",
-        badge: { label: "Settled", variant: "accent-tint" },
-        body: { kind: "code", text: "Webhook verified · 200 OK" },
-      },
-    ],
+    snapshots: [{ title: "Product", gap: "xs", blocks: [{ kind: "line", spans: [{ text: "iPhone 11 Pro Max", bold: true }, " · ", { text: "₦390,000", mono: true, bold: true }] }, { kind: "detail-stepper", label: "Category: Phones", value: 1 }], status: { label: "In stock" } }, { title: "Categories", gap: "xs", blocks: [{ kind: "line", spans: [{ text: "Laptops", bold: true }, " · ", { text: "Phones & Accessories", bold: true }, " · Networking · Servers · Gaming ", { text: "+6", mono: true, tone: "muted" }] }], status: { label: "11 categories", quiet: true } }, { title: "Checkout", gap: "xs", blocks: [{ kind: "line", spans: ["Cart (2)"], bold: true }, { kind: "line", spans: ["Free delivery in Lagos · Secure payment"], muted: true }], status: { label: "Ready to pay" } }],
     stack: ["React", "Node.js"],
     link: { label: "Visit live site", href: "https://betadisney.com" },
   },
@@ -174,32 +64,9 @@ export const projects = [
     id: "headborn-studios",
     theme: "light",
     category: "06 / Studio Portfolio",
-    tagline: "An animated portfolio for a creative studio.",
+    tagline: "An animated portfolio for a fashion styling studio.",
     title: "Headborn Studios",
-    mockups: [
-      {
-        title: "Project Thumbnail",
-        hideOnMobile: true,
-        badge: { label: "Reel", variant: "ink-tint" },
-        body: {
-          kind: "text",
-          text: "Full-bleed hover preview with cursor tracking.",
-        },
-      },
-      {
-        title: "Motion Timeline",
-        badge: { label: "GSAP", variant: "ink-text" },
-        body: {
-          kind: "text",
-          text: "ScrollTrigger choreographed case-study transitions.",
-        },
-      },
-      {
-        title: "Contact Form",
-        badge: { label: "Brief", variant: "solid" },
-        body: { kind: "text", text: "Scope, budget & timeline intake." },
-      },
-    ],
+    snapshots: [{ title: "Project record", gap: "sm", blocks: [{ kind: "group", blocks: [{ kind: "line", spans: [{ text: "Johnny Drille", bold: true }, " · ", { text: "\"Ta Ta Ta Remix\"", bold: true }] }, { kind: "line", spans: ["Style direction & costume design"], muted: true, size: "small" }] }, { kind: "media" }], status: { label: "Loaded" } }, { title: "Artist roster", gap: "sm", blocks: [{ kind: "line", spans: [{ text: "Johnny Drille", bold: true }, " · ", { text: "Mr Eazi", bold: true }, " · Tony Dada · Bayanni ", { text: "+4", mono: true, tone: "muted" }] }, { kind: "dots" }], status: { label: "8 artists", quiet: true } }, { title: "Newsletter", tone: "dark", gap: "xs", blocks: [{ kind: "line", spans: ["email field → ", { text: "\"Subscribed\"", bold: true, tone: "strong" }], muted: true }, { kind: "line", spans: ["via SheetDB API"], muted: true, size: "code" }], status: { label: "Saved" } }],
     stack: ["JavaScript", "GSAP"],
     link: { label: "Visit live site", href: "https://hbstudios.vercel.app/" },
   },
@@ -207,32 +74,9 @@ export const projects = [
     id: "lumiere-couture",
     theme: "dark",
     category: "07 / UX Case Study",
-    tagline: "A luxury fashion-house app designed from scratch.",
+    tagline: "A luxury fashion e-commerce experience designed from scratch.",
     title: "Lumière Couture",
-    mockups: [
-      {
-        title: "Lookbook Card",
-        badge: { label: "Atelier", variant: "outline" },
-        body: {
-          kind: "text",
-          text: "Editorial runway gallery with fabric zoom.",
-        },
-      },
-      {
-        title: "Product Detail",
-        hideOnMobile: true,
-        badge: { label: "Bespoke", variant: "accent-text" },
-        body: {
-          kind: "text",
-          text: "Private fitting booking & measurement guide.",
-        },
-      },
-      {
-        title: "Wishlist",
-        badge: { label: "Saved", variant: "accent-tint" },
-        body: { kind: "text", text: "Curated pieces saved for private salon." },
-      },
-    ],
+    snapshots: [{ title: "Product detail", gap: "xs", blocks: [{ kind: "line", spans: ["Silk evening dress"], bold: true }, { kind: "line", spans: ["Fabric: Mulberry silk"], muted: true, size: "small" }, { kind: "tags", tags: ["Evening", "Gala"], action: "Find my size" }], status: { label: "Size guide", quiet: true } }, { title: "Checkout", gap: "sm", blocks: [{ kind: "toggle", label: "\"Continue as guest\"" }, { kind: "fields" }], status: { label: "Secure checkout", quiet: true } }, { title: "Design process", gap: "xs", blocks: [{ kind: "line", spans: ["Empathize → Define → Ideate → Prototype → Test"], bold: true, size: "compact" }, { kind: "line", spans: ["3 weeks · Figma"], muted: true, size: "code" }], status: { label: "Tested" } }],
     stack: ["UI Design"],
     link: { label: "Read case study", href: "/work/lumiere-couture" },
   },

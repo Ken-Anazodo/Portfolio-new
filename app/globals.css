@@ -13,6 +13,7 @@
   --color-light-on-primary: #fefefd;
   --color-light-surface: #f1eee6;
   --color-light-surface-container: #e6e2d8;
+  --color-light-surface-raised: #fbfaf7;
   --color-light-on-surface: #11100f;
   --color-light-on-surface-variant: #66625b;
   --color-dark-primary: #c85000;
@@ -125,6 +126,8 @@
   --text-mono-sm--line-height: 16px;
   --text-mono-sm--letter-spacing: 0.07em;
   --text-mono-sm--font-weight: 400;
+
+  --shadow-snapshot: 0 12px 32px rgb(17 16 15 / 0.08);
 
   --transition-duration-editorial-reveal: 850ms;
   --transition-duration-link-wipe: 400ms;

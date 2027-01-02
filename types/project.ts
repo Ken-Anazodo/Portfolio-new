@@ -9,23 +9,54 @@ export type BadgeVariant =
   | "ink-text"
   | "muted-text";
 
-/** What a mockup card shows under its header. */
-export type MockupBody =
+/** A run of text inside a snapshot line. A plain string inherits the line's style. */
+export type SnapshotSpan =
+  | string
   | {
-      kind: "text";
       text: string;
-      /** Balance the line breaks on tablet widths only. */
-      balanceOnTablet?: boolean;
-    }
-  | { kind: "code"; text: string }
-  | { kind: "chart" };
+      bold?: true;
+      mono?: true;
+      /** `strong` is full-strength text inside a muted line. */
+      tone?: "strong" | "muted";
+    };
 
-export type ProjectMockup = {
+/** One piece of a snapshot card's body. Everything but text is a decorative sketch. */
+export type SnapshotBlock =
+  | {
+      kind: "line";
+      spans: readonly SnapshotSpan[];
+      muted?: true;
+      bold?: true;
+      /** `small` is 13px, `code` is 12px mono, `compact` is 13px on 18px. */
+      size?: "small" | "code" | "compact";
+      /** Lets long unbroken strings such as file names wrap anywhere. */
+      breakAll?: true;
+    }
+  | { kind: "group"; blocks: readonly SnapshotBlock[] }
+  | { kind: "tags"; tags: readonly string[]; action?: string }
+  | { kind: "progress" }
+  | { kind: "week"; days: readonly string[]; active: number }
+  | {
+      kind: "bars";
+      rows: readonly { label: string; value: "full" | "most" | "half" }[];
+    }
+  | { kind: "stepper"; value: number }
+  | { kind: "detail-stepper"; label: string; value: number }
+  | { kind: "media" }
+  | { kind: "dots" }
+  | { kind: "toggle"; label: string }
+  | { kind: "fields" };
+
+/** A small "product snapshot" card: what the product does, in one glance. */
+export type Snapshot = {
   title: string;
-  /** The mobile design shows two of the three mockups. */
-  hideOnMobile?: true;
-  badge: { label: string; variant: BadgeVariant };
-  body: MockupBody;
+  /** `dark` keeps the card dark on a light panel. */
+  tone?: "dark";
+  /** Space between the body's blocks. */
+  gap: "xs" | "sm" | "bars";
+  blocks: readonly SnapshotBlock[];
+  /** `quiet` drops the accent dot and mutes the label. */
+  status: { label: string; quiet?: true };
 };
 
 export type Project = {
@@ -36,7 +67,7 @@ export type Project = {
   title: string;
   /** The title is too long for the default giant size, so it scales with the viewport. */
   fitTitle?: true;
-  mockups: readonly ProjectMockup[];
+  snapshots: readonly [Snapshot, Snapshot, Snapshot];
   stack: readonly string[];
   /** `prefetch: false` for an internal page that isn't built yet. */
   link: { label: string; href: string; prefetch?: false };

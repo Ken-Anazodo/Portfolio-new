@@ -121,7 +121,7 @@ Use `text-balance` on headlines and `text-pretty` on paragraphs.
 | Pills: nav, buttons, chips, badges, status dots | `rounded-full` | 9999px |
 | Small UI (bar-chart bars, small elements)       | `rounded-sm`   | 8px    |
 | Cards / panels                                  | `rounded-md`   | 16px   |
-| Feature tiles (hero tile) / modals / overlays   | `rounded-lg`   | 20px   |
+| Feature tiles / modals / overlays   | `rounded-lg`   | 20px   |
 
 `rounded` (12px) is available but not used in the current design.
 
@@ -149,6 +149,7 @@ document it in `components/ui/README.md`.
 | `MonoLabel`      | Small uppercase mono label (e.g. "01 / HEALTH IT"); `as` can also be `h2`–`h4`, `dt` or `dd` |
 | `StatusDot`      | Small decorative accent dot                                    |
 | `ProjectCard`    | Full-screen project panel, themed; `fitTitle` scales a long title to the viewport |
+| `SnapshotCard`   | Small tilted "product snapshot" card: label, short body (text or a decorative sketch) and status pill. Hairline at 12%, not the usual 15%. On light panels it is solid `light-surface-raised` `#FBFAF7` with `shadow-snapshot`; `tone: "dark"` keeps one card dark there |
 | `BrowserFrame`   | Browser window for a screenshot: URL bar, optional window dots, optional scrolling viewport (a focusable region) |
 | `PhoneFrame`     | Phone frame with a scrolling screen for a mobile screenshot    |
 | `ProcessSteps`   | Step cards on the thread: one column per step at `xl`, scrolls sideways for long lists, stacked below `xl` |
@@ -187,12 +188,13 @@ document it in `components/ui/README.md`.
   separated by `border-t border-bone/15` (or `ink/15`). Key sections are at
   least one screen tall (`min-h-screen`).
 - **Grid:** 12 columns, `gap-gutter`. Common splits: 9/3 (hero),
-  6/6 (How I Work, About header), 5/7, 4/4/4 (cards and bios), 4/4/3/1
-  (project cards plus line-art icon). Everything stacks to `col-span-12` on
+  6/6 (How I Work, About header), 5/7, 4/4/4 (cards and bios), 8/4
+  (testimonial and preview). Everything stacks to `col-span-12` on
   mobile.
 - **Project panels:** one `min-h-screen` panel per project, with a header row
-  (category label + tagline), a centred giant title, a row of three mockup
-  cards, a line-art icon, and a footer row (tech chips + outbound link) above
+  (category label + tagline), a centred giant title, three overlapping
+  snapshot cards (stacked below 768px, in a tilted row from 1024px), a 3D
+  tile over the title, and a footer row (tech chips + outbound link) above
   a top border. A sticky "Selected work" glass label sits above the panels.
 - **Statements:** two lines, the first full strength and the second muted.
 - **Info lists:** `<dl>` rows in a 1/2 grid of mono labels and values,
@@ -226,12 +228,12 @@ No icon library. The design uses:
 - **Unicode arrows** for direction and actions: ↗ (external / contact), ↓
   (scroll), ↑ (back to top), ← (back). They inherit the text colour and size,
   and are marked `aria-hidden="true"`.
-- **Custom line-art SVGs** for project illustrations: 64×64 viewBox shown at
-  `h-16 w-16`, `fill="none"`, `strokeWidth={1.5}`, `stroke-bone/70` on dark or
-  `stroke-ink/70` on light, with one detail in `stroke-accent`. Always
-  `aria-hidden`.
+- **3D artwork** (`public/images/art/`): unframed PNGs, `object-contain`, on
+  the hero and around the wordmark; decorative ones have empty `alt`. Each
+  project title has one.
+
 - **Status dots:** `h-2 w-2 rounded-full bg-accent` (with `animate-pulse` for
   "available").
 
 If a UI icon set is ever needed, use Lucide React with `strokeWidth={1.5}` to
-match the line art: `h-4 w-4` inline, `h-5 w-5` in buttons.
+use `h-4 w-4` inline, `h-5 w-5` in buttons.

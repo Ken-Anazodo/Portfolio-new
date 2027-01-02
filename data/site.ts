@@ -10,6 +10,22 @@ export type SocialLink = {
   href: string;
 };
 
+export type Review = {
+  /** The second part of the quote is quieter. */
+  quote: readonly [string, string];
+  name: string;
+  role: string;
+  /** Project preview beside the quote; an empty panel until one is supplied. */
+  image?: { src: string; alt: string; width: number; height: number };
+};
+
+export type Reviews = {
+  label: string;
+  heading: string;
+  ratingLabel: string;
+  items: readonly Review[];
+};
+
 export const site = {
   name: "Kenneth Anazodo",
   monogram: "KA",
@@ -78,7 +94,7 @@ export const hero = {
     href: "/#intro",
   },
   tile: {
-    src: "/images/hero.png",
+    src: "/images/art/image_1.png",
     alt: "Glossy off-white 3D squircle tile with bold black code brackets",
   },
 } as const;
@@ -91,7 +107,16 @@ export const intro = {
   workLink: { label: "See my work", href: "/#selected-work" },
   // Points at About until the CV file is supplied.
   cvLink: { label: "Download CV", href: "/#about" },
-  wordmark: { eyebrow: "Kenneth", word: "Anazodo" },
+  wordmark: {
+    eyebrow: "Kenneth",
+    word: "Anazodo",
+    // Decorative 3D tiles floating around the word.
+    tiles: [
+      "/images/art/image_2.png",
+      "/images/art/image_3.png",
+      "/images/art/image_4.png",
+    ],
+  },
 } as const;
 
 export const howIWork = {
@@ -127,6 +152,43 @@ export const capabilities = {
     },
   ],
 } as const;
+
+// Placeholders from the design until real testimonials arrive.
+export const reviews: Reviews = {
+  label: "Kind words",
+  heading: "What it's like to work with me,",
+  ratingLabel: "5 out of 5 stars",
+  items: [
+    {
+      quote: [
+        "“[Quote] — Kenneth owned both the frontend craft",
+        "and the backend architecture without a single handoff gap.”",
+      ],
+      name: "[Client name]",
+      role: "Product Lead · [Company]",
+      image: {
+        src: "/images/art/image_10.png",
+        alt: "Project preview beside client testimonial",
+        width: 1200,
+        height: 896,
+      },
+    },
+    {
+      quote: [
+        "“[Quote] — Fast communication, clean APIs,",
+        "and an interface that felt effortless from day one.”",
+      ],
+      name: "[Client name]",
+      role: "Founder · [Company]",
+      image: {
+        src: "/images/art/image_11.png",
+        alt: "Creator platform preview beside client testimonial",
+        width: 1200,
+        height: 896,
+      },
+    },
+  ],
+};
 
 export const about = {
   headline: ["About /", "Ken"],

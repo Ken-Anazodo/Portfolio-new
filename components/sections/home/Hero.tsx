@@ -69,7 +69,7 @@ export function Hero() {
         </div>
 
         <div className="col-span-12 flex justify-end md:justify-center lg:col-span-3 lg:justify-end">
-          <HeroTile className="border-bone/15 bg-dark-surface-container h-36 w-36 md:h-60 md:w-60 overflow-hidden rounded-lg border">
+          <HeroTile className="h-36 w-36 md:h-60 md:w-60">
             <Image
               src={hero.tile.src}
               alt={hero.tile.alt}
@@ -77,7 +77,7 @@ export function Hero() {
               height={240}
               loading="eager"
               fetchPriority="high"
-              className="h-full w-full object-cover"
+              className="h-full w-full object-contain"
             />
           </HeroTile>
         </div>

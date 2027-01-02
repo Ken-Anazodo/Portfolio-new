@@ -57,13 +57,13 @@ components. Read this together with `overview.md`, `UI Context.md` and
   (with the `HeaderNav` client island), `AvailabilityTab` and `Footer`.
 - `components/ui/` owns generic, reusable building blocks (`Section`,
   `Button`, `EditorialLink`, `Card`, `Badge`, `Chip`, `DisplayHeading`,
-  `Statement`, `MonoLabel`, `ProjectCard`, and the case-study pieces
+  `Statement`, `MonoLabel`, `ProjectCard`, `SnapshotCard`, and the case-study pieces
   `BrowserFrame`, `PhoneFrame`, `ProcessSteps` and `FigureCaption`). They
   contain no page copy and get everything through props.
 - `components/sections/<page>/` owns sections belonging to one page (e.g.
   `home/Hero.tsx`, `lumiere-couture/Process.tsx`). They combine `ui/`
   components with content from `data/`.
-- `data/` owns all content and its types: `projects.ts` (the 7 projects),
+- `data/` owns all content and its types: `projects.ts` (the 7 projects and their snapshot cards),
   `site.ts` (nav, social links, contact details, About info) and
   `case-studies/<slug>.ts` (one typed `CaseStudy` per case study, e.g.
   `lumiere-couture.ts`; copy, screens and image paths). A case study's
@@ -97,10 +97,10 @@ app/  →  components/sections/  →  components/ui/  →  lib/
 ## Storage Model
 
 - **Typed content files (`data/`)**: all text content and structured data:
-  projects (title, category, tagline, mockup cards, stack, links), nav and
-  social links, About info, Working Together principles. Changing content
+  projects (title, category, tagline, snapshot cards, stack, links), nav and
+  social links, testimonials, About info, Working Together principles. Changing content
   means editing a file and redeploying.
-- **Static files (`public/`)**: images (`hero.png`, `portrait.png`, case-study
+- **Static files (`public/`)**: images (`art/` 3D tiles, `portrait.png`, case-study
   screenshots), the CV PDF, favicon and Open Graph image, served directly by
   Vercel's CDN and optimised through `next/image` where shown.
 - **Design references (`stitch/`)**: one HTML export per page, kept in the
