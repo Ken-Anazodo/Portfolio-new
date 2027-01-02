@@ -16,7 +16,8 @@ every component accepts `className`, which is merged with `cn()`.
 | `Statement` | `theme`, `lines: [first, second]`, `as?: "p" \| "h2"` | The second line is quieter. |
 | `MonoLabel` | `size?: "sm" \| "md"`, `as?: "p" \| "span" \| "h2" \| "h3" \| "h4" \| "dt" \| "dd"` | Inherits its colour. |
 | `StatusDot` | native `span` props | Decorative accent dot. |
-| `ProjectCard` | `Project` fields plus `icon`, `iconPlacement`, `thread` | Full-screen project panel. |
+| `ProjectCard` | `Project` fields plus `art`, `cards`, `thread` | Full-screen project panel. `art` floats a decorative image over the title. `cards` sets each snapshot card's width and tilt from 768px. |
+| `SnapshotCard` | `theme`, `title`, `gap`, `blocks`, `status` | Product-snapshot card. `blocks` are lines of text or decorative sketches (`types/project.ts`); a `quiet` status has no dot. |
 | `FigureCaption` | `title`, `detail`, `mobileTitle?`, `theme?` | Mono caption for a `<figure>`: title left, quieter detail right. With `mobileTitle`, phones (below 768px) show that one line instead. |
 | `BrowserFrame` | `url`, `caption`, `barLabel?`, `windowDots?`, `viewportHeight?: 540 \| 600 \| 640`, `mobileBar?: { url, label }`, `children` | Dark browser window around a screenshot. A long URL truncates and the label keeps its width. With `viewportHeight` the content scrolls (keyboard-focusable region; the 540px height is 360px from 768px to 1279px); without it `children` render as they are. Renders the `<figure>` and caption. Below 768px the bar is hidden (pass `mobileBar` to keep a slim one with its own text), the window dots are hidden and a scroll area is 384px high in a `p-sm` box. |
 | `PhoneFrame` | `caption`, `children` | Dark bezel with a 520px scrolling screen (384px below 768px) for a mobile screenshot. Renders the `<figure>` and caption; position it with `className`. |

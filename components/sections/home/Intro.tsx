@@ -1,9 +1,19 @@
+import Image from "next/image";
+
 import { Button } from "@/components/ui/Button";
 import { EditorialLink } from "@/components/ui/EditorialLink";
 import { MonoLabel } from "@/components/ui/MonoLabel";
 import { Section } from "@/components/ui/Section";
 import { Statement } from "@/components/ui/Statement";
 import { intro } from "@/data/site";
+import { cn } from "@/lib/utils";
+
+// Where each tile sits around the wordmark, in the order of the data.
+const tilePositions = [
+  "-top-8 left-[22%] md:left-[24%] xl:left-[28%]",
+  "-top-20 left-1/2 md:-top-24 xl:left-[52%]",
+  "-top-7 right-0 xl:-top-6 xl:right-[4%]",
+];
 
 export function Intro() {
   return (
@@ -63,7 +73,7 @@ export function Intro() {
       </div>
 
       {/* Giant wordmark */}
-      <div className="gap-xs pt-lg md:pt-xl pb-md md:pb-lg flex flex-col overflow-hidden select-none">
+      <div className="gap-xs xl:pt-xl pb-md md:pb-lg flex flex-col pt-20 select-none md:pt-24">
         <MonoLabel
           as="span"
           size="sm"
@@ -71,10 +81,25 @@ export function Intro() {
         >
           {intro.wordmark.eyebrow}
         </MonoLabel>
-        {/* Shrinks below 390px so the word never clips. */}
-        <p className="font-wordmark text-wordmark-lg-mobile md:text-wordmark-lg-tablet xl:text-wordmark-lg text-bone max-md:[font-size:min(var(--text-wordmark-lg-mobile),calc((100vw-2rem)/4.2))]">
-          {intro.wordmark.word}
-        </p>
+        <div className="relative inline-block self-start">
+          {/* Shrinks below 390px so the word never clips. */}
+          <p className="font-wordmark text-wordmark-lg-mobile md:text-wordmark-lg-tablet xl:text-wordmark-lg text-bone relative z-10 max-md:[font-size:min(var(--text-wordmark-lg-mobile),calc((100vw-2rem)/4.2))]">
+            {intro.wordmark.word}
+          </p>
+          {intro.wordmark.tiles.map((src, index) => (
+            <Image
+              key={src}
+              src={src}
+              alt=""
+              width={96}
+              height={96}
+              className={cn(
+                "pointer-events-none absolute z-20 h-16 w-16 object-contain md:h-24 md:w-24",
+                tilePositions[index],
+              )}
+            />
+          ))}
+        </div>
       </div>
     </Section>
   );

@@ -66,8 +66,10 @@ gets a full-screen panel, and every page ends in a clear way to contact me.
 - Capabilities: two cards listing frontend and backend skills.
 - Selected Work: 7 full-screen project panels (PlateauMed, Hiring Insights,
   Adjunqy, Zodo Terminal, Beta Disney, Headborn Studios, Lumière Couture),
-  each with a category, tagline, giant title, three UI mockup cards, a
-  line-art icon, tech chips and an outbound link.
+  each with a category, tagline, giant title, three product-snapshot
+  cards, a 3D tile over the title, tech chips and an outbound link.
+- Kind Words: two client testimonials with a star rating and a project
+  preview. Built but hidden until real testimonials arrive.
 - About: headline, two-line statement, bio, portrait and an info list (Based
   in, Stack, Interests, Status).
 - Working Together: four principles in a 2×2 grid.
@@ -140,7 +142,6 @@ gets a full-screen panel, and every page ends in a clear way to contact me.
   their live site or GitHub).
 - A CMS or admin panel; content lives in typed data files.
 - A blog or articles section.
-- A testimonials ("Kind Words") section; it was removed from the design.
 - A contact form with a backend; contact is by email link.
 - User accounts, authentication or a database.
 - A dark/light theme toggle; each section has a fixed theme.

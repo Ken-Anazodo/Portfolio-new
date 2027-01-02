@@ -1,20 +1,19 @@
-import type { ReactNode } from "react";
+import Image from "next/image";
 
-import { Badge } from "@/components/ui/Badge";
-import { Card } from "@/components/ui/Card";
 import { Chip } from "@/components/ui/Chip";
 import { DisplayHeading } from "@/components/ui/DisplayHeading";
 import { EditorialLink } from "@/components/ui/EditorialLink";
 import { MonoLabel } from "@/components/ui/MonoLabel";
+import { SnapshotCard } from "@/components/ui/SnapshotCard";
 import { themeClasses } from "@/lib/theme";
 import { cn } from "@/lib/utils";
-import type { MockupBody, Project } from "@/types/project";
+import type { Project } from "@/types/project";
 
 export type ProjectArt = {
-  /** Shapes drawn inside a 64×64 line-art viewBox. */
-  icon: ReactNode;
-  /** `below` the mockups on its own row, or `beside` the third one. */
-  iconPlacement: "below" | "beside";
+  /** 3D artwork floating over the title, and where it sits along it. */
+  art: { src: string; position: string };
+  /** Width and tilt (from 768px) of each snapshot card, left to right. */
+  cards: readonly [string, string, string];
   /** Thread path and node in a 1440×900 viewBox. */
   thread: { path: string; node: { x: number; y: number } };
 };
@@ -22,69 +21,12 @@ export type ProjectArt = {
 type ProjectCardProps = Omit<Project, "id"> &
   ProjectArt & { className?: string };
 
-const bars = [
-  "h-4 md:h-6 bg-ink/20",
-  "h-8 md:h-10 bg-ink/40",
-  "h-6 md:h-8 bg-ink/30",
-  "h-10 md:h-14 bg-accent",
-  "h-8 md:h-11 bg-ink",
+// How the three cards overlap: stacked on mobile, in a row from 1024px.
+const cardPositions = [
+  "-rotate-1 z-10 lg:-mr-2",
+  "rotate-[1.5deg] z-20 max-md:-mt-2 lg:-translate-y-3",
+  "-rotate-1 z-10 max-md:-mt-2 lg:-ml-2 lg:translate-y-2",
 ];
-
-function MockupContent({ body, muted }: { body: MockupBody; muted: string }) {
-  if (body.kind === "chart") {
-    return (
-      <div
-        aria-hidden="true"
-        className="gap-sm pt-xs md:pt-sm flex h-10 items-end md:h-14"
-      >
-        {bars.map((bar) => (
-          <span key={bar} className={cn("w-4 rounded-sm", bar)} />
-        ))}
-      </div>
-    );
-  }
-
-  return (
-    <p
-      className={cn(
-        body.kind === "code"
-          ? "text-mono-sm font-mono tabular-nums"
-          : "font-body text-body-md",
-        body.kind === "text" &&
-          body.balanceOnTablet &&
-          "md:max-xl:text-balance",
-        muted,
-      )}
-    >
-      {body.text}
-    </p>
-  );
-}
-
-function ProjectIcon({
-  theme,
-  className,
-  children,
-}: {
-  theme: Project["theme"];
-  className?: string;
-  children: ReactNode;
-}) {
-  return (
-    <svg
-      aria-hidden="true"
-      className={cn(
-        theme === "dark" ? "stroke-bone/70" : "stroke-ink/70",
-        className,
-      )}
-      viewBox="0 0 64 64"
-      fill="none"
-      strokeWidth="1.5"
-    >
-      {children}
-    </svg>
-  );
-}
 
 export function ProjectCard({
   theme,
@@ -92,11 +34,11 @@ export function ProjectCard({
   tagline,
   title,
   fitTitle,
-  mockups,
+  snapshots,
   stack,
   link,
-  icon,
-  iconPlacement,
+  art,
+  cards,
   thread,
   className,
 }: ProjectCardProps) {
@@ -152,51 +94,38 @@ export function ProjectCard({
       </header>
 
       <div className="gap-md md:gap-gutter md:py-xl relative z-10 my-auto flex flex-col md:grid md:grid-cols-12 md:items-center">
-        <div className="md:col-span-12">
+        <div className="relative md:col-span-12">
           <DisplayHeading
             as="h3"
             size="giant"
             lines={[title]}
-            className={
-              fitTitle
-                ? "md:break-normal md:text-[clamp(88px,12.5vw,184px)] md:tracking-[-0.085em] xl:text-[clamp(88px,12.5vw,184px)] xl:tracking-[-0.085em]"
-                : undefined
-            }
+            className={cn(
+              "relative z-10",
+              fitTitle &&
+                "max-md:[font-size:clamp(44px,13.2vw,54px)] max-md:leading-[0.84] max-md:tracking-[-0.085em] md:break-normal md:text-[clamp(88px,12.5vw,184px)] md:tracking-[-0.085em] xl:text-[clamp(88px,12.5vw,184px)] xl:tracking-[-0.085em]",
+            )}
+          />
+          <Image
+            src={art.src}
+            alt=""
+            width={160}
+            height={160}
+            className={cn(
+              "pointer-events-none absolute -top-6 z-20 h-24 w-24 -translate-x-1/2 object-contain md:-top-8 md:h-32 md:w-32 xl:h-40 xl:w-40",
+              art.position,
+            )}
           />
         </div>
 
-        {mockups.map((mockup, index) => (
-          <div
-            key={mockup.title}
-            className={cn(
-              "md:col-span-4",
-              mockup.hideOnMobile && "max-md:hidden",
-              iconPlacement === "beside" && index === 2 && "xl:col-span-3",
-            )}
-          >
-            <Card theme={theme} className="gap-xs md:gap-sm">
-              <header className="gap-sm flex items-center justify-between">
-                <MonoLabel as="h4">{mockup.title}</MonoLabel>
-                <Badge variant={mockup.badge.variant} theme={theme}>
-                  {mockup.badge.label}
-                </Badge>
-              </header>
-              <MockupContent body={mockup.body} muted={colours.muted} />
-            </Card>
-          </div>
-        ))}
-
-        {/* Desktop: the icon sits with the mockups; tablet gives it its own row. On mobile it moves to the footer. */}
-        <div
-          aria-hidden="true"
-          className={cn(
-            "hidden justify-end md:col-span-12 md:flex",
-            iconPlacement === "beside" && "xl:col-span-1",
-          )}
-        >
-          <ProjectIcon theme={theme} className="h-16 w-16">
-            {icon}
-          </ProjectIcon>
+        <div className="py-sm max-md:py-xs md:gap-md flex flex-col items-center md:col-span-12 md:flex-row md:flex-wrap md:justify-center lg:flex-nowrap lg:gap-0">
+          {snapshots.map((snapshot, index) => (
+            <SnapshotCard
+              key={snapshot.title}
+              theme={theme}
+              {...snapshot}
+              className={cn(cardPositions[index], cards[index])}
+            />
+          ))}
         </div>
       </div>
 
@@ -206,17 +135,12 @@ export function ProjectCard({
           colours.border,
         )}
       >
-        <div className="gap-sm flex items-center justify-between md:contents">
-          <div className="gap-xs md:gap-sm flex flex-wrap items-center">
-            {stack.map((item) => (
-              <Chip key={item} theme={theme} className="px-sm md:px-md">
-                {item}
-              </Chip>
-            ))}
-          </div>
-          <ProjectIcon theme={theme} className="h-10 w-10 shrink-0 md:hidden">
-            {icon}
-          </ProjectIcon>
+        <div className="gap-xs md:gap-sm flex flex-wrap items-center">
+          {stack.map((item) => (
+            <Chip key={item} theme={theme} className="px-sm md:px-md">
+              {item}
+            </Chip>
+          ))}
         </div>
         <EditorialLink
           href={link.href}

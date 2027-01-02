@@ -484,6 +484,33 @@ change.
 
 ## In Progress
 
+- **3D artwork from the exports** (code done, waiting for review): from
+  `public/images/art/`, `image_1` on the hero, `image_2` to `image_4` around
+  the wordmark, the stethoscope and shopping-bag files and `image_5`
+  to `image_9` over the project titles. Kind Words keeps `image_10`, `image_11`
+  and stays hidden.
+- **Export refresh** (code done, waiting for review): light-panel snapshot cards are
+  solid with a shadow, and the third card of Hiring Insights, Zodo Terminal and
+  Headborn Studios is dark; card hairlines 12%; six new taglines; Zodo Terminal
+  cards 2 and 3 swapped. Its link stays "Visit live site", decided by me,
+  though the exports say "View on GitHub". Portrait and hidden Reviews unchanged.
+- **Snapshot cards and Kind Words from the new home exports** (code done, waiting
+  for review): each project shows three product-snapshot
+  cards on every width (`SnapshotCard`, `Project.snapshots`), replacing the
+  mockup cards; the line-art icon has its own row from 768px; the PlateauMed
+  title uses `clamp(44px,13.2vw,54px)` on phones. New `Reviews` section
+  (`#reviews`, between Selected Work and About), copy in `data/site.ts`. Built
+  but not rendered, decided by me, until real testimonials exist: to show it,
+  add `<Reviews />` after `<SelectedWork />` in `app/page.tsx`.
+  Compared in headless Chrome with the three exports at 390, 768, 1024 and
+  1440px: project panel heights, card boxes and type, and the Reviews height
+  match. No sideways scroll at 320 to 1440px, no console output. tsc, lint and
+  build pass; both routes static. Lighthouse not re-run. Not applied: the
+  exports' new About portrait and testimonial preview links do not load, so
+  the portrait is unchanged and the previews are empty panels. Known older
+  difference: the PlateauMed title is larger than the tablet export's 88px
+  (96px at 768px, 128px at 1024px).
+
 - **Content update from the new Lumière Couture Stitch exports** (desktop,
   tablet and mobile replaced; code done, not committed): wireframe step 02
   reads "02 Series, Catalog Storefront, Classic & Lumière Lab." on desktop and
@@ -579,6 +606,11 @@ change.
 
 ## Open Questions
 
+- **Testimonials:** real quotes, names, roles, companies and preview images
+  are needed (`reviews` in `data/site.ts`). The quotes, names and five-star
+  ratings are placeholders; replace them before rendering the section.
+- **Hiring Insights card:** "[X] · [X]" is a placeholder in the design.
+- **About portrait (resolved):** keep the current `portrait.png`.
 - **Placeholders on the page:** the GitHub, Instagram and X / Twitter links
   (still the design's generic URLs), the "Download CV" link and the favicon
   (still the Next.js default) are placeholders. The reply time ("48 hours")
